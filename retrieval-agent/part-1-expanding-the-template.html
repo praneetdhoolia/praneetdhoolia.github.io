@@ -162,7 +162,7 @@ def get_file_content(file_path: str) -&gt; str:
 ) -&gt; Sequence[Document]:
     if new == &quot;crawl&quot;:
         return []
-    # rest if as before
+    # rest is as before
 </code></pre></div>
 <p>Now setting <code>docs</code> to <code>"crawl"</code> starts one.</p>
 <figure class="wide" data-zoom><picture><source type="image/avif" srcset="/media/lg-studio-crawl.avif"><img src="/media/lg-studio-crawl.webp" width="1319" height="828" alt="LangGraph Studio showing the indexer graph, in which the start node leads to index_docs. The Docs input holds the word crawl in quotation marks, above the Submit button." loading="lazy" decoding="async"></picture><figcaption>Starting a crawl in LangGraph Studio.</figcaption></figure>

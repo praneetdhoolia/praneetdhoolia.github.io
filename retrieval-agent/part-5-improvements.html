@@ -42,7 +42,7 @@ class IndexConfiguration(CommonConfiguration):
 
     # same as before
 </code></pre></div>
-<p>With an ID, <code>apify_crawl</code> loads the dataset. Without one, it crawls as before. Either setting now starts <code>index_docs</code>.</p>
+<p>With an ID, <code>apify_crawl</code> loads the dataset. Without one, it crawls as before. When no documents are passed in, <code>index_docs</code> now fetches them itself if either setting is filled in.</p>
 <details><summary>Loading the dataset in index_graph.py</summary><div class="code"><pre><code># same as before
 from langchain_community.document_loaders import ApifyDatasetLoader
 # same as before
@@ -83,7 +83,7 @@ async def index_docs(
             # same as before
 </code></pre></div></details>
 <h2>Split documents into chunks</h2>
-<p>I had been embedding each crawled document whole, whatever its size. That left me unsure how many results, <code>top_k</code>, to retrieve for an answer. On one site, just 3 documents went over the token limit of the node that writes it. But a complex question may need several documents, so a low <code>top_k</code> may give a poor answer.</p>
+<p>I had been embedding each crawled document whole, whatever its size. That left me unsure how many results, <code>top_k</code>, to retrieve for an answer. On one site, just 3 documents went over the token limit of the step that writes the answer. But a complex question may need several documents, so a low <code>top_k</code> may give a poor answer.</p>
 <p>Now I split documents into chunks of up to 1,000 characters, overlapping by 200.</p>
 <div class="code"><pre><code># src/retrieval_graph/index_graph.py
 
@@ -109,7 +109,7 @@ async def index_docs(
             # same as before
 </code></pre></div>
 <p>With a known chunk size, I can set <code>top_k</code> from the model’s token limit. At an average of 5 characters a token, a limit of 100,000 tokens has room for up to 500 chunks. <code>top_k</code> was already a setting: <code>search_kwargs = {"k": 10}</code> returns the top 10.</p>
-<div class="code"><pre><code># src/retrieval_graph/retreival.py
+<div class="code"><pre><code># src/retrieval_graph/retrieval.py
 # ...
 def make_milvus_retriever(
     configuration: IndexConfiguration, embedding_model: Embeddings, **kwargs
