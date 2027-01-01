@@ -1,215 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- shell:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A synthetic Newcastle: a city that moves, checked against the real one - Praneet Dhoolia</title>
-<meta name="description" content="A working digital twin of Greater Newcastle: six hundred thousand synthetic residents with homes, jobs and households, travelling by twelve modes on the region's real roads and timetables, watched in a 3D viewer and checked against how the real city travels.">
+<title>A synthetic Newcastle - Praneet Dhoolia</title>
+<meta name="description" content="A digital twin of Greater Newcastle with 612,667 synthetic residents, checked against how the real city travels.">
 <link rel="canonical" href="https://praneetdhoolia.github.io/digital-twins/part-5-a-synthetic-city-held-to-reality.html">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script>(function(n){var t;try{t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(matchMedia('(prefers-reduced-transparency:reduce)').matches||n.deviceMemory<=4||n.hardwareConcurrency<=4||!CSS.supports('(backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))'))document.documentElement.classList.add('plain');if(!/Mac|iP/.test(n.platform)){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='/assets/fonts/inter.woff2';document.head.appendChild(l)}})(navigator)</script>
+<script src="/assets/page.js" defer></script>
+<!-- /shell:head -->
 </head>
 <body>
+<!-- shell:bars -->
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="g" id="home" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.4 12 3.9l9 7.5M5.8 9.4V20h12.4V9.4"/></svg></a><nav><button type="button" class="g" id="mode" aria-label="Dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="g" href="/about/">About</a></nav></header>
+<!-- /shell:bars -->
+<main id="main">
+<article>
+<h1>A synthetic Newcastle</h1>
+<!-- shell:when -->
+<p class="when"><time datetime="2026-10">October 2026</time>, part 5 of <a href="/digital-twins/">Building a city digital twin</a></p>
+<!-- /shell:when -->
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="home" href="/">Praneet Dhoolia</a>
-    <nav>
-      <a href="/">Writing</a>
-      <a href="/about/">About</a>
-    </nav>
-  </div>
-</header>
+<figure class="wide"><div class="views"><picture class="lt"><source media="(max-width: 734px)" type="image/avif" srcset="/media/maps/day/trips-all.sq.800.avif 800w, /media/maps/day/trips-all.sq.1200.avif 1200w" sizes="100vw" width="1200" height="1200"><source media="(max-width: 734px)" srcset="/media/maps/day/trips-all.sq.800.webp" width="800" height="800"><source type="image/avif" srcset="/media/maps/day/trips-all.1200.avif 1200w, /media/maps/day/trips-all.1840.avif 1840w, /media/maps/day/trips-all.2400.avif 2400w" sizes="920px"><img loading="lazy" src="/media/maps/day/trips-all.1200.webp" width="2400" height="1500" alt="Central Newcastle from above, with the paths of simulated trips drawn along its streets. The light rail runs in red beside the harbour." fetchpriority="high" decoding="async"></picture><picture class="dk"><source media="(max-width: 734px)" type="image/avif" srcset="/media/maps/trips-all.sq.800.avif 800w, /media/maps/trips-all.sq.1200.avif 1200w" sizes="100vw" width="1200" height="1200"><source media="(max-width: 734px)" srcset="/media/maps/trips-all.sq.800.webp" width="800" height="800"><source type="image/avif" srcset="/media/maps/trips-all.1200.avif 1200w, /media/maps/trips-all.1840.avif 1840w, /media/maps/trips-all.2400.avif 2400w" sizes="920px"><img loading="lazy" src="/media/maps/trips-all.1200.webp" width="2400" height="1500" alt="Central Newcastle from above, with the paths of simulated trips drawn along its streets. The light rail runs in red beside the harbour." fetchpriority="high" decoding="async"></picture><div class="seg g clear" role="group" aria-label="Trips shown" style="--n:5"><i></i><button type="button" aria-pressed="true" data-v="all">All</button><button type="button" aria-pressed="false" data-v="car">Cars</button><button type="button" aria-pressed="false" data-v="bus">Buses</button><button type="button" aria-pressed="false" data-v="rail">Rail</button><button type="button" aria-pressed="false" data-v="bike">Bike, walk</button></div></div><figcaption>A sample of simulated trips, 7 to 9 am, without trucks. Photograph © State of New South Wales (Spatial Services). Map data © OpenStreetMap contributors.</figcaption></figure>
+<p>My <a href="/digital-twins/part-4-brisbane-2032-egress-with-sumo.html">stadium simulation</a> covered one precinct, cars only, with demand I had written down and nothing to check it against. This time I built a copy of Greater Newcastle that runs on one computer. It has 612,667 people in it, matched to the 2021 census. Each has a home, a household and a day to get through, and each decides how to travel.</p>
+<p>The copy is useful only if its people travel the way real people do, so I compare the two. Of the ten modes where I can do that, cars and motorbikes come within 10% of the real figures so far. The other eight are out by about 25% or more.</p>
+<h2>Why Newcastle</h2>
+<p>Newcastle opened a 2.7 km light rail line in 2019. The state’s Auditor-General found that the business case was written after the decision to build it, and nobody has measured what the line changed. I wanted to find out. It is a single question, as I argued for in Part 1, but it takes a model of the whole city first.</p>
+<h2>How it works</h2>
+<p>The streets and footpaths come from OpenStreetMap, the timetables from the transport department, and the people from the census. The state’s travel survey sets the shape of their days: about three and a half trips each, to real buildings.</p>
+<figure class="wide"><div class="views"><picture class="lt"><source media="(max-width: 734px)" type="image/avif" srcset="/media/maps/day/newcastle-region-people.sq.800.avif 800w, /media/maps/day/newcastle-region-people.sq.1200.avif 1200w" sizes="100vw" width="1200" height="1200"><source media="(max-width: 734px)" srcset="/media/maps/day/newcastle-region-people.sq.800.webp" width="800" height="800"><source type="image/avif" srcset="/media/maps/day/newcastle-region-people.1200.avif 1200w, /media/maps/day/newcastle-region-people.1840.avif 1840w, /media/maps/day/newcastle-region-people.2400.avif 2400w" sizes="920px"><img src="/media/maps/day/newcastle-region-people.1200.webp" width="2400" height="1500" alt="Satellite photograph of Greater Newcastle with residents drawn as dots. The densest area runs from Newcastle to Lake Macquarie, with smaller clusters at Maitland, Cessnock and Port Stephens." loading="lazy" decoding="async"></picture><picture class="dk"><source media="(max-width: 734px)" type="image/avif" srcset="/media/maps/newcastle-region-people.sq.800.avif 800w, /media/maps/newcastle-region-people.sq.1200.avif 1200w" sizes="100vw" width="1200" height="1200"><source media="(max-width: 734px)" srcset="/media/maps/newcastle-region-people.sq.800.webp" width="800" height="800"><source type="image/avif" srcset="/media/maps/newcastle-region-people.1200.avif 1200w, /media/maps/newcastle-region-people.1840.avif 1840w, /media/maps/newcastle-region-people.2400.avif 2400w" sizes="920px"><img src="/media/maps/newcastle-region-people.1200.webp" width="2400" height="1500" alt="Satellite photograph of Greater Newcastle with residents drawn as dots. The densest area runs from Newcastle to Lake Macquarie, with smaller clusters at Maitland, Cessnock and Port Stephens." loading="lazy" decoding="async"></picture><div class="seg g clear" role="group" aria-label="Map shown" style="--n:3"><i></i><button type="button" aria-pressed="true" data-v="people">People</button><button type="button" aria-pressed="false" data-v="network">Streets</button><button type="button" aria-pressed="false" data-v="transit">Transport</button></div></div><figcaption>What the model is built from. In People, each dot is five residents of the 2021 census, on a street in their area. Contains modified Copernicus Sentinel data 2024 to 2026. Census: Australian Bureau of Statistics. Map data © OpenStreetMap contributors.</figcaption></figure>
+<p>A simulator called <a href="https://www.matsim.org/">MATSim</a> then runs the same weekday over and over. Between rounds, some people try another route, another time or another way to travel, and keep it if their day goes better. After about 200 rounds, the choices settle.</p>
+<figure class="wide"><div class="clip"><video src="/media/video/newcastle-viewer.mp4" data-poster="/media/video/newcastle-viewer.avif" width="1280" height="720" preload="none" playsinline muted controls aria-label="The run viewer turning over central Newcastle, with streets coloured by delay and a panel comparing the model with real figures"></video></div><figcaption>One finished run. A demonstration on a photograph: street delays are read back from an old screenshot. Photograph © State of New South Wales (Spatial Services). Map data © OpenStreetMap contributors, OpenMapTiles.</figcaption></figure>
+<h2>How close it is</h2>
+<figure style="margin-top:28px"><div class="bars"><div class=ok>Car<i style="--x:33.33%;--w:2.83%"></i><b>+8.5%</b></div><div class=ok>Motorbike<i style="--x:31.96%;--w:1.37%"></i><b>−4.1%</b></div><div>Walk<i style="--x:25.10%;--w:8.23%"></i><b>−24.7%</b></div><div>Passenger<i style="--x:25.00%;--w:8.33%"></i><b>−25.0%</b></div><div>Bus<i style="--x:23.10%;--w:10.23%"></i><b>−30.7%</b></div><div>Light rail<i style="--x:8.66%;--w:24.67%"></i><b>−74.0%</b></div><div>Ferry<i style="--x:33.33%;--w:31.80%"></i><b>+95.4%</b></div><div>Train<i style="--x:33.33%;--w:39.77%"></i><b>+119.3%</b></div><div>Bike<i style="--x:33.33%;--w:49.70%"></i><b>+149.1%</b></div><div>Taxi<i style="--x:33.33%;--w:53.70%"></i><b>+161.1%</b></div></div><figcaption>Difference from the real figure after 250 rounds, 30 September 2026. The green band marks 10%, my goal.</figcaption></figure>
+<p>I could adjust each mode until it matched, but that would only hide what is missing. The walk to a parked car costs nothing yet, so people drive most trips under a kilometre. Nearly half the searches for a public transport journey find no route, so people with no car and no lift turn to bikes and taxis.</p>
+<p>The light rail, the mode I set out to study, is the furthest below its real figure, so I will add what is missing first and then compare Newcastle with its light rail and without it.</p>
+<details class="more"><summary>All the figures</summary>
+<p>The run simulates a quarter of the residents and scales the results up. Trips peak at about 08:30 and again, higher, at about 16:00. Car drivers are the largest group all day, then passengers and people on foot. When a mode is 20% or more away from its real figure, work stops until I know why.</p>
+<table><thead><tr><th>Trips in the simulated weekday, everyone and trucks</th><th class="n">Trips</th></tr></thead><tbody><tr><td>Car driver</td><td class="n">1,483,000</td></tr><tr><td>Car passenger</td><td class="n">330,000</td></tr><tr><td>Walk</td><td class="n">171,000</td></tr><tr><td>Truck</td><td class="n">95,000</td></tr><tr><td>Bike</td><td class="n">89,000</td></tr><tr><td>Public transport</td><td class="n">35,000</td></tr><tr><td>Taxi</td><td class="n">34,000</td></tr><tr><td>Motorbike</td><td class="n">10,000</td></tr></tbody></table>
+<table><thead><tr><th>Mode</th><th class="n">Twin</th><th class="n">Real</th><th class="n">Difference</th></tr></thead><tbody><tr><th colspan="4">Share of residents’ trips, from the travel survey. Taxis use industry counts</th></tr><tr><td>Car</td><td class="n">63.30%</td><td class="n">58.32%</td><td class="n"><b>+8.5%</b></td></tr><tr><td>Passenger</td><td class="n">15.44%</td><td class="n">20.60%</td><td class="n">−25.0%</td></tr><tr><td>Walk</td><td class="n">10.08%</td><td class="n">13.40%</td><td class="n">−24.7%</td></tr><tr><td>Taxi</td><td class="n">2.59%</td><td class="n">0.99%</td><td class="n">+161.1%</td></tr><tr><td>Bike</td><td class="n">5.50%</td><td class="n">2.21%</td><td class="n">+149.1%</td></tr><tr><td>Motorbike</td><td class="n">0.36%</td><td class="n">0.38%</td><td class="n"><b>−4.1%</b></td></tr><tr><td>Bus</td><td class="n">1.65%</td><td class="n">2.38%</td><td class="n">−30.7%</td></tr><tr><th colspan="4">Boardings on a weekday, from Opal, the state’s transport card</th></tr><tr><td>Train</td><td class="n">14,320</td><td class="n">6,529</td><td class="n">+119.3%</td></tr><tr><td>Light rail</td><td class="n">768</td><td class="n">2,954</td><td class="n">−74.0%</td></tr><tr><td>Ferry</td><td class="n">1,544</td><td class="n">790</td><td class="n">+95.4%</td></tr><tr><th colspan="4">Share of all road vehicles. The target comes from road counts, on another basis</th></tr><tr><td>Truck</td><td class="n">5.47%</td><td class="n">15.47%</td><td class="n">Not scored</td></tr><tr><th colspan="4">Trains represented by closures of level crossings</th></tr><tr><td>Freight train</td><td class="n">405</td><td class="n">405</td><td class="n">Not scored</td></tr></tbody></table><table><thead><tr><th>Part</th><th>Source and size</th></tr></thead><tbody>
+<tr><td>Study area</td><td>Five council areas, about 4,000 km²</td></tr>
+<tr><td>Roads and paths</td><td>OpenStreetMap: 200,935 road links, 169,509 footpath and cycle path links</td></tr>
+<tr><td>Public transport</td><td>The transport department’s open timetables: 996 bus route patterns, 270 train patterns, the light rail and the Stockton ferry</td></tr>
+<tr><td>Residents</td><td>The 2021 census, one small area (<span class="t" data-k="sa1">SA1</span>) at a time. Totals match its figures for household size, cars, age, sex, work, study and income</td></tr>
+<tr><td>Driver licences</td><td>The transport department’s published counts</td></tr>
+<tr><td>Daily plans</td><td>The state’s <span class="t" data-k="hts">travel survey</span>: about three and a half trips each, to real buildings</td></tr>
+</tbody></table>
+<p>Part 6 gives 368,230 links for the same city. That is the base network, railway included. The path figure here probably counts the network the run used, which adds 20,920 links so that people can walk against one-way streets.</p>
+<table><tbody><tr><td>People simulated</td><td class="n">158,161</td></tr><tr><td>Rounds completed</td><td class="n">250 of 250</td></tr><tr><td>Time on one workstation</td><td class="n">27 h 51 min</td></tr><tr><td>Largest change in a mode’s share, rounds 210 to 250</td><td class="n">Under 0.5 points</td></tr><tr><td>Every departure accounted for</td><td class="n">Yes</td></tr><tr><td>Rail, light rail and ferry lines in the viewer</td><td class="n">From the timetable</td></tr></tbody></table></details>
+<details><summary>Sources</summary><ul class="src">
+<li>The twin: <a href="https://github.com/praneetdhoolia/city-digital-twin">repository</a>, <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/GOAL.md">goal</a>, <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/STATUS.md">status board</a>, <a href="https://praneetdhoolia.github.io/city-digital-twin/">project reports</a></li>
+<li>Scores, run figures and day chart: run <code>20260929T072135_250it_25pct</code>. First map: run <code>20260929T012258_250it_25pct</code></li>
+<li>Map data © OpenStreetMap contributors (ODbL). Terrain from Mapzen Terrain Tiles</li>
+<li><a href="https://www.matsim.org/">MATSim</a>. Horni, Nagel and Axhausen (editors), <a href="https://doi.org/10.5334/baw"><cite>The Multi-Agent Transport Simulation MATSim</cite></a>, Ubiquity Press, 2016. <a href="https://github.com/matsim-org/pt2matsim">pt2matsim</a></li>
+<li><a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/cities/newcastle/docs/archived/design/newcastle-lr-proposal.md">The light rail question</a></li>
+<li><a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/population-and-demand.md">Population and demand</a>. Australian Bureau of Statistics, <a href="https://www.abs.gov.au/census/find-census-data/datapacks">Census DataPacks</a></li>
+<li><a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/network-and-inputs.md">Network and timetables</a>, <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/signals-and-crossings.md">signals and crossings</a>, <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/public-transport-and-yardsticks.md">targets and scores</a></li>
+</ul></details>
 
-<main class="wrap">
-
-  <div class="post-header">
-    <p class="eyebrow ruled"><span><a href="/digital-twins/">City digital twin</a> &middot; Part 5 &middot; The synthetic city</span></p>
-    <h1>A synthetic Newcastle: <em>a city that moves, checked against the real one</em></h1>
-    <p class="standfirst">A weekend twin of one stadium precinct taught me what a small twin can do. Alongside it I was building a much bigger one: a working digital twin of Greater Newcastle, in which six hundred thousand synthetic residents live, travel by twelve modes on the region's real roads and timetables, and are checked against how the real city travels. This post shows what it looks like and what it can already say.</p>
-    <p class="date"><time datetime="2026-10">October 2026</time> &middot; ~9 min read &middot; Part 5 of a series</p>
-  </div>
-
-  <article class="post-body">
-
-<section>
-  <h2>What I built</h2>
-  <p><a class="t" data-ref="Part 4 &middot; Hands on with SUMO"
-     data-tip="A scoped twin built by hand in SUMO: how long the Brisbane 2032 stadium precinct takes to clear after 63,000 people leave at once."
-     href="/digital-twins/part-4-brisbane-2032-egress-with-sumo.html">Previously</a> I built a twin by hand for one question: how long a stadium precinct takes to empty. It ended with a list of what it lacked: real demand instead of numbers I made up, real targets to check against, many runs instead of one, and a record of where every number came from. The Newcastle twin has each of these, for a whole city.</p>
-
-  <figure>
-    <picture>
-      <source srcset="/media/dt5-viewer-3d.dark.jpg" media="(prefers-color-scheme: dark)">
-      <img src="/media/dt5-viewer-3d.light.jpg" alt="The twin's 3D viewer over central Newcastle at a steep tilt. Every street is coloured by how delayed its traffic was over a simulated weekday, mostly green for flowing with red on the busiest stretches; rail lines run in purple into Newcastle Interchange, the Stockton ferry crosses the harbour in cyan, and buildings stand in 3D." width="1440" height="900">
-    </picture>
-    <figcaption><b>FIG 1</b> - Central Newcastle in the twin's own viewer, after a full simulated weekday. Each street is coloured by how much slower its traffic ran than when empty; the rail lines, the light rail and the Stockton ferry run on their real timetables.</figcaption>
-  </figure>
-
-  <p>The city is Newcastle, in New South Wales, across its five council areas. It was chosen for a question: the city opened a 2.7 km light rail in 2019 whose business case, the state's Auditor-General found, was written after the decision to build it, and nobody has measured what it changed since. Answering that needs a model of how the whole city travels that can be trusted first, so the twin became the goal and the light rail its first question.</p>
-  <p>In one sentence: every resident of the study area has a synthetic counterpart with a home, a household, an age, a job or a school, a driver's licence or not, and a car or not; each of them has a day to get through; and each chooses how to travel it - drive, get a lift, walk, cycle, ride a motorbike, take a taxi, a bus, a train, the light rail or the ferry - on the real network, while trucks and freight trains take their real share of the roads and level crossings.</p>
-
-  <table>
-    <thead><tr><th>The hand-built precinct twin</th><th>The Newcastle twin</th></tr></thead>
-    <tbody>
-      <tr><td>Demand I wrote down: attendance &times; car share &divide; 2.5</td><td>A population generated from the census, which chooses its own way to travel</td></tr>
-      <tr><td>One precinct's roads</td><td>The whole region: every road, footpath and cycle path, and every public transport timetable</td></tr>
-      <tr><td>Cars only</td><td>Twelve modes, each moving through the network</td></tr>
-      <tr><td>Nothing to check against</td><td>Twelve real ridership figures, checked every run</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section>
-  <h2>The city, rebuilt from open data</h2>
-  <p>Everything under the people is public data, rebuilt by scripts so that it can be rebuilt again. The roads, footpaths and cycle paths come from OpenStreetMap across four thousand square kilometres; the timetables from the transport department's open feeds for buses, trains, the light rail and the ferry.</p>
-
-  <figure>
-    <picture>
-      <source srcset="/media/dt5-network.dark.png" media="(prefers-color-scheme: dark)">
-      <img src="/media/dt5-network.light.png" alt="Map of the twin's network across Greater Newcastle: about 200,000 road links in grey and about 170,000 footpath and cycle path links in green, dense in the city centre and the suburbs around Lake Macquarie and Maitland." width="1400" height="1000">
-    </picture>
-    <figcaption><b>FIG 2</b> - The network the people move on: 200,935 road links and 169,509 footpath and cycle path links, so a walk to the bus stop is a walk on a real footpath, not a straight line.</figcaption>
-  </figure>
-
-  <figure>
-    <picture>
-      <source srcset="/media/dt5-transit.dark.png" media="(prefers-color-scheme: dark)">
-      <img src="/media/dt5-transit.light.png" alt="Map of every timetabled public transport service in the twin: bus routes in green covering the city and suburbs, train lines in blue running north-west to Maitland and south towards Lake Macquarie, the light rail in purple in the city centre and the ferry across the harbour." width="1400" height="1000">
-    </picture>
-    <figcaption><b>FIG 3</b> - Every timetabled service, drawn on the streets and tracks it was mapped to: 996 bus route patterns, 270 train patterns, the light rail and the Stockton ferry.</figcaption>
-  </figure>
-
-  <p>The people are generated from the 2021 census, one census area (<span class="t" data-k="sa1">SA1</span>) at a time, so that added up they match what was published there: household sizes, cars per household, age and sex, work and study, income. Driver licences come from the transport department's published counts, and each person's day is shaped by the state's <span class="t" data-k="hts">travel survey</span>: about three and a half trips, to real buildings. What nobody is given is a mode. They choose it in the simulation.</p>
-
-  <figure>
-    <picture>
-      <source srcset="/media/dt5-people.dark.png" media="(prefers-color-scheme: dark)">
-      <img src="/media/dt5-people.light.png" alt="Hexagon density map of where the twin's synthetic residents live, densest in central Newcastle and its inner suburbs, with clusters at Maitland, Cessnock, Raymond Terrace, Port Stephens and around Lake Macquarie." width="1400" height="1000">
-    </picture>
-    <figcaption><b>FIG 4</b> - Where the synthetic residents live, from one run's quarter-sample of them. The pattern follows the region's real settlement.</figcaption>
-  </figure>
-</section>
-
-<section>
-  <h2>A day in the twin</h2>
-  <p>The engine is <a class="t" data-k="matsim" href="https://www.matsim.org/">MATSim</a>. Every synthetic person carries a plan for the day and tries it on the network, where the plans meet in queues. Each plan is scored - time at work or at home is good, time stuck in traffic or waiting at a stop is bad, fares and parking cost money - and between rounds some people try something else: another route, another time, another mode. After a couple of hundred rounds the choices stop changing much, and the mode shares are read from that state.</p>
-
-
-  <figure>
-    <picture>
-      <source srcset="/media/dt5-day.dark.png" media="(prefers-color-scheme: dark)">
-      <img src="/media/dt5-day.light.png" alt="Stacked area chart of trips starting in each fifteen minutes of a simulated weekday by mode, with a morning peak around 08:30 and a larger afternoon peak around 16:00, dominated by car drivers, then car passengers, walking, trucks, cycling, taxis and public transport." width="1400" height="620">
-    </picture>
-    <figcaption><b>FIG 5</b> - A simulated weekday in Greater Newcastle: every trip by every simulated traveller, residents, visitors, through traffic and trucks, by the time it starts, scaled up from the quarter sample the run simulates.</figcaption>
-  </figure>
-
-  <p>The twin has its own viewer. It opens any run, finished or still going, and draws the whole region: each street by how delayed it was, each rail, light rail and ferry line from the run's own timetable, and beside the map the twelve modes against their real targets.</p>
-
-  <figure>
-    <img src="/media/dt5-viewer-orbit.gif" alt="Animated view in the twin's 3D viewer, turning slowly over central Newcastle, the harbour and Stockton, with streets coloured by simulated delay and rail lines in purple." width="640" height="360">
-    <figcaption><b>FIG 6</b> - Turning over the city in the viewer. Everything drawn comes from the run: the delays, the lines, the ferry.</figcaption>
-  </figure>
-
-  <figure>
-    <picture>
-      <source srcset="/media/dt5-viewer-day.dark.jpg" media="(prefers-color-scheme: dark)">
-      <img src="/media/dt5-viewer-day.light.jpg" alt="The viewer's full view of a finished run: the whole region's network coloured by delay on the right, and on the left the run's card - settled, accounting closes, 250 of 250 iterations in 27 hours 51 minutes - and the table of the twelve modes against their targets." width="1440" height="900">
-    </picture>
-    <figcaption><b>FIG 7</b> - The same run from above, with its card: 158,161 people simulated, 250 rounds in just under 28 hours on one workstation, and every mode read against its target.</figcaption>
-  </figure>
-</section>
-
-<section>
-  <h2>How close to the real city</h2>
-  <p>A twin is only worth what it can be checked against, so each of the twelve modes is scored on the basis its real figure is published on: the travel survey's shares of residents' trips, the Opal card's boardings at train stations, on the light rail and at the ferry wharves, and road counts for trucks. There is no single "public transport" row that could hide trains overshooting while trams undershoot.</p>
-
-  <figure>
-    <div class="fig-scroll">
-    <svg viewBox="0 0 720 370" role="img" aria-label="Deviation of ten scored modes from their real targets. Car plus 8.5 percent and motorbike minus 4.1 percent are inside the plus or minus 10 percent band. Ride minus 25, walk minus 24.7, bus minus 30.7, light rail minus 74, ferry plus 95.4, heavy rail plus 119, bike plus 149 and taxi plus 161 percent are past the 20 percent stop bar.">
-      <rect x="0" y="0" width="720" height="370" fill="url(#g2)"/>
-      <text class="sv-band" x="16" y="24">DEVIATION FROM THE REAL FIGURE</text>
-      <text class="sv-sub" x="16" y="40">one completed run, 25% sample, iteration 250, 30 Sep 2026</text>
-      <rect x="459.0" y="52" width="22.0" height="258" fill="var(--accent-wash)"/>
-      <line x1="448.0" y1="52" x2="448.0" y2="310" stroke="var(--flag)" stroke-width="1" stroke-dasharray="4 3"/>
-      <line x1="492.0" y1="52" x2="492.0" y2="310" stroke="var(--flag)" stroke-width="1" stroke-dasharray="4 3"/>
-      <line x1="470" y1="52" x2="470" y2="310" stroke="var(--ink)" stroke-width="1"/>
-      <g class="sv-sub" text-anchor="middle"><text x="250" y="326">-200%</text><text x="360" y="326">-100%</text><text x="470" y="326">0</text><text x="580" y="326">+100%</text><text x="690" y="326">+200%</text></g>
-      <text class="sv-lab" x="16" y="72">car</text>
-      <rect x="470" y="61" width="9.4" height="14" fill="var(--accent)"/><text class="sv-sub" x="485.4" y="72" style="fill:var(--ink)">+8.5%</text>
-      <text class="sv-lab" x="16" y="98">motorbike</text>
-      <rect x="465.5" y="87" width="4.5" height="14" fill="var(--accent)"/><text class="sv-sub" x="459.5" y="98" text-anchor="end" style="fill:var(--ink)">-4.1%</text>
-      <text class="sv-lab" x="16" y="124">walk</text>
-      <rect x="442.8" y="113" width="27.2" height="14" fill="var(--flag)"/><text class="sv-sub" x="436.8" y="124" text-anchor="end" style="fill:var(--ink)">-24.7%</text>
-      <text class="sv-lab" x="16" y="150">ride (passenger)</text>
-      <rect x="442.5" y="139" width="27.5" height="14" fill="var(--flag)"/><text class="sv-sub" x="436.5" y="150" text-anchor="end" style="fill:var(--ink)">-25.0%</text>
-      <text class="sv-lab" x="16" y="176">bus</text>
-      <rect x="436.2" y="165" width="33.8" height="14" fill="var(--flag)"/><text class="sv-sub" x="430.2" y="176" text-anchor="end" style="fill:var(--ink)">-30.7%</text>
-      <text class="sv-lab" x="16" y="202">light rail</text>
-      <rect x="388.6" y="191" width="81.4" height="14" fill="var(--flag)"/><text class="sv-sub" x="382.6" y="202" text-anchor="end" style="fill:var(--ink)">-74.0%</text>
-      <text class="sv-lab" x="16" y="228">ferry</text>
-      <rect x="470" y="217" width="104.9" height="14" fill="var(--flag)"/><text class="sv-sub" x="580.9" y="228" style="fill:var(--ink)">+95.4%</text>
-      <text class="sv-lab" x="16" y="254">heavy rail</text>
-      <rect x="470" y="243" width="131.2" height="14" fill="var(--flag)"/><text class="sv-sub" x="607.2" y="254" style="fill:var(--ink)">+119.3%</text>
-      <text class="sv-lab" x="16" y="280">bike</text>
-      <rect x="470" y="269" width="164.0" height="14" fill="var(--flag)"/><text class="sv-sub" x="640.0" y="280" style="fill:var(--ink)">+149.1%</text>
-      <text class="sv-lab" x="16" y="306">taxi</text>
-      <rect x="470" y="295" width="177.2" height="14" fill="var(--flag)"/><text class="sv-sub" x="653.2" y="306" style="fill:var(--ink)">+161.1%</text>
-      <text class="sv-sub" x="16" y="348">shaded: inside 10% (the goal) &middot; dashed: the 20% stop bar</text>
-      <text class="sv-flag" x="16" y="364">truck and freight train are checked as levels and representation, not as a deviation</text>
-    </svg>
-    </div>
-    <figcaption><b>FIG 8</b> - The honest scoreboard: 2 of 12 modes inside 10% of the real figure. Data: the run's own twelve-mode reading, published on the twin's <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/STATUS.md">status board</a>.</figcaption>
-  </figure>
-
-  <p>Two of twelve modes are within 10% so far. Each mode has a constant that could be adjusted until it matches its target, but that would hide the missing behaviour rather than fix it, so the constants are left alone. The misses point at things the city does that the twin does not yet: people drive most trips under a kilometre, because the walk to a parked car costs them nothing yet; almost half of the attempts to plan a public transport journey find no route; and people without a car, with no lift and no bus, fall back on cycling and taxis far more than real people do. The light rail, the question the project started from, is still the furthest off.</p>
-</section>
-
-<section>
-  <h2>What comes next</h2>
-  <p>The next steps are the missing behaviours the scoreboard points to, then the question the twin was built for: Newcastle with its light rail, and without it. The next post opens the twin up stage by stage: the network, the timetables, the population and their days, the simulation, how each run is checked, and what it takes to run one.</p>
-</section>
-
-<div class="sources">
-  <h2>Sources &amp; anchors</h2>
-  <ol>
-    <li>The twin's repository, public - <a href="https://github.com/praneetdhoolia/city-digital-twin">github.com/praneetdhoolia/city-digital-twin</a> &middot; its goal - <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/GOAL.md">docs/GOAL.md</a> &middot; its status board - <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/STATUS.md">docs/STATUS.md</a> &middot; its project reports - <a href="https://praneetdhoolia.github.io/city-digital-twin/">praneetdhoolia.github.io/city-digital-twin</a></li>
-    <li>Figures 1, 7 and 8: the twin's run viewer on run <code>20260929T072135_250it_25pct</code> &middot; figures 2 to 4 and 6: drawn from the same run's network, timetables, persons and trips &middot; map data &copy; OpenStreetMap contributors (ODbL), buildings from Overture Maps</li>
-    <li>MATSim - <a href="https://www.matsim.org/">matsim.org</a> &middot; Horni, Nagel &amp; Axhausen (eds.), <em>The Multi-Agent Transport Simulation MATSim</em>, Ubiquity Press (2016) - <a href="https://doi.org/10.5334/baw">doi.org/10.5334/baw</a> &middot; pt2matsim - <a href="https://github.com/matsim-org/pt2matsim">github.com/matsim-org/pt2matsim</a></li>
-    <li>The origin question, the Newcastle light rail - <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/cities/newcastle/docs/archived/design/newcastle-lr-proposal.md">newcastle-lr-proposal.md</a> &middot; the population and demand - <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/population-and-demand.md">population-and-demand.md</a> &middot; ABS Census DataPacks - <a href="https://www.abs.gov.au/census/find-census-data/datapacks">abs.gov.au</a></li>
-    <li>The network, timetables and signals - <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/network-and-inputs.md">network-and-inputs.md</a> &middot; <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/signals-and-crossings.md">signals-and-crossings.md</a> &middot; the targets and the scoreboard - <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/public-transport-and-yardsticks.md">public-transport-and-yardsticks.md</a></li>
-  </ol>
-</div>
-
-  </article>
-
-  <p class="colophon"><span><a class="t" data-ref="City digital twin &middot; 8 parts"
-    data-tip="The series so far: the mental model, the track record, the NSW twin, the SUMO experiment, the Newcastle twin and how it works, Mumbai, and the proposal."
-    href="/digital-twins/">City digital twin</a> &middot; Part 5 of the series &middot;</span>
-    <span>&larr; <a class="t" data-ref="Part 4 &middot; Hands on with SUMO"
-    data-tip="A scoped twin built by hand: OpenStreetMap roads cropped with osmium and run through SUMO, asking how long the Victoria Park precinct takes to clear after 63,000 people leave at once. Thirteen real runs baked into an interactive map, with the assumptions and the sanity checks laid out beside it."
-    href="/digital-twins/part-4-brisbane-2032-egress-with-sumo.html">Brisbane 2032 egress from Victoria Park</a></span>
-    <span><a class="t" data-ref="Part 6 &middot; How it works"
-    data-tip="Every stage from open data to a scored run: the study area, the network and its footpaths, the mapped timetables, adaptive signals and level crossings, the synthetic population and their days, the simulation, the checks, and what a run costs."
-    href="/digital-twins/part-6-inside-the-newcastle-twin.html">Inside the Newcastle twin</a> &rarr;</span></p>
-
+<!-- shell:next -->
+<a class="next pic" href="/digital-twins/part-6-inside-the-newcastle-twin.html"><picture class="lt"><source media="(max-width: 734px)" type="image/avif" srcset="/media/home/day/inside.960.avif"><source type="image/avif" srcset="/media/twin/day/day-tram.1200.avif 1200w, /media/twin/day/day-tram.1840.avif 1840w, /media/twin/day/day-tram.2400.avif 2400w" sizes="920px"><img src="/media/twin/day/day-tram.1200.webp" width="1200" height="450" alt="" loading="lazy" decoding="async"></picture><picture class="dk"><source media="(max-width: 734px)" type="image/avif" srcset="/media/home/inside.960.avif"><source type="image/avif" srcset="/media/twin/day-tram.1200.avif 1200w, /media/twin/day-tram.1840.avif 1840w, /media/twin/day-tram.2400.avif 2400w" sizes="920px"><img src="/media/twin/day-tram.1200.webp" width="1200" height="450" alt="" loading="lazy" decoding="async"></picture><span>Next: Inside the Newcastle twin</span></a>
+<!-- /shell:next -->
+</article>
 </main>
-
-<footer class="site-footer wrap">
-  <span>Praneet Dhoolia</span>
-  <span><a href="https://github.com/praneetdhoolia">GitHub</a> &middot;
-        <a href="https://www.linkedin.com/in/praneet-dhoolia">LinkedIn</a></span>
-</footer>
-
-<div id="tip" role="tooltip"></div>
-
-<script>
-window.GLOSS = {
-  sa1:{t:"SA1",d:"Statistical Area Level 1 - the smallest area the Australian Bureau of Statistics publishes most census results for, typically 200 to 800 people."},
-  hts:{t:"Household Travel Survey",d:"Transport for NSW's continuous survey of how households travel on an average day: trips per person, purposes, distances and modes. The twin uses it to shape each day and as a target, never to impose shares."},
-  matsim:{t:"MATSim",d:"Multi-Agent Transport Simulation - an open-source Java framework in which every synthetic person executes, scores and revises a daily plan over many rounds. Click to visit."}
-};
-</script>
-<script src="/assets/tip.js" defer></script>
+<script>window.GLOSS = {
+  sa1: "SA1: Statistical Area Level 1: the smallest area for which the Australian Bureau of Statistics publishes most census results, typically 200 to 800 people.",
+  hts: "Household Travel Survey: Transport for NSW’s continuous survey of how households travel on an average day: trips per person, purposes, distances and modes. The twin uses it to shape each day and as a target, and never to impose shares.",
+};</script>
 </body>
 </html>

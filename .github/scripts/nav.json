@@ -1,0 +1,27 @@
+{
+  "groups": [
+    {"title": "City digital twin", "home": "twin", "name": "Building a city digital twin", "url": "/digital-twins/", "when": "August to December 2026", "summary": "I set out to model a whole city. These seven parts record what the research, the public data and my own experiments changed about that plan, and the two working simulations that came from it.",
+     "posts": [
+      {"file": "digital-twins/part-1-my-mental-model-of-a-city.html", "title": "My mental model of a city", "date": "2026-08", "when": "August 2026", "summary": "A city can be described as things, flows and sensors, but six assumptions I had made about modelling one that way did not hold up.", "img": "model", "open": "/media/city/city-wide-all"},
+      {"file": "digital-twins/part-2-lets-simulate-everything.html", "title": "“Let's simulate everything” experiments", "date": "2026-08", "when": "August 2026", "summary": "Governments have funded twins of entire cities for ten years, and what survives in each case is a small part with a clear purpose.", "img": "everything", "open": "/media/city/campus-wide"},
+      {"file": "digital-twins/part-3-nsw-digital-twin-census-layer.html", "title": "Exploring the official NSW Digital Twin portal", "date": "2026-08", "when": "August 2026", "summary": "Placing 2021 census night counts on individual land parcels, using two browser consoles and no mapping software.", "img": "portal", "open": "/media/city/count-wide"},
+      {"file": "digital-twins/part-4-brisbane-2032-egress-with-sumo.html", "title": "Brisbane 2032 egress from Victoria Park", "date": "2026-08", "when": "August 2026", "summary": "How long the streets take to clear when 63,000 people leave a stadium, from thirteen traffic simulations, with an interactive map.", "img": "stadium", "open": "/media/maps/brisbane-egress"},
+      {"file": "digital-twins/part-5-a-synthetic-city-held-to-reality.html", "title": "A synthetic Newcastle", "date": "2026-10", "when": "October 2026", "summary": "A digital twin of Greater Newcastle with 612,667 synthetic residents, checked against how the real city travels.", "img": "synthetic", "open": "/media/maps/trips-all"},
+      {"file": "digital-twins/part-6-inside-the-newcastle-twin.html", "title": "Inside the Newcastle twin", "date": "2026-10", "when": "October 2026", "summary": "Each stage of the twin, from public data to a checked result: network, timetables, signals, population, simulation and cost.", "img": "inside", "open": "/media/twin/day-tram"},
+      {"file": "digital-twins/part-7-two-cities-one-framework.html", "title": "Two cities, one framework", "date": "2026-10", "when": "October 2026", "summary": "Mumbai, with 27 million synthetic residents, on the same code as Newcastle, and how both twins develop from here.", "img": "mumbai", "open": "/media/twin/two-cities"}
+     ]},
+    {"title": "Single posts", "when": "January and February 2025", "summary": "Projects that are not part of a series.",
+     "posts": [
+      {"file": "software-engineering-agent-langgraph.html", "home": "engineer", "drawn": true, "title": "Building a software engineering agent with LangGraph", "date": "2025-02-08", "when": "8 February 2025", "summary": "An agent that summarises a repository file by file, then uses those summaries to find and fix an issue."},
+      {"file": "universal-assistant-langgraph-mcp.html", "home": "assistant", "drawn": true, "title": "Building a universal assistant with LangGraph and MCP", "date": "2025-01-20", "when": "20 January 2025", "summary": "One router, one agent node and one tool node are enough when every tool uses the Model Context Protocol."}
+     ]},
+    {"title": "Retrieval agent", "home": "retrieval", "drawn": true, "name": "Building a retrieval agent with LangGraph", "url": "/retrieval-agent/", "when": "December 2024 to January 2025", "summary": "Five parts that take LangGraph's retrieval template to a deployed assistant with a chat client, and then fix the problems that real use exposed.",
+     "posts": [
+      {"file": "retrieval-agent/part-1-expanding-the-template.html", "title": "Expanding the LangGraph retrieval agent", "date": "2024-12-31", "when": "31 December 2024", "summary": "Adding a web crawler and the Milvus database to LangGraph's retrieval template."},
+      {"file": "retrieval-agent/part-2-step-thru-debugging.html", "title": "Step-through debugging for LangGraph", "date": "2025-01-01", "when": "1 January 2025", "summary": "Attaching a debugger to a running graph and stopping at any node."},
+      {"file": "retrieval-agent/part-3-deploying-to-langgraph-cloud.html", "title": "Deploying to LangGraph Cloud", "date": "2025-01-06", "when": "6 January 2025", "summary": "Deploying the graph from GitHub, and what a change to one environment variable costs."},
+      {"file": "retrieval-agent/part-4-adding-a-chat-client.html", "title": "Adding a chat client to a LangGraph assistant", "date": "2025-01-08", "when": "8 January 2025", "summary": "Connecting an assistant-ui chat client to the deployed graph with three environment variables."},
+      {"file": "retrieval-agent/part-5-improvements.html", "title": "Improvements to the retrieval agent", "date": "2025-01-16", "when": "16 January 2025", "summary": "Four fixes for slow crawls, large documents, rate limits and slow demonstrations."}
+     ]}
+  ]
+}

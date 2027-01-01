@@ -24,14 +24,15 @@ ROOT = Path(__file__).resolve().parents[2]
 JS = r"""
 () => {
   const out = [];
-  document.querySelectorAll('article svg').forEach((svg) => {
+  [...document.querySelectorAll('svg.dia')].filter(s => s.getBoundingClientRect().width).forEach((svg) => {
     const fig = svg.closest('figure');
-    const cap = fig ? (fig.querySelector('figcaption b') || {}).textContent : '';
-    const vb = svg.viewBox.baseVal;
-    const rects = [...svg.querySelectorAll('rect')].map(r => r.getBBox())
+    const cap = fig ? (fig.querySelector('figcaption') || {}).textContent.slice(0, 50) : '';
+    const vb = svg.viewBox.baseVal, o = svg.getBoundingClientRect(), k = vb.width / o.width;
+    const box = (e) => { const r = e.getBoundingClientRect(); return {x: (r.x - o.x) * k, y: (r.y - o.y) * k, width: r.width * k, height: r.height * k}; };
+    const rects = [...svg.querySelectorAll('rect')].map(box)
       .filter(b => b.width > 30 && b.height > 14 && b.width < vb.width - 2);
     svg.querySelectorAll('text').forEach(t => {
-      const b = t.getBBox();
+      const b = box(t);
       if (!b.width) return;
       if ((t.getAttribute('transform') || '').includes('rotate')) return;   // a rotated label reads its own axis
       const txt = t.textContent.trim();
@@ -82,7 +83,7 @@ def main() -> int:
             b = p.chromium.launch(channel="msedge", headless=True)
         except Exception:
             b = p.chromium.launch(headless=True)
-        pg = b.new_page(viewport={"width": 1280, "height": 900})
+        pg = b.new_page(viewport={"width": 390, "height": 844})
         for url in urls:
             pg.goto(url, wait_until="load")
             res = pg.evaluate(JS)

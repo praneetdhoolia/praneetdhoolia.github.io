@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leaving Victoria Park: the simulation - Praneet Dhoolia</title>
+<meta name="description" content="Twelve traffic simulations of people leaving a stadium at Victoria Park, Brisbane, drawn on an aerial photograph.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#101418">
+<link rel="canonical" href="https://praneetdhoolia.github.io/digital-twins/part-4-brisbane-2032-egress-with-sumo.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>(function(n){var t;try{t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(matchMedia('(prefers-reduced-transparency:reduce)').matches||n.deviceMemory<=4||n.hardwareConcurrency<=4)document.documentElement.classList.add('plain');try{if(sessionStorage.plain)document.documentElement.classList.add('plain')}catch(e){}})(navigator)</script>
+<style>
+@font-face { font-family: Inter; src: url(/assets/fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: light; --bg: #fff; --ink: #1d1d1f; --mut: #6e6e73; --line: #d2d2d7; --blue: #06c; --fill: #0000000d; --side: 0px;
+  --ramp: linear-gradient(90deg, #0a62d8, #4f9a86 12.5%, #f0a800 25%, #f07000 50%, #e6321a 75%, #b4002d); --ground: #d5d6d0; --on: #1d1d1f; --note: #1d1d1fe0; --meta: #1d1d1fc7; --under: #1d1d1f73; --fade: linear-gradient(#f5f5f700, #f5f5f76b 11%, #f5f5f7c4 24%, #f5f5f7e0 50%, #f5f5f7f0);
+  --clear: #ffffffbf; --deep: #ffffffd6; --solid: #fffffff5; --frost: blur(12px) saturate(1.7); --bent: blur(7px) saturate(1.7); --rim: 0 0 0 .5px #0000001f, 0 8px 28px #00000024; --sel: #fff; --groove: #0000001a; --rest: #1d1d1f33; }
+[data-theme=dark] { color-scheme: dark; --bg: #1c1c1e; --ink: #f5f5f7; --mut: #a1a1a6; --line: #3a3a3c; --blue: #2997ff; --fill: #ffffff14;
+  --ramp: linear-gradient(90deg, #a9d0ff, #ffd166, #ff9a3c, #ff5a3c, #ff2e55); --ground: #101418; --on: #fff; --note: #ffffffd9; --meta: #ffffffb8; --under: #fff9; --fade: linear-gradient(#0a0d1000, #0a0d10b0 60%, #0a0d10d9);
+  --clear: #0f141a57; --deep: #14191fb0; --solid: #24282eee; --frost: blur(6px) saturate(1.6) brightness(1.12); --bent: blur(2px) saturate(1.6) brightness(1.1); --rim: 0 0 0 .5px #00000059, inset 0 0 14px #ffffff1a, 0 8px 28px #00000040; --sel: #ffffff42; --groove: #0003; --rest: #ffffff4d; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ground); }
+body { color: var(--ink); font: 16px/1.5 -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif; letter-spacing: -.011em; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+h1, h2, p, dl, dd, ol { margin: 0; padding: 0; }
+button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid #4da3ff; outline-offset: 3px; border-radius: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[hidden] { display: none !important; }
+svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the map: photograph, roads, lights. All three move together as one layer */
+#stage { position: fixed; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; color: #fff; }
+#stage:active { cursor: grabbing; }
+#stage:focus-visible { outline-offset: -5px; }
+#map { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+#map img { position: absolute; left: 0; top: 0; max-width: none; }
+#map img.in { opacity: 0; } #map img { transition: opacity .25s; }
+#map canvas { position: absolute; transform-origin: 0 0; pointer-events: none; }
+#map .r { transition: opacity .5s; }
+.shade { position: fixed; inset: auto 0 0; height: 290px; background: var(--fade); pointer-events: none; }
+.name { position: absolute; left: 0; top: 0; font-size: 13px; font-weight: 600; line-height: 16px; white-space: nowrap; text-shadow: 0 0 5px #000, 0 0 2px #000; pointer-events: none; }
+.name span { position: absolute; transform: translate(-50%, -50%); }
+.name.s::before { content: ""; position: absolute; width: 14px; height: 14px; margin: -7px; border: 2.5px solid #fff; border-radius: 50%; box-shadow: 0 0 5px #000a; }
+.name.s span { transform: translate(-50%, 13px); }
+/* by day the words and the time bar stand on one plate the size of their text, so that the map stays clear around it */
+[data-theme=light] .shade { display: none; }
+[data-theme=light] .foot { margin-bottom: 14px; } [data-theme=light] .foot::before { content: ""; position: absolute; z-index: -1; inset: -16px -20px -12px; border-radius: 30px; background: #fffffff0; box-shadow: var(--rim); }
+[data-theme=light] .foot .time { background: #0000000d; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; } [data-theme=light] .foot .time::before { display: none; }
+[data-theme=light] .name { color: #1d1d1f; text-shadow: none; }
+[data-theme=light] .name span { padding: 3px 9px; border-radius: 99px; background: #ffffffdb; box-shadow: 0 0 0 .5px #00000014; }
+[data-theme=light] .name.s::before { box-shadow: 0 0 0 1.5px #1d1d1fb3, inset 0 0 0 1.5px #1d1d1fb3; }
+
+/* the picture in the post grows into the map, and shrinks back on return */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+#stage { view-transition-name: open; }
+::view-transition-group(open) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, .9, .3, 1); overflow: clip; }
+::view-transition-old(open), ::view-transition-new(open) { height: 100%; object-fit: cover; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+
+/* clear Liquid Glass for the floating controls, deeper glass (deep) for the menu and the note on a road; solid on weak devices */
+.g { color: var(--on); border-radius: 27px; background: var(--clear); -webkit-backdrop-filter: var(--frost); backdrop-filter: var(--frost); box-shadow: var(--rim); }
+.lens .g.bend { backdrop-filter: var(--lens) var(--bent); }
+.g::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: linear-gradient(155deg, #ffffffc4, #ffffff38 28%, #ffffff12 55%, #ffffff85); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.g.deep { background: var(--deep); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); }
+.plain .g { background: var(--solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.back { position: fixed; left: 16px; top: 16px; width: 48px; height: 48px; display: grid; place-items: center; transition: transform .35s cubic-bezier(.2, 1.4, .4, 1); }
+.back:active { transform: scale(1.06); }
+
+/* the scenario button turns into its menu: the menu starts at the button's size (--sx, --sy) and grows, the button fades, the arrow stays.
+   Only transform and opacity move, so pressing again half way turns it round */
+.scen { position: fixed; z-index: 1; right: calc(16px + var(--side)); top: 16px; font-size: 14px; font-weight: 600; color: var(--on); }
+.scen > button { position: relative; z-index: 2; display: flex; align-items: center; gap: 9px; height: 48px; padding: 0 16px 0 19px; white-space: nowrap; }
+.scen > button span { transition: opacity .2s .1s; }
+.scen > button svg { width: 12px; transition: transform .3s; }
+.pill { position: absolute; inset: 0; transition: opacity .2s .08s; }
+.opts { position: absolute; right: 0; top: 0; display: grid; gap: 14px; width: 340px; padding: 0 16px 18px; visibility: hidden; opacity: 0; transform: scale(var(--sx, .85), var(--sy, .15)); transform-origin: 100% 0; transition: transform .28s cubic-bezier(.4, 0, .2, 1), opacity .16s .12s, visibility 0s .28s; }
+.opts > div { opacity: 0; transform: translateY(-14px); transition: opacity .12s, transform .28s; }
+.opts > div > span { display: block; font-weight: 400; margin: 0 0 6px 3px; }
+.opts > div:first-child > span { line-height: 48px; margin-bottom: -4px; }
+[data-open] > .opts { visibility: visible; opacity: 1; transform: none; transition: transform .42s cubic-bezier(.3, 1.2, .4, 1), opacity .12s, visibility 0s; }
+[data-open] > .opts > div { opacity: 1; transform: none; transition: opacity .24s .1s, transform .42s cubic-bezier(.2, .9, .3, 1); }
+[data-open] > .opts > div + div { transition-delay: .14s, .03s; } [data-open] > .opts > div + div + div { transition-delay: .18s, .06s; }
+[data-open] > .pill, .scen[data-open] > button span { opacity: 0; transition: opacity .12s; }
+.scen[data-open] > button svg { transform: rotate(180deg); }
+.seg { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 3px; border-radius: 99px; background: var(--groove); }
+.seg button { position: relative; height: 44px; border-radius: 99px; }
+.seg i { position: absolute; inset: 3px auto 3px 3px; width: calc((100% - 6px) / var(--n)); border-radius: 99px; background: var(--sel); box-shadow: inset 0 1px 1px #ffffff80, 0 2px 8px #0003; transform: translateX(calc(100% * var(--at, 0))); transition: transform .42s cubic-bezier(.3, 1.25, .45, 1); }
+.foot { position: fixed; left: max(16px, calc((100vw - var(--side) - 700px) / 2)); width: min(700px, calc(100vw - 32px - var(--side))); bottom: calc(12px + env(safe-area-inset-bottom)); color: var(--on); pointer-events: none; }
+.foot > * { pointer-events: auto; }
+#say { font-size: 25px; font-weight: 700; line-height: 1.2; letter-spacing: -.022em; text-wrap: balance; }
+.note { margin: 8px 0 16px; font-size: 14px; line-height: 1.4; color: var(--note); }
+.note button { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--under); }
+.time { position: relative; display: grid; grid-template-columns: 54px 60px 1fr; align-items: center; height: 54px; padding-right: 24px; }
+#play { height: 54px; display: grid; place-items: center; }
+#play svg { fill: currentColor; width: 22px; }
+#clock { font-size: 17px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.track { position: relative; }
+#scrub { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; --p: 12.5%; }
+#scrub::-webkit-slider-runnable-track { height: 5px; border-radius: 5px; background: linear-gradient(90deg, var(--on) var(--p), var(--rest) var(--p)); }
+#scrub::-moz-range-track { height: 5px; border-radius: 5px; background: linear-gradient(90deg, var(--on) var(--p), var(--rest) var(--p)); }
+#scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 18px; margin-top: -6.5px; border-radius: 99px; background: #fff; box-shadow: 0 1px 5px #0006; }
+#scrub::-moz-range-thumb { width: 26px; height: 18px; border: 0; border-radius: 99px; background: #fff; box-shadow: 0 1px 5px #0006; }
+.meta { display: flex; justify-content: space-between; gap: 4px 14px; margin-top: 10px; font-size: 11.5px; line-height: 1.35; color: var(--meta); letter-spacing: 0; }
+.key { flex: none; white-space: nowrap; min-height: 16px; }
+.key i { display: inline-block; width: 56px; height: 5px; border-radius: 5px; margin: 0 7px; vertical-align: 2px; background: var(--ramp); }
+#tip { position: absolute; left: 0; top: 0; width: max-content; max-width: min(300px, 100vw - 24px); pointer-events: none; }
+#tip > div { position: relative; padding: 10px 16px 11px; border-radius: 18px; font-size: 14px; line-height: 1.4; visibility: hidden; opacity: 0; transform: scale(.7); transform-origin: var(--ox, 50%) var(--oy, 100%); transition: transform .22s cubic-bezier(.4, 0, .2, 1), opacity .18s, visibility 0s .22s; }
+#tip.on > div { visibility: visible; opacity: 1; transform: none; transition: transform .36s cubic-bezier(.3, 1.3, .4, 1), opacity .14s, visibility 0s; }
+#tip :is(b, span) { display: block; }
+
+/* everything else, on request */
+.panel { position: fixed; z-index: 3; inset: 0 0 0 auto; width: 440px; padding: 0 28px 48px; background: var(--bg); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; visibility: hidden; transform: var(--away); transition: transform .3s cubic-bezier(.4, 0, .6, 1), visibility 0s .3s; --away: translateX(100%); }
+.open .panel { visibility: visible; transform: none; transition: transform .42s cubic-bezier(.2, .85, .25, 1), visibility 0s; }
+.panel header { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; margin: 0 -28px; padding: 18px 28px 12px; background: var(--bg); }
+.panel h2 { font-size: 21px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.panel header button { width: 44px; height: 44px; margin-right: -10px; display: grid; place-items: center; color: var(--mut); }
+.panel section + section { margin-top: 44px; }
+.panel p { color: var(--mut); font-size: 15px; line-height: 1.45; margin-top: 6px; }
+.panel p + p { margin-top: 12px; }
+.panel a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+dl { margin-top: 10px; }
+dl > div { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+dl > div:first-child { border: 0; }
+dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+dl small { grid-column: 1 / -1; color: var(--mut); font-size: 13px; line-height: 1.35; }
+#curve { width: 100%; margin-top: 18px; overflow: visible; }
+#curve text { fill: var(--mut); stroke: none; font-size: 12px; letter-spacing: 0; }
+#curve line { stroke: var(--line); stroke-width: 1; }
+#curve path { stroke-width: 2.2; }
+#worst { list-style: none; margin-top: 8px; }
+#worst button { width: 100%; display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; text-align: start; border-top: 1px solid var(--line); }
+#worst li:first-child button { border: 0; }
+#worst button:hover, .panel tbody tr:hover { color: var(--blue); }
+#worst span { font-variant-numeric: tabular-nums; }
+.panel .seg { background: var(--fill); margin-top: 12px; font-size: 14px; font-weight: 600; }
+.panel .seg i { background: light-dark(#fff, #636366); box-shadow: 0 0 0 .5px #0002, 0 1px 5px #0002; }
+.panel .key { display: block; white-space: normal; margin-top: 12px; font-size: 13px; color: var(--mut); }
+.panel .key i { width: 80px; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+th { font-weight: 400; color: var(--mut); vertical-align: bottom; }
+th, td { padding: 8px 0 8px 8px; text-align: end; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { padding-left: 0; text-align: start; }
+tbody tr { cursor: pointer; }
+td button { text-align: start; white-space: nowrap; }
+tr[aria-current] td { font-weight: 700; }
+
+@media (min-width: 1000px) { .open { --side: 440px; } }
+@media (max-width: 999px) {
+  .panel { --away: translateY(100%); inset: 12dvh 0 0; width: auto; border-radius: 26px 26px 0 0; padding: 0 20px 40px; box-shadow: 0 -8px 40px #0006; }
+  .panel header { margin: 0 -20px; padding: 16px 20px 10px; }
+}
+@media (max-width: 600px) {
+  .back, .scen { top: 12px; } .back { left: 12px; } .scen { right: 12px; }
+  .scen > button { padding: 0 13px 0 16px; gap: 7px; font-size: 13.5px; letter-spacing: -.02em; }
+  .opts { width: calc(100vw - 24px); }
+  .opts button { font-size: 14px; }
+  .shade { height: 330px; }
+  #say { font-size: 21px; min-height: 2.4em; }
+  .note { font-size: 13.5px; margin-bottom: 14px; }
+  .time { grid-template-columns: 50px 56px 1fr; padding-right: 20px; }
+  .meta { flex-direction: column; }
+}
+@media (max-width: 359px) { .scen > button { font-size: 11.5px; padding: 0 10px 0 12px; } }
+@media (max-width: 734px) { [data-theme=light] .foot { margin-bottom: 0; } [data-theme=light] .foot::before { inset: -14px -16px calc(-12px - env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; } }
+@media (max-height: 480px) { #say { font-size: 18px; } .note { margin: 4px 0 8px; } .meta { margin-top: 5px; font-size: 10.5px; } .meta .key { display: none; } .shade { height: 200px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.plain * { transition: none !important; }
+@media (prefers-contrast: more) { .g, .g.deep { background: light-dark(#fff, #000); -webkit-backdrop-filter: none; backdrop-filter: none; } .g::before { background: var(--on); } }
+</style>
+</head>
+<body>
+<h1 class="sr">Leaving Victoria Park: a traffic simulation</h1>
+<main id="stage" tabindex="0" aria-label="Aerial photograph of Brisbane with simulated traffic. Arrow keys move, plus and minus zoom, zero shows the whole area, space plays.">
+<div id="map"><canvas class="r"></canvas><canvas class="r"></canvas><canvas id="lights"></canvas></div>
+<div id="names" aria-hidden="true"></div>
+<div id="tip" role="status"><div class="g deep"></div></div>
+</main>
+<div class="shade"></div>
+<a class="g bend back" href="/digital-twins/part-4-brisbane-2032-egress-with-sumo.html" aria-label="Back to the post"><svg width="20" viewBox="0 0 20 20"><path d="M12.5 4 6.5 10l6 6"/></svg></a>
+<div class="scen" id="scen">
+<button type="button" id="now" aria-expanded="false" aria-controls="opts"><span></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.2 4 4 4-4"/></svg></button>
+<i class="g bend pill"></i>
+<div class="g deep opts" id="opts">
+<div><span id="la">People attending</span><div class="seg" data-dim="a" role="group" aria-labelledby="la"><button type="button" data-k="40">40,000</button><button type="button" data-k="63">63,000</button><button type="button" data-k="80">80,000</button></div></div>
+<div><span id="lm">Leaving by car</span><div class="seg" data-dim="m" role="group" aria-labelledby="lm"><button type="button" data-k="car">45%</button><button type="button" data-k="tra">25%</button></div></div>
+<div><span id="lr">Released from the car parks</span><div class="seg" data-dim="r" role="group" aria-labelledby="lr"><button type="button" data-k="sim">At once</button><button type="button" data-k="stg">Over 90 min</button></div></div>
+</div>
+</div>
+<div class="foot">
+<p id="say" aria-live="polite">Loading the simulation</p>
+<p class="note"><span id="out"></span> The demand is assumed, and each run uses one random seed. <button type="button" id="more" aria-controls="panel" aria-expanded="false">All figures and limits</button></p>
+<div class="g bend time">
+<button type="button" id="play" aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12l10-6z"/></svg></button>
+<div id="clock">22:00</div>
+<div class="track"><input type="range" id="scrub" min="0" max="14400" step="30" value="1800" aria-label="Time after the gates open at 21:30"></div>
+</div>
+<div class="meta"><span class="key" id="key"></span><span>Photograph © State of Queensland, CC BY-NC. © OpenStreetMap</span></div>
+</div>
+<aside class="panel" id="panel" aria-label="All figures and limits">
+<header><h2>All figures and limits</h2><button type="button" id="shut" aria-label="Close"><svg width="18" viewBox="0 0 18 18"><path d="m3 3 12 12M15 3 3 15"/></svg></button></header>
+<section><dl id="run"></dl></section>
+<section><h2>Delay near the stadium</h2><p>How long it takes to drive the streets around the stadium, compared with driving them when they are empty. At 2× it takes twice as long. Times count from 21:30, when the gates open.</p><dl id="near"></dl><svg id="curve" viewBox="0 0 384 170" role="img" aria-label="Line chart of the same comparison over the four hours of this run"></svg></section>
+<section><h2>Roads with the most delay</h2><p>The time lost by all vehicles together over the whole run, in vehicle-hours. Press a road to see it on the map.</p><ol id="worst"></ol></section>
+<section><h2>What the map shows</h2><p>Road colours use the 15 minutes around the chosen time. A road without colour had no traffic in the simulation then. Dotted roads are tunnels. The photograph was taken by day in 2022, and dark mode darkens it. Press a road for its figures.</p>
+<div class="seg" data-dim="view" role="group" aria-label="Colour the roads by"><button type="button" data-k="cong">Delay</button><button type="button" data-k="diff">Effect of the event</button></div><span class="key" id="key2"></span>
+<p>The small lights are the vehicles SUMO counted on each road, evenly spaced and moving at the speed it measured. The brighter ones are single vehicles followed through the run, with their position recorded every 30 seconds: white for 260 cars leaving the event, blue for 90 others. Between two records they follow the shortest route along the streets.</p></section>
+<section><h2>All 12 runs</h2><p>The first two times are when 95% of the cars had left the car parks and when 95% had reached a main road, in minutes after 21:30. The average trip is from car park to main road, also in minutes. The last column is the delay near the stadium at 22:30. Press a run to load it.</p>
+<table><thead><tr><th scope="col">Run</th><th scope="col">Cars</th><th scope="col">Car parks clear</th><th scope="col">At main road</th><th scope="col">Average trip</th><th scope="col">Delay, 22:30</th></tr></thead><tbody id="runs"></tbody></table></section>
+<section><h2>Method and limits</h2>
+<p>A stadium crowd leaves, the gates open at 21:30, and the map shows the next four hours of traffic. All 12 runs and one evening without an event were computed in advance with SUMO 1.27, at its mesoscopic level of detail, on OpenStreetMap roads, so your browser only replays them and nothing is estimated between runs.</p>
+<p>The results show directions only, because the demand is synthetic, each run uses one random seed, and nothing is calibrated against traffic counts in Brisbane.</p>
+<p>No survey stands behind the demand. I chose the number of people in each car (2.5), the shares leaving by car (45% and 25%), the release windows (30 and 90 minutes) and how many cars take each of the ten main roads out.</p>
+<p>Crowding at the gates and inside the concourse is not modelled, and people who leave by rail or bus are assumed to add no road traffic beyond the usual level.</p>
+<p>Figures that could be defended would need the mode-split targets of the 2032 transport plan, station capacities from TransLink, the street closures planned for events, several random seeds, and calibration against traffic counts.</p></section>
+<section><h2>Photograph and map data</h2>
+<p>The photograph comes from the <a href="https://www.data.qld.gov.au/dataset/queensland-imagery-latest-state-program-public-basemap-service">Queensland Imagery Latest State Program</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, with its brightness changed. Includes material © State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development); © Planet Labs Netherlands B.V. reproduced under licence from Planet and Geoplex, all rights reserved, 2026.</p>
+<p>In consideration of the State of Queensland permitting use of this data you acknowledge and agree that the State gives no warranty in relation to the data (including accuracy, reliability, completeness, currency or suitability) and accepts no liability (including without limitation, liability in negligence) for any loss, damage or costs (including consequential damage) relating to any use of the data.</p>
+<p>Streets © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Open Database License.</p></section>
+</aside>
+<noscript><p style="position:fixed;inset:40% 0 auto;text-align:center;color:var(--on)">This map needs JavaScript.</p></noscript>
+<script src="brisbane-egress.js"></script>
+</body>
+</html>

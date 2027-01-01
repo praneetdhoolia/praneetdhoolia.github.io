@@ -1,459 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- shell:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inside the Newcastle twin: how a synthetic city is built, run and checked - Praneet Dhoolia</title>
-<meta name="description" content="Every stage of the Newcastle twin, from open data to a scored run: the study area, the network, the timetables, the signals and level crossings, the synthetic population and their days, the simulation that lets them choose, how each run is checked, and what it takes to run one.">
+<title>Inside the Newcastle twin - Praneet Dhoolia</title>
+<meta name="description" content="Each stage of the twin, from public data to a checked result: network, timetables, signals, population, simulation and cost.">
 <link rel="canonical" href="https://praneetdhoolia.github.io/digital-twins/part-6-inside-the-newcastle-twin.html">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script>(function(n){var t;try{t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(matchMedia('(prefers-reduced-transparency:reduce)').matches||n.deviceMemory<=4||n.hardwareConcurrency<=4||!CSS.supports('(backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))'))document.documentElement.classList.add('plain');if(!/Mac|iP/.test(n.platform)){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='/assets/fonts/inter.woff2';document.head.appendChild(l)}})(navigator)</script>
+<script src="/assets/page.js" defer></script>
+<!-- /shell:head -->
 </head>
 <body>
+<!-- shell:bars -->
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="g" id="home" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.4 12 3.9l9 7.5M5.8 9.4V20h12.4V9.4"/></svg></a><nav><button type="button" class="g" id="mode" aria-label="Dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="g" href="/about/">About</a></nav></header>
+<!-- /shell:bars -->
+<main id="main">
+<article>
+<h1>Inside the Newcastle twin</h1>
+<!-- shell:when -->
+<p class="when"><time datetime="2026-10">October 2026</time>, part 6 of <a href="/digital-twins/">Building a city digital twin</a></p>
+<!-- /shell:when -->
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="home" href="/">Praneet Dhoolia</a>
-    <nav>
-      <a href="/">Writing</a>
-      <a href="/about/">About</a>
-    </nav>
-  </div>
-</header>
+<figure class="wide"><div class="views"><picture class="lt"><source media="(max-width: 734px)" type="image/avif" srcset="/media/twin/day/day-phone-tram.800.avif 800w, /media/twin/day/day-phone-tram.1200.avif 1200w" sizes="100vw" width="1200" height="1200"><source type="image/avif" srcset="/media/twin/day/day-tram.1200.avif 1200w, /media/twin/day/day-tram.1840.avif 1840w, /media/twin/day/day-tram.2400.avif 2400w" sizes="(max-width: 734px) 100vw, 920px"><img loading="lazy" src="/media/twin/day/day-tram.1200.webp" width="2400" height="1301" alt="Central Newcastle from above. A resident walks from home to the interchange, takes the light rail to work, walks to a shop, then walks home. A second view shows the same day by car." fetchpriority="high"></picture><picture class="dk"><source media="(max-width: 734px)" type="image/avif" srcset="/media/twin/day-phone-tram.800.avif 800w, /media/twin/day-phone-tram.1200.avif 1200w" sizes="100vw" width="1200" height="1200"><source type="image/avif" srcset="/media/twin/day-tram.1200.avif 1200w, /media/twin/day-tram.1840.avif 1840w, /media/twin/day-tram.2400.avif 2400w" sizes="(max-width: 734px) 100vw, 920px"><img loading="lazy" src="/media/twin/day-tram.1200.webp" width="2400" height="1301" alt="Central Newcastle from above. A resident walks from home to the interchange, takes the light rail to work, walks to a shop, then walks home. A second view shows the same day by car." fetchpriority="high"></picture><div class="seg g clear" role="group" aria-label="Way of travelling" style="--n:2"><i></i><button type="button" aria-pressed="true" data-v="tram">Light rail</button><button type="button" aria-pressed="false" data-v="car">Car</button></div></div><figcaption>An invented resident on real streets, with estimated minutes. Photograph © State of New South Wales (Spatial Services). Map data © OpenStreetMap contributors.</figcaption></figure>
+<p>Each of the 612,667 people in <a href="/digital-twins/part-5-a-synthetic-city-held-to-reality.html">my copy of Newcastle</a> gets a day like this one, with places to be, real streets to get there, and a choice of how to go. How that day is put together also explains some of the gaps I reported in Part 5.</p>
+<p>Scripts build all of it from public data, and nothing is edited by hand. A simulator then runs everyone’s day at once, 250 times over, while people try other ways to get around.</p>
+<h2>The people</h2>
+<p>The census publishes totals for small areas: ages, jobs, incomes, household sizes, cars. I draw people and households until they add up to those totals. The result is 612,667 residents, against 611,915 counted in 2021.</p>
+<p>Their days are round trips from home to real places, as long as the trips in the state’s travel survey. Some depend on other people. A child’s school trip is tied to a parent with a licence and a car, and in a third of households the drivers outnumber the cars.</p>
+<h2>The streets</h2>
+<figure class="wide" data-zoom><picture class="lt"><source media="(max-width: 734px)" type="image/avif" srcset="/media/twin/day/newcastle-street-paths-phone.800.avif 800w, /media/twin/day/newcastle-street-paths-phone.avif 1200w" sizes="100vw" width="1200" height="1200"><source type="image/avif" srcset="/media/twin/day/newcastle-street-paths.1200.avif 1200w, /media/twin/day/newcastle-street-paths.1840.avif 1840w, /media/twin/day/newcastle-street-paths.2400.avif 2400w" sizes="(max-width: 734px) 100vw, 920px"><img src="/media/twin/day/newcastle-street-paths.1200.webp" width="2400" height="1500" alt="Central Newcastle from above, with its roads and a dense web of footpaths, stairs and cycle paths drawn on them." loading="lazy" decoding="async"></picture><picture class="dk"><source media="(max-width: 734px)" type="image/avif" srcset="/media/twin/newcastle-street-paths-phone.800.avif 800w, /media/twin/newcastle-street-paths-phone.avif 1200w" sizes="100vw" width="1200" height="1200"><source type="image/avif" srcset="/media/twin/newcastle-street-paths.1200.avif 1200w, /media/twin/newcastle-street-paths.1840.avif 1840w, /media/twin/newcastle-street-paths.2400.avif 2400w" sizes="(max-width: 734px) 100vw, 920px"><img src="/media/twin/newcastle-street-paths.1200.webp" width="2400" height="1500" alt="Central Newcastle from above, with its roads and a dense web of footpaths, stairs and cycle paths drawn on them." loading="lazy" decoding="async"></picture><figcaption>The streets and footpaths of central Newcastle in the twin. Photograph © State of New South Wales (Spatial Services). Map data © OpenStreetMap contributors.</figcaption></figure>
+<p>Roads and footpaths come from OpenStreetMap. Footpaths have links of their own, so a walk can be shorter than the drive. Buses, trains, the light rail and the ferry follow the 2026 timetable.</p>
+<figure class="wide"><div class="views"><picture class="lt"><source media="(max-width: 734px)" type="image/avif" srcset="/media/twin/day/street-phone-signals.800.avif 800w, /media/twin/day/street-phone-signals.1200.avif 1200w" sizes="100vw" width="1200" height="1200"><source type="image/avif" srcset="/media/twin/day/street-signals.1200.avif 1200w, /media/twin/day/street-signals.1840.avif 1840w, /media/twin/day/street-signals.2400.avif 2400w" sizes="(max-width: 734px) 100vw, 920px"><img src="/media/twin/day/street-signals.1200.webp" width="2400" height="1554" alt="Steel Street and Hunter Street from above, with the parts the model holds drawn on them: a line in every car lane, two light rail tracks, footpaths, bus stops and traffic signals. A second view shows a railway level crossing with its boom gates." loading="lazy" decoding="async"></picture><picture class="dk"><source media="(max-width: 734px)" type="image/avif" srcset="/media/twin/street-phone-signals.800.avif 800w, /media/twin/street-phone-signals.1200.avif 1200w" sizes="100vw" width="1200" height="1200"><source type="image/avif" srcset="/media/twin/street-signals.1200.avif 1200w, /media/twin/street-signals.1840.avif 1840w, /media/twin/street-signals.2400.avif 2400w" sizes="(max-width: 734px) 100vw, 920px"><img src="/media/twin/street-signals.1200.webp" width="2400" height="1554" alt="Steel Street and Hunter Street from above, with the parts the model holds drawn on them: a line in every car lane, two light rail tracks, footpaths, bus stops and traffic signals. A second view shows a railway level crossing with its boom gates." loading="lazy" decoding="async"></picture><div class="seg g clear" role="group" aria-label="Place shown" style="--n:2"><i></i><button type="button" aria-pressed="true" data-v="signals">Signals</button><button type="button" aria-pressed="false" data-v="crossing">Level crossing</button></div></div><figcaption>What the model holds at Steel Street, and at the Clyde Street crossing. Photograph © State of New South Wales (Spatial Services). Map data © OpenStreetMap contributors.</figcaption></figure>
+<p>The transport department would not release its signal timings, so at the 14 signalled junctions along the light rail I run the published logic of its adaptive system, SCATS, which measures how full each approach was and adjusts the next cycle.</p>
+<p>The two level crossings close 405 times a weekday. Freight trains exist only as closures, because putting them on the passenger tracks would invent interactions that nobody has observed.</p>
+<h2>The choice</h2>
+<p>Nobody is told how to travel. Instead, each person’s day gets a score: time at work or at home earns points, and travel time, waiting, fares and parking cost them. After each round, most of the people who change anything go back to a day they have tried before, choosing by its score, and the rest try a new route, a new departure time or another way to travel.</p>
+<p>The simulator is <a href="https://www.matsim.org/">MATSim</a>. I added behaviour it needed: a passenger rides in a real driver’s car, taxis can run out, and a full bus feels worse than an empty one.</p>
+<h2>What still goes wrong</h2>
+<p>Every 100 rounds, the run is compared with twelve real figures. If one is out by 20% or more, I stop and look for the cause. Seven runs have finished since 9 September, and none has more than two of the twelve within 10%.</p>
+<p>Some of the causes are known. The walk to a parked car costs nothing, so people drive 59% of trips under a kilometre. Almost half of the searches for a public transport journey find no route.</p>
+<p>The least reliable part has been the computer itself. A run takes about 28 hours, so an interruption late in one is expensive, and a forced Windows update ended one at round 237 of 250.</p>
+<details class="more"><summary>All the figures</summary>
+<p>Each stage is a script that reads the one before, and all can run again from the raw downloads. The scripts write 968 files. A manifest records each file’s hash (a fingerprint of its contents), row count, script, source, retrieval date and licence: ODbL (share-alike) if built from OpenStreetMap, otherwise CC-BY. The build fails if a file changes and its entry does not.</p>
+<table><thead><tr><th>Public data</th><th>Used for</th></tr></thead><tbody><tr><td>OpenStreetMap</td><td>Roads, paths and places</td></tr><tr><td>Timetables</td><td>Bus, train, light rail and ferry</td></tr><tr><td>2021 census</td><td>Tables for 1,500 areas</td></tr><tr><td>Licence counts</td><td>By council and age</td></tr><tr><td>Travel survey</td><td>Trips, purposes and lengths</td></tr><tr><td>Ridership and road counts</td><td>Checking only. Ridership is from Opal, the state’s transport card</td></tr></tbody></table>
+<p>The twin covers Newcastle, Lake Macquarie, Maitland, Cessnock and Port Stephens. An early rectangle typed by hand left 87 census areas outside the road network, unnoticed for three build stages. The extent now comes from the council boundaries, and a check allows no coordinate in the code.</p>
+<table><thead><tr><th colspan="2">Streets</th></tr></thead><tbody><tr><td>Study area</td><td>4,086 km², 1,500 census areas (<span class="t" data-k="sa1">SA1s</span>), with a 5 km margin</td></tr><tr><td>Download</td><td>Ten themed layers, such as roads, rail, footpaths, buildings and places, in tiles. <a href="https://github.com/matsim-org/pt2matsim">pt2matsim</a> turns them into a network measured in metres</td></tr><tr><td>Paths</td><td>40,203 footpaths, cycle paths, stairs and tracks, added as walking and cycling links</td></tr><tr><td>Access rules</td><td>A path’s own tags (<code>foot=</code>, <code>bicycle=</code>, <code>access=</code>) override the default for its class. This rewrote 4,484 paths and dropped 2,252</td></tr><tr><td>Size</td><td>Grew from 181,892 to 368,230 links, which counts every road, path and railway link before a run. Part 5 counts the paths in the network of a run, which also holds 20,920 links for walking against one-way streets. That is probably why its figures add up to 370,444</td></tr><tr><td>Speed limits</td><td>The transport department’s speed zones</td></tr><tr><td>Slopes</td><td>The Copernicus 30-metre elevation model. Walkers and cyclists slow down uphill</td></tr></tbody></table>
+<p>Fifteen timetable feeds (<span class="t" data-k="gtfs">GTFS</span>) cover 2026, four earlier periods back to 2014 for the light rail question, and scenario variants. All are placed on the network in one pass per build, because the tool is not repeatable: two passes over the same inputs put nearly one route in five on different streets. Weekday, weekend and scenario timetables are cut from that result, so compared runs share routes. All 1,270 routes are placed, every stop is on a link, and each vehicle type has its seated and standing capacity.</p>
+<table><thead><tr><th>Weekday departures</th><th class="n">Trips</th></tr></thead><tbody><tr><td>Bus</td><td class="n">1,448</td></tr><tr><td>Train</td><td class="n">332</td></tr><tr><td>Light rail</td><td class="n">252</td></tr><tr><td>Ferry</td><td class="n">107</td></tr></tbody></table>
+<p>Buses peak at about 173 an hour at 07:00 and 235 at 15:00, when the school buses run and carry the simulated school trips. In the middle of the day there are 60 to 70. Trains, light rail and ferries run a steady 5 to 20 an hour each. Hourly values were read from an image of the original chart.</p>
+<table><thead><tr><th colspan="2">Signals and crossings</th></tr></thead><tbody><tr><td>After each cycle</td><td>An intersection measures how saturated each approach was (<span class="t" data-k="scats">SCATS</span>)</td></tr><tr><td>Cycle length</td><td>Moves by 6 seconds towards a saturation of 0.90, within 30 to 150 seconds</td></tr><tr><td>Green time</td><td>Divided again between approaches</td></tr><tr><td>Offsets between intersections</td><td>Not released, so recorded as missing and not adapted</td></tr><tr><td>Level crossings</td><td>405 closures a weekday, from the passenger timetable and a coal-chain survey, written as 2,478 timed changes to road links</td></tr></tbody></table>
+<p>Each census area reproduces the published household size, dwelling type, cars, age, sex, work, study and income. Every household size band is within 0.6 percentage points.</p>
+<table><thead><tr><th>Residents by age, thousands</th><th class="n">Men</th><th class="n">Women</th></tr></thead><tbody><tr><td>85 and over</td><td class="n">5.9</td><td class="n">10.5</td></tr><tr><td>80 to 84</td><td class="n">9.5</td><td class="n">11.3</td></tr><tr><td>75 to 79</td><td class="n">9.5</td><td class="n">11.2</td></tr><tr><td>70 to 74</td><td class="n">17.1</td><td class="n">18.8</td></tr><tr><td>65 to 69</td><td class="n">17.2</td><td class="n">18.7</td></tr><tr><td>60 to 64</td><td class="n">20.3</td><td class="n">21.9</td></tr><tr><td>55 to 59</td><td class="n">20.3</td><td class="n">22.3</td></tr><tr><td>50 to 54</td><td class="n">20.7</td><td class="n">21.4</td></tr><tr><td>45 to 49</td><td class="n">20.5</td><td class="n">21.4</td></tr><tr><td>40 to 44</td><td class="n">20.4</td><td class="n">21.6</td></tr><tr><td>35 to 39</td><td class="n">20.8</td><td class="n">21.8</td></tr><tr><td>30 to 34</td><td class="n">22.0</td><td class="n">22.8</td></tr><tr><td>25 to 29</td><td class="n">21.6</td><td class="n">22.6</td></tr><tr><td>20 to 24</td><td class="n">21.2</td><td class="n">20.5</td></tr><tr><td>15 to 19</td><td class="n">15.8</td><td class="n">14.9</td></tr><tr><td>10 to 14</td><td class="n">12.0</td><td class="n">11.4</td></tr><tr><td>5 to 9</td><td class="n">12.2</td><td class="n">11.2</td></tr><tr><td>0 to 4</td><td class="n">11.0</td><td class="n">10.2</td></tr></tbody></table>
+<p>Licence rates are published counts divided by residents, for each council area and age band. Households own the cars the census reports, as named vehicles. In 81,384 households, a third, licensed drivers outnumber cars and compete for them. Income sets how much a dollar matters.</p>
+<table><thead><tr><th>Residents with a driver licence</th><th class="n">Share</th></tr></thead><tbody><tr><td>17 to 19</td><td class="n">64%</td></tr><tr><td>18 to 24</td><td class="n">78%</td></tr><tr><td>25 to 34</td><td class="n">94%</td></tr><tr><td>35 to 44</td><td class="n">100%</td></tr><tr><td>Up to 84</td><td class="n">Over 90%</td></tr><tr><td>Over 85</td><td class="n">51%</td></tr></tbody></table>
+<p>Ages and licence shares were read from images of the original charts. They agree with the project’s files.</p>
+<p>The plans reach 3.470 trips per person, against the survey’s 3.473. A distance model, solved for each purpose and home council, matches trip lengths to the survey. For people without a car, its decay per kilometre is 1.25 times faster, so they choose nearer places. Passengers ride only with a car owner making that trip.</p>
+<table><thead><tr><th>Residents’ planned weekday trips: 2,275,503</th><th class="n">Straight line</th><th class="n">Trips</th></tr></thead><tbody><tr><td>Home and other errands</td><td class="n">8.8 km</td><td class="n">706,252</td></tr><tr><td>Home and work</td><td class="n">13.3 km</td><td class="n">413,430</td></tr><tr><td>Dropping off or picking up someone</td><td class="n">5.9 km</td><td class="n">349,846</td></tr><tr><td>Home and shopping</td><td class="n">7.5 km</td><td class="n">345,341</td></tr><tr><td>Between two places away from home</td><td class="n">7.5 km</td><td class="n">286,477</td></tr><tr><td>Home and school or study</td><td class="n">4.1 km</td><td class="n">126,161</td></tr><tr><td>Work-based trips, which can fall in the middle of the day</td><td class="n">14.4 km</td><td class="n">47,996</td></tr></tbody></table>
+<p>A run simulates a quarter of the population, drawn by household so families stay together, with road capacity, seats and standing room scaled to match. Everyone travels together in queues, where every mode takes up space. Each resident remembers up to eight plans. After 80% of the rounds they choose only among those, so the last rounds show where they settled. No mode share is an input, and each mode’s constant keeps its original value, so a missed target shows missing behaviour.</p>
+<table><thead><tr><th colspan="2">How a day is scored and changed</th></tr></thead><tbody><tr><td>Time at activities</td><td>Earns 6 points an hour</td></tr><tr><td>Travel time</td><td>Costs by purpose, at values from the literature: $18.60 an hour for a commute</td></tr><tr><td>Waiting and walking to a stop</td><td>Cost more than riding</td></tr><tr><td>Each transfer</td><td>Costs the same as 8 minutes, tested from 3 to 15</td></tr><tr><td>Fares</td><td>The published Opal schedule</td></tr><tr><td>Parking</td><td>Priced by the number of jobs nearby, up to $3.20 an hour, at 7,710 facilities</td></tr><tr><td>Changes</td><td>About 30% of revisions are new: 15% a route, 10% a mode for a round trip, 5% a departure time. The other 70% choose a remembered plan by score</td></tr></tbody></table>
+<table><thead><tr><th colspan="2">Added to MATSim in Java</th></tr></thead><tbody><tr><td>Lifts</td><td>A passenger boards the driver’s actual car, and the driver detours to collect them</td></tr><tr><td>Taxis</td><td>The fleet is 800 at full scale, so a request can be refused and the traveller chooses again</td></tr><tr><td>Household cars</td><td>A driver may find the shared car already out</td></tr><tr><td>Crowding</td><td>Full buses and trains feel worse</td></tr><tr><td>Cycling and walking</td><td>Heavy traffic feels worse to cyclists, and hills slow both</td></tr></tbody></table>
+<table><thead><tr><th>Target</th><th>Source</th></tr></thead><tbody><tr><td>Car, passenger, walk, bike, motorbike, bus</td><td>Share of residents’ trips, from the travel survey</td></tr><tr><td>Taxi</td><td>Share of residents’ trips, from industry trip counts</td></tr><tr><td>Train, light rail, ferry</td><td>Weekday Opal boardings</td></tr><tr><td>Truck</td><td>Road counts</td></tr><tr><td>Freight train</td><td>The timetable and the published coal-chain survey</td></tr></tbody></table>
+<p>Of 210 validation targets, the calibration code has never read 143. They will be opened once, at the end.</p>
+<p>Any change that can move results starts a new family, such as F39, and runs are never compared across families. Within one, differences are read as bands. Three runs of one build with the same seed diverged by the second round, as parallel threads draw random numbers in a different order, yet their mode shares came out the same.</p>
+<div class="scroll"><table><thead><tr><th>Difference from the real figure</th><th class="n">9 Sep, F32</th><th class="n">12 Sep, F35</th><th class="n">15 Sep, F35</th><th class="n">16 Sep, F35</th><th class="n">26 Sep, F37</th><th class="n">29 Sep, F38</th><th class="n">29 Sep, F39</th></tr></thead><tbody><tr><td>Car</td><td class="n">+11%</td><td class="n">+10%</td><td class="n">+9%</td><td class="n">+10%</td><td class="n">+4%</td><td class="n">+6%</td><td class="n">+9%</td></tr><tr><td>Passenger</td><td class="n">−41%</td><td class="n">−42%</td><td class="n">−41%</td><td class="n">−40%</td><td class="n">−14%</td><td class="n">−25%</td><td class="n">−25%</td></tr><tr><td>Walk</td><td class="n">−26%</td><td class="n">−12%</td><td class="n">−12%</td><td class="n">−12%</td><td class="n">−21%</td><td class="n">−27%</td><td class="n">−25%</td></tr><tr><td>Taxi</td><td class="n">+202%</td><td class="n">+131%</td><td class="n">+143%</td><td class="n">+133%</td><td class="n">+130%</td><td class="n">+169%</td><td class="n">+161%</td></tr><tr><td>Bike</td><td class="n">+113%</td><td class="n">+202%</td><td class="n">+198%</td><td class="n">+188%</td><td class="n">+131%</td><td class="n">+144%</td><td class="n">+149%</td></tr><tr><td>Motorbike</td><td class="n">+12%</td><td class="n">−6%</td><td class="n">−6%</td><td class="n">−5%</td><td class="n">−7%</td><td class="n">+466%</td><td class="n">−4%</td></tr><tr><td>Bus</td><td class="n">+45%</td><td class="n">−16%</td><td class="n">−12%</td><td class="n">−18%</td><td class="n">−11%</td><td class="n">−30%</td><td class="n">−31%</td></tr><tr><td>Train</td><td class="n">+221%</td><td class="n">+55%</td><td class="n">+60%</td><td class="n">+55%</td><td class="n">+188%</td><td class="n">+118%</td><td class="n">+119%</td></tr><tr><td>Light rail</td><td class="n">−59%</td><td class="n">−74%</td><td class="n">−71%</td><td class="n">−69%</td><td class="n">−58%</td><td class="n">−72%</td><td class="n">−74%</td></tr><tr><td>Ferry</td><td class="n">+40%</td><td class="n">+66%</td><td class="n">+45%</td><td class="n">+56%</td><td class="n">+119%</td><td class="n">+116%</td><td class="n">+95%</td></tr><tr><td>Modes within 10%, of 12</td><td class="n">0</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">1</td><td class="n">2</td></tr></tbody></table></div>
+<p>This covers every run since 9 September that reached its last round, all read against the same targets. The runs belong to different families, so the columns are not compared with each other. A change in F38 made motorbike far worse, and F39 fixed it.</p>
+<table><thead><tr><th colspan="2">Cost of a run</th></tr></thead><tbody><tr><td>Computer</td><td>One Windows workstation with 64 GB of memory</td></tr><tr><td>Quarter-sample run</td><td>16 threads and 48 GB of Java memory</td></tr><tr><td>250 rounds</td><td>About 28 hours</td></tr><tr><td>Probe before a full run</td><td>Four rounds, about 45 minutes. The full run starts only once its measured cost is approved</td></tr><tr><td>Runs killed by</td><td>A forced Windows Update restart at round 237 of 250, a disk controller crash, and a shutdown from the Start menu</td></tr><tr><td>Rules since then</td><td>The launcher refuses to start unless updates are paused past the expected end. It runs separately from any login session, and can resume from the last checkpoint</td></tr></tbody></table>
+<table><thead><tr><th>How the 250 runs on disk ended</th><th class="n">Runs</th></tr></thead><tbody><tr><td>Short probes, to measure the cost of a change</td><td class="n">139</td></tr><tr><td>Failed before finishing</td><td class="n">50</td></tr><tr><td>Aborted by hand</td><td class="n">36</td></tr><tr><td>Full runs that reached their last round</td><td class="n">12</td></tr><tr><td>Full runs stopped at a check or a limit</td><td class="n">12</td></tr><tr><td>No record</td><td class="n">1</td></tr></tbody></table>
+<p>Runs that died used 41% of machine hours.</p>
+<p>All 600 values that can affect a run are declared in a <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/cities/newcastle/docs/reference/CONFIG_REFERENCE.md">public registry</a>, with units and source. A check finds no number that a script decided for itself. Decisions go into a dated record that is only added to.</p>
+<table><thead><tr><th>Source of the 600 values</th><th class="n">Values</th></tr></thead><tbody><tr><td>Assumed: tested over a range, or held fixed for a stated reason</td><td class="n">223</td></tr><tr><td>Definition, such as a unit or a switch</td><td class="n">152</td></tr><tr><td>Literature, also with a range or a stated reason</td><td class="n">87</td></tr><tr><td>Derived: calculated from this city’s data</td><td class="n">56</td></tr><tr><td>Measured from this city’s data</td><td class="n">43</td></tr><tr><td>Observed in this city’s data</td><td class="n">39</td></tr></tbody></table>
+<p>Still missing, besides the two gaps above:</p>
+<ul>
+<li>Without a car, lift or service, people can only walk, cycle or take a taxi. They cycle and take taxis far more than real people do.</li>
+<li>The spread between runs with different seeds is not yet measured.</li>
+<li>The signal offsets were not released.</li>
+</ul></details>
+<details><summary>Sources</summary><ul class="src">
+<li>Example day: routes calculated on the twin’s own roads and paths, at 4.7 km/h on foot and 25 km/h by car, without waiting. Light rail time from its timetable. Street pictures: the twin’s road, footpath, stop and signal files, with shapes from OpenStreetMap. Paths that OpenStreetMap has since removed or renumbered are missing. The gates are drawn where the photograph shows them</li>
+<li>Departures, people and trips: run <code>20260929T072135_250it_25pct</code> and the population and weekday trip files. Run history: <code>report_mode_ridership.py</code> on each completed run. Run endings: the run index</li>
+<li>Map data © OpenStreetMap contributors (ODbL). Photographs: NSW Imagery © State of New South Wales (Spatial Services)</li>
+<li><a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/network-and-inputs.md">Network and timetables</a>, <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/walk-and-bike.md">footpaths</a>, <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/signals-and-crossings.md">signals and crossings</a></li>
+<li><a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/population-and-demand.md">Population and daily plans</a>, <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/seed-and-choice-set.md">choices and revisions</a>, <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/ride-and-pairing.md">lifts</a>, <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/taxi-and-rideshare.md">taxis</a></li>
+<li><a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/public-transport-and-yardsticks.md">Targets</a>, <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/monitoring-and-gates.md">monitoring</a>, <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/sampling-and-families.md">sampling and families</a>, <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/runs-and-economics.md">running costs</a></li>
+<li><a href="https://www.matsim.org/">MATSim</a>. Horni, Nagel and Axhausen (editors), <a href="https://doi.org/10.5334/baw"><cite>The Multi-Agent Transport Simulation MATSim</cite></a>, Ubiquity Press, 2016. <a href="https://github.com/matsim-org/pt2matsim">pt2matsim</a></li>
+</ul></details>
 
-<main class="wrap">
-
-  <div class="post-header">
-    <p class="eyebrow ruled"><span><a href="/digital-twins/">City digital twin</a> &middot; Part 6 &middot; How it works</span></p>
-    <h1>Inside the Newcastle twin: <em>how a synthetic city is built, run and checked</em></h1>
-    <p class="standfirst">This post opens up the Newcastle twin stage by stage, from open data to a scored run: the study area, the road and path network, the timetables, the traffic signals and level crossings, the synthetic population and their days, the simulation that lets them choose how to travel, how each run is checked against the real city, and what it takes to run one.</p>
-    <p class="date"><time datetime="2026-10">October 2026</time> &middot; ~14 min read &middot; Part 6 of a series</p>
-  </div>
-
-  <article class="post-body">
-
-<section>
-  <h2>The pipeline</h2>
-  <p><a class="t" data-ref="Part 5 &middot; The synthetic city"
-     data-tip="A working twin of Greater Newcastle: six hundred thousand synthetic residents travelling by twelve modes on the real roads and timetables, checked against the real city."
-     href="/digital-twins/part-5-a-synthetic-city-held-to-reality.html">Previously</a> I showed what the twin looks like and how close it gets to the real city. Underneath is a pipeline of scripts. Each stage reads what the stage before produced, and each can be rerun from the raw downloads. Nothing in the chain is edited by hand.</p>
-
-  <figure>
-    <div class="fig-scroll">
-    <svg viewBox="0 0 720 330" role="img" aria-label="The twin's pipeline in five columns. Sources: OpenStreetMap, the transport timetables, the 2021 census, licence counts, the household travel survey, and observed ridership and counts. Built: the network, the mapped timetables, signals and crossings, the synthetic population, and their daily plans. Run: MATSim, 250 rounds on a 25 percent sample. Checked: twelve modes against their targets, with gates and a held-back set. Seen: the viewer and the scoreboard.">
-      <defs>
-        <pattern id="p6g1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
-        <marker id="p6m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-soft)"/></marker>
-      </defs>
-      <rect x="0" y="0" width="720" height="330" fill="url(#p6g1)"/>
-      <text class="sv-band" x="12" y="22">SOURCES</text>
-      <text class="sv-band" x="196" y="22" style="fill:var(--ink)">BUILT</text>
-      <text class="sv-band" x="384" y="22" style="fill:var(--ink)">RUN</text>
-      <text class="sv-band" x="500" y="22" style="fill:var(--ink)">CHECKED</text>
-      <text class="sv-band" x="622" y="22" style="fill:var(--ink)">SEEN</text>
-
-      <g>
-        <rect x="12" y="36" width="160" height="40" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text class="sv-lab" x="22" y="53">OpenStreetMap</text><text class="sv-sub" x="22" y="68">roads, paths, places</text>
-        <rect x="12" y="82" width="160" height="40" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text class="sv-lab" x="22" y="99">timetables (GTFS)</text><text class="sv-sub" x="22" y="114">bus, train, tram, ferry</text>
-        <rect x="12" y="128" width="160" height="40" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text class="sv-lab" x="22" y="145">2021 census</text><text class="sv-sub" x="22" y="160">tables for 1,500 areas</text>
-        <rect x="12" y="174" width="160" height="40" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text class="sv-lab" x="22" y="191">licence counts</text><text class="sv-sub" x="22" y="206">by council and age</text>
-        <rect x="12" y="220" width="160" height="40" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text class="sv-lab" x="22" y="237">travel survey</text><text class="sv-sub" x="22" y="252">trips, purposes, lengths</text>
-        <rect x="12" y="266" width="160" height="40" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text class="sv-lab" x="22" y="283">ridership, counts</text><text class="sv-sub" x="22" y="298">Opal, road counts</text>
-      </g>
-      <g>
-        <rect x="196" y="36" width="164" height="46" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-        <text class="sv-lab-b" x="206" y="55">network</text><text class="sv-sub" x="206" y="72">368,230 links</text>
-        <rect x="196" y="90" width="164" height="46" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-        <text class="sv-lab-b" x="206" y="109">timetables mapped</text><text class="sv-sub" x="206" y="126">1,270 routes, all mapped</text>
-        <rect x="196" y="144" width="164" height="46" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-        <text class="sv-lab-b" x="206" y="163">signals, crossings</text><text class="sv-sub" x="206" y="180">SCATS logic, 405 closures</text>
-        <rect x="196" y="198" width="164" height="46" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-        <text class="sv-lab-b" x="206" y="217">population</text><text class="sv-sub" x="206" y="234">612,667 residents</text>
-        <rect x="196" y="252" width="164" height="54" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-        <text class="sv-lab-b" x="206" y="271">daily plans</text><text class="sv-sub" x="206" y="288">tours to real places,</text><text class="sv-sub" x="206" y="300">no mode given</text>
-      </g>
-      <path d="M172 171 L190 171" stroke="var(--ink-soft)" stroke-width="1.3" marker-end="url(#p6m1)"/>
-      <rect x="384" y="118" width="108" height="98" rx="4" fill="var(--flag-wash)" stroke="var(--flag)" stroke-width="1.4"/>
-      <text class="sv-lab-b" x="394" y="142" style="fill:var(--flag)">MATSim</text>
-      <text class="sv-sub" x="394" y="160">everyone plans,</text><text class="sv-sub" x="394" y="173">travels, scores,</text><text class="sv-sub" x="394" y="186">adjusts; 250</text><text class="sv-sub" x="394" y="199">rounds, 25% of</text><text class="sv-sub" x="394" y="212">the population</text>
-      <path d="M360 171 L378 171" stroke="var(--ink-soft)" stroke-width="1.3" marker-end="url(#p6m1)"/>
-      <rect x="504" y="118" width="102" height="98" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3"/>
-      <text class="sv-lab-b" x="512" y="142">12 targets</text>
-      <text class="sv-sub" x="512" y="160">each on its own</text><text class="sv-sub" x="512" y="173">basis, a 20%</text><text class="sv-sub" x="512" y="186">gate, 143 more</text><text class="sv-sub" x="512" y="199">held back</text>
-      <path d="M492 167 L498 167" stroke="var(--ink-soft)" stroke-width="1.3" marker-end="url(#p6m1)"/>
-      <rect x="622" y="118" width="88" height="98" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-      <text class="sv-lab-b" x="632" y="142">viewer</text><text class="sv-sub" x="632" y="160">3D map,</text><text class="sv-sub" x="632" y="173">scoreboard,</text><text class="sv-sub" x="632" y="186">run records</text>
-      <path d="M606 167 L616 167" stroke="var(--ink-soft)" stroke-width="1.3" marker-end="url(#p6m1)"/>
-      <text class="sv-flag" x="384" y="252">every stage is a script;</text>
-      <text class="sv-flag" x="384" y="266">every file it writes is hashed</text>
-      <text class="sv-flag" x="384" y="280">and listed with its source and licence</text>
-    </svg>
-    </div>
-    <figcaption><b>FIG 1</b> - The pipeline, left to right. The sources are public; everything in the middle is built by scripts from them; the run is checked against observed figures the build never used as inputs.</figcaption>
-  </figure>
-
-  <p>Every file the pipeline writes, 968 of them, is listed in a manifest with its hash, row count, the script that produced it, its source, retrieval date and licence. Files built from OpenStreetMap carry its share-alike licence (ODbL); the rest are CC-BY. A check fails the build when a file changes without its manifest entry changing.</p>
-</section>
-
-<section>
-  <h2>The study area</h2>
-  <p>The twin covers five council areas: Newcastle, Lake Macquarie, Maitland, Cessnock and Port Stephens, 4,086 km&sup2; in all, made of 1,500 census areas (<span class="t" data-k="sa1">SA1s</span>). The map extent is derived from those council boundaries with a 5 km margin, never typed in. That rule came from a mistake: early on, a study area typed into a script as a rectangle left 87 of the 1,500 census areas outside the road network for three stages of the build before anyone noticed. Now no coordinate may appear in the code, and a check counts any that do.</p>
-</section>
-
-<section>
-  <h2>The network</h2>
-  <p>OpenStreetMap is downloaded in ten themed layers (roads, rail, footpaths, buildings, places and so on) over tiles covering the extent, merged, and converted into a MATSim network with <a href="https://github.com/matsim-org/pt2matsim">pt2matsim</a>, in the local map projection so every distance is in metres.</p>
-  <p>Walking and cycling have their own network. 40,203 footpaths, cycle paths, stairs and tracks are added as walk and bike links, and each path's own OpenStreetMap tags (foot=, bicycle=, access=) override the default for its class: 4,484 paths were rewritten and 2,252 dropped that way. The network grew from 181,892 to 368,230 links. Speed limits come from the transport department's speed-zone data, and every link carries a gradient from the Copernicus 30-metre elevation model, which slows walkers and cyclists going uphill.</p>
-
-  <figure>
-    <picture>
-      <source srcset="/media/dt6-street.dark.png" media="(prefers-color-scheme: dark)">
-      <img src="/media/dt6-street.light.png" alt="Close-up of the twin's network in central Newcastle: roads in dark lines, a dense web of footpaths, stairs and cycle paths in green alongside and between them, and the rail, light rail and ferry links in purple along the harbour." width="1400" height="1000">
-    </picture>
-    <figcaption><b>FIG 2</b> - Central Newcastle, street by street, from the network the run used. The green is footpaths, paths, stairs and cut-throughs, which let a walking route be shorter than the driving one.</figcaption>
-  </figure>
-</section>
-
-<section>
-  <h2>The timetables</h2>
-  <p>Public transport runs from the transport department's open timetable feeds (<span class="t" data-k="gtfs">GTFS</span>). Fifteen feeds - the 2026 timetable, four earlier eras back to 2014 for the light rail question, and the scenario variants - are mapped onto the network in one pass, so every stop sits on a link and every route follows real streets and tracks, with no stop left unmapped.</p>
-  <p>Mapping runs once per network build, on purpose. The mapper is not reproducible: two mappings of the same inputs place nearly one route in five on different streets. Weekday, Saturday and Sunday timetables and the scenario variants are cut from the one mapped schedule instead of being mapped again, so any two runs being compared share the same routes. On a weekday that schedule has 1,448 bus trips, 332 train trips, 252 light rail trips and 107 ferry crossings, and each vehicle type carries its seated and standing capacity.</p>
-
-  <figure>
-    <picture>
-      <source srcset="/media/dt6-departures.dark.png" media="(prefers-color-scheme: dark)">
-      <img src="/media/dt6-departures.light.png" alt="Line chart of timetabled departures per hour on a weekday: buses peak near 170 an hour around 07:00 and 230 around 15:00, with the afternoon school peak; trains, light rail and ferries run a steady 5 to 20 an hour through the day." width="1400" height="620">
-    </picture>
-    <figcaption><b>FIG 3</b> - Every timetabled departure on a weekday, by hour. The 15:00 bus peak is school services, which carry the afternoon school run in the simulation too.</figcaption>
-  </figure>
-</section>
-
-<section>
-  <h2>Signals and level crossings</h2>
-  <p>The fourteen signalised intersections on the light rail corridor are modelled as signal systems. New South Wales runs adaptive signals (<span class="t" data-k="scats">SCATS</span>), and the transport department would not release the operated phase plans or offsets. Rather than guess a fixed timing, the twin runs the adaptive logic SCATS publishes: after each cycle an intersection measures how saturated each approach was, moves its cycle length by 6 seconds towards a target saturation of 0.90, within 30 to 150 seconds, and re-splits the green time between approaches. The offsets that coordinate neighbouring intersections are not adapted, because they were not obtained, and that is recorded rather than filled in.</p>
-  <p>Freight trains are handled the same way: by what the road network actually experiences. Putting coal trains on the passenger model's tracks would invent interactions nobody observed, so the two level crossings on the network close their boom gates at the times trains pass. The closures come from the mapped passenger timetable plus the freight movements in a published survey of the coal chain: 405 closures on a weekday, written as 2,478 timed changes to the road links.</p>
-</section>
-
-<section>
-  <h2>The people</h2>
-  <p>Households and people are drawn for each census area so that, added up, they reproduce what the census published there: household size, dwelling type and cars per household; age and sex; work, study and income. The result is 612,667 synthetic residents against the 611,915 the 2021 census counted, with the household-size distribution within 0.6 percentage points of the census in every band.</p>
-  <p>Two things are measured rather than assumed. Driver licences come from the transport department's licence statistics divided by the resident population, for each council area and age band: 78% of 18 to 24 year olds hold one, 94% of 25 to 34 year olds, all of those aged 35 to 44, and 51% of those over 85. And households own the cars the census says they own, as named vehicles: 81,384 households, a third, have more licensed drivers than cars, so their drivers compete for them during the day. Each person's income, from the census band, sets how much a dollar matters to them when they choose.</p>
-
-  <figure>
-    <picture>
-      <source srcset="/media/dt6-population.dark.png" media="(prefers-color-scheme: dark)">
-      <img src="/media/dt6-population.light.png" alt="Two charts. Left: an age and sex pyramid of the 612,667 synthetic residents, widest between 20 and 64. Right: the share holding a driver licence by age, rising from about 64% at 17 to 19 to near 100% from 35 to 75, then falling to about 50% over 85." width="1400" height="660">
-    </picture>
-    <figcaption><b>FIG 4</b> - The synthetic population by age and sex, and licence holding by age as the transport department's counts set it.</figcaption>
-  </figure>
-</section>
-
-<section>
-  <h2>Their days</h2>
-  <p>Each person gets a day built from home-based tours: out to work or study and back, a stop at the shops, taking a child to school, a work trip in the middle of the day. The number of trips is solved so that the population makes 3.473 trips per person per day, the travel survey's figure; it realises 3.470. Destinations are real buildings and places from OpenStreetMap, chosen with a distance model whose decay is solved so that trip lengths match the survey for each purpose and home council. People without a car choose nearer destinations: their decay per kilometre is 1.25 times faster, solved so that both groups together match the survey.</p>
-  <p>Some trips are tied to other people. A child's trip to school is bound to a parent with a licence and a car, and a lift is bound to a driver who owns one, so a passenger in the simulation can only ride with a real driver who is making that trip. What nobody is given is a mode.</p>
-
-  <figure>
-    <picture>
-      <source srcset="/media/dt6-purposes.dark.png" media="(prefers-color-scheme: dark)">
-      <img src="/media/dt6-purposes.light.png" alt="Horizontal bar chart of a weekday's 2,275,503 planned trips by purpose: home and other errands 706,252, home and work 413,430, dropping off or picking up someone 349,846, home and shopping 345,341, between two places away from home 286,477, home and school or study 126,161, work-based trips 47,996, each with its average straight-line distance." width="1400" height="600">
-    </picture>
-    <figcaption><b>FIG 5</b> - A weekday's planned trips for the study area's residents, by purpose, with their average straight-line distance. Commutes are the longest; school trips the shortest.</figcaption>
-  </figure>
-</section>
-
-<section>
-  <h2>The simulation</h2>
-  <p>The engine is <a class="t" data-k="matsim" href="https://www.matsim.org/">MATSim</a>. Everyone's plans are executed together on the network, in a queue simulation where every mode takes up space: walkers and cyclists on paths and roads, cars, taxis and trucks in traffic, buses, trains, trams and the ferry on their timetables, stopping for signals and boom gates. Nothing teleports.</p>
-  <p>Each executed plan gets a score. Time spent at activities earns 6 utility points an hour; time spent travelling costs, with values of time from the literature by purpose ($18.60 an hour for a commute); waiting and walking to a stop cost more than riding, and each transfer costs the equivalent of 8 minutes, a value swept from 3 to 15. Money counts too: Opal fares from the published fare schedule, and parking priced by how many jobs are nearby, up to $3.20 an hour, at 7,710 parking facilities.</p>
-  <p>Between rounds, people revise their plans: 70% of revisions pick among remembered plans by score, 15% try a new route, 10% a new mode for a tour, 5% a new departure time. After 80% of the 250 rounds, only remembered plans are used, so the last rounds show where the population settled.</p>
-
-  <figure>
-    <div class="fig-scroll">
-    <svg viewBox="0 0 720 260" role="img" aria-label="A loop of four boxes: plans, execute on the network, score, replan. Replanning changes route for 15 percent, mode for 10 percent, departure time for 5 percent, and 70 percent reselect among remembered plans. The loop repeats for 250 iterations.">
-      <defs>
-        <pattern id="g2" width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/>
-        </pattern>
-        <marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
-        </marker>
-      </defs>
-      <rect x="0" y="0" width="720" height="260" fill="url(#g2)"/>
-
-      <rect x="40" y="96" width="150" height="62" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
-      <text class="sv-lab-b" x="56" y="120">PLANS</text>
-      <text class="sv-sub" x="56" y="138">up to 8 remembered</text>
-      <text class="sv-sub" x="56" y="151">per person</text>
-
-      <rect x="276" y="24" width="180" height="62" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3"/>
-      <text class="sv-lab-b" x="292" y="48">EXECUTE</text>
-      <text class="sv-sub" x="292" y="66">every mode in one queue</text>
-      <text class="sv-sub" x="292" y="79">simulation, real timetables</text>
-
-      <rect x="520" y="96" width="188" height="62" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
-      <text class="sv-lab-b" x="532" y="120">SCORE</text>
-      <text class="sv-sub" x="532" y="138">time at activities, minus</text>
-      <text class="sv-sub" x="532" y="151">travel, waits, fares, parking</text>
-
-      <rect x="276" y="172" width="180" height="72" rx="5" fill="var(--flag-wash)" stroke="var(--flag)" stroke-width="1.4"/>
-      <text class="sv-lab-b" x="292" y="194" style="fill:var(--flag)">REPLAN</text>
-      <text class="sv-sub" x="292" y="211">70% pick a remembered plan</text>
-      <text class="sv-sub" x="292" y="224">15% route &middot; 10% mode</text>
-      <text class="sv-sub" x="292" y="237">5% departure time</text>
-
-      <path d="M190 112 C 230 80 250 62 284 56" fill="none" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#m2)"/>
-      <path d="M446 56 C 490 62 512 80 544 96" fill="none" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#m2)"/>
-      <path d="M580 158 C 540 190 500 204 448 208" fill="none" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#m2)"/>
-      <path d="M286 208 C 230 204 200 188 150 160" fill="none" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#m2)"/>
-
-      <text class="sv-sub" x="16" y="30">250 iterations</text>
-      <text class="sv-sub" x="16" y="44">innovation stops at 80%</text>
-      <text class="sv-flag" x="704" y="250" text-anchor="end">mode shares emerge; none is typed in</text>
-    </svg>
-    </div>
-    <figcaption><b>FIG 6</b> - The loop MATSim runs 250 times. The mode shares the scoreboard reads come out of it; none is an input.</figcaption>
-  </figure>
-
-  <p>Several behaviours needed code of their own, written as additions to MATSim in Java. A passenger getting a lift boards the driver's actual car, and the driver detours to pick them up. Taxis are a finite fleet - 800 at full scale - so a request can be refused and the traveller has to choose again. Household cars are shared, so a driver may find the car already out. Crowded buses and trains feel worse, cycling in heavy traffic feels worse, and hills slow walkers and cyclists. The constant each mode carries in the choice model is kept at its prior value, so that a mode which misses its target shows a missing behaviour instead of being tuned to fit.</p>
-  <p>A run simulates a quarter of the population, drawn by household so families travel together, with road capacity, seats and standing room scaled to match.</p>
-</section>
-
-<section>
-  <h2>Checking a run</h2>
-  <p>Each of the twelve modes has a target on the basis its real figure is published on: shares of residents' trips for car, lift, walk, bike, motorbike, taxi and bus, from the travel survey and, for taxis, industry trip counts; weekday Opal boardings at the train stations, on the light rail and at the ferry wharves; road counts for trucks; and the timetable and coal-chain survey for freight trains. Every 100 rounds the run reads all twelve, and a mode 20% or more off its target is the signal to stop and find its cause. Of 210 validation targets, 143 are held back and have never been read by the calibration code; they are opened once, at the end.</p>
-  <p>Runs are grouped into families: any change that can move the results starts a new family, and runs are never compared across one. Within a family, differences are read as bands. MATSim runs are not bit-reproducible - three runs of one build, same seed, diverge by the second round because parallel threads draw random numbers in a different order - though their mode shares came out the same.</p>
-
-  <figure>
-    <div class="fig-scroll">
-    <svg viewBox="0 0 722 332" role="img" aria-label="Every completed result run from 9 to 30 September, one row each, against the ten scored modes. Cells inside 10 percent of the real figure are shaded blue, 10 to 20 percent grey, 20 percent or more pink. The count of modes inside 10 percent goes 0, 2, 2, 2, 2, 1, 2.">
-<defs><pattern id="p6hg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern></defs>
-<rect x="0" y="0" width="722" height="332" fill="url(#p6hg)"/>
-<text class="sv-band" x="12" y="22">DEVIATION FROM THE REAL FIGURE, EVERY RESULT SO FAR</text>
-<text class="sv-sub" x="145" y="48" text-anchor="middle">car</text>
-<text class="sv-sub" x="199" y="48" text-anchor="middle">ride</text>
-<text class="sv-sub" x="253" y="48" text-anchor="middle">walk</text>
-<text class="sv-sub" x="307" y="48" text-anchor="middle">taxi</text>
-<text class="sv-sub" x="361" y="48" text-anchor="middle">bike</text>
-<text class="sv-sub" x="415" y="48" text-anchor="middle">m'bike</text>
-<text class="sv-sub" x="469" y="48" text-anchor="middle">bus</text>
-<text class="sv-sub" x="523" y="48" text-anchor="middle">train</text>
-<text class="sv-sub" x="577" y="48" text-anchor="middle">light rail</text>
-<text class="sv-sub" x="631" y="48" text-anchor="middle">ferry</text>
-<text class="sv-sub" x="690" y="48" text-anchor="middle">inside</text>
-<text class="sv-lab-b" x="12" y="77">9 Sep</text><text class="sv-sub" x="70" y="77">F32</text>
-<rect x="120" y="61" width="50" height="24" rx="3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="145" y="77" text-anchor="middle" style="fill:var(--ink-soft)">+11%</text>
-<rect x="174" y="61" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="199" y="77" text-anchor="middle" style="fill:var(--flag)">-41%</text>
-<rect x="228" y="61" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="253" y="77" text-anchor="middle" style="fill:var(--flag)">-26%</text>
-<rect x="282" y="61" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="307" y="77" text-anchor="middle" style="fill:var(--flag)">+202%</text>
-<rect x="336" y="61" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="361" y="77" text-anchor="middle" style="fill:var(--flag)">+113%</text>
-<rect x="390" y="61" width="50" height="24" rx="3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="415" y="77" text-anchor="middle" style="fill:var(--ink-soft)">+12%</text>
-<rect x="444" y="61" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="469" y="77" text-anchor="middle" style="fill:var(--flag)">+45%</text>
-<rect x="498" y="61" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="523" y="77" text-anchor="middle" style="fill:var(--flag)">+221%</text>
-<rect x="552" y="61" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="577" y="77" text-anchor="middle" style="fill:var(--flag)">-59%</text>
-<rect x="606" y="61" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="631" y="77" text-anchor="middle" style="fill:var(--flag)">+40%</text>
-<text class="sv-lab-b" x="690" y="77" text-anchor="middle">0 / 12</text>
-<text class="sv-lab-b" x="12" y="107">12 Sep</text><text class="sv-sub" x="70" y="107">F35</text>
-<rect x="120" y="91" width="50" height="24" rx="3" fill="var(--accent-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="145" y="107" text-anchor="middle" style="fill:var(--accent)">+10%</text>
-<rect x="174" y="91" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="199" y="107" text-anchor="middle" style="fill:var(--flag)">-42%</text>
-<rect x="228" y="91" width="50" height="24" rx="3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="253" y="107" text-anchor="middle" style="fill:var(--ink-soft)">-12%</text>
-<rect x="282" y="91" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="307" y="107" text-anchor="middle" style="fill:var(--flag)">+131%</text>
-<rect x="336" y="91" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="361" y="107" text-anchor="middle" style="fill:var(--flag)">+202%</text>
-<rect x="390" y="91" width="50" height="24" rx="3" fill="var(--accent-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="415" y="107" text-anchor="middle" style="fill:var(--accent)">-6%</text>
-<rect x="444" y="91" width="50" height="24" rx="3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="469" y="107" text-anchor="middle" style="fill:var(--ink-soft)">-16%</text>
-<rect x="498" y="91" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="523" y="107" text-anchor="middle" style="fill:var(--flag)">+55%</text>
-<rect x="552" y="91" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="577" y="107" text-anchor="middle" style="fill:var(--flag)">-74%</text>
-<rect x="606" y="91" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="631" y="107" text-anchor="middle" style="fill:var(--flag)">+66%</text>
-<text class="sv-lab-b" x="690" y="107" text-anchor="middle">2 / 12</text>
-<text class="sv-lab-b" x="12" y="137">15 Sep</text><text class="sv-sub" x="70" y="137">F35</text>
-<rect x="120" y="121" width="50" height="24" rx="3" fill="var(--accent-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="145" y="137" text-anchor="middle" style="fill:var(--accent)">+9%</text>
-<rect x="174" y="121" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="199" y="137" text-anchor="middle" style="fill:var(--flag)">-41%</text>
-<rect x="228" y="121" width="50" height="24" rx="3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="253" y="137" text-anchor="middle" style="fill:var(--ink-soft)">-12%</text>
-<rect x="282" y="121" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="307" y="137" text-anchor="middle" style="fill:var(--flag)">+143%</text>
-<rect x="336" y="121" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="361" y="137" text-anchor="middle" style="fill:var(--flag)">+198%</text>
-<rect x="390" y="121" width="50" height="24" rx="3" fill="var(--accent-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="415" y="137" text-anchor="middle" style="fill:var(--accent)">-6%</text>
-<rect x="444" y="121" width="50" height="24" rx="3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="469" y="137" text-anchor="middle" style="fill:var(--ink-soft)">-12%</text>
-<rect x="498" y="121" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="523" y="137" text-anchor="middle" style="fill:var(--flag)">+60%</text>
-<rect x="552" y="121" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="577" y="137" text-anchor="middle" style="fill:var(--flag)">-71%</text>
-<rect x="606" y="121" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="631" y="137" text-anchor="middle" style="fill:var(--flag)">+45%</text>
-<text class="sv-lab-b" x="690" y="137" text-anchor="middle">2 / 12</text>
-<text class="sv-lab-b" x="12" y="167">16 Sep</text><text class="sv-sub" x="70" y="167">F35</text>
-<rect x="120" y="151" width="50" height="24" rx="3" fill="var(--accent-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="145" y="167" text-anchor="middle" style="fill:var(--accent)">+10%</text>
-<rect x="174" y="151" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="199" y="167" text-anchor="middle" style="fill:var(--flag)">-40%</text>
-<rect x="228" y="151" width="50" height="24" rx="3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="253" y="167" text-anchor="middle" style="fill:var(--ink-soft)">-12%</text>
-<rect x="282" y="151" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="307" y="167" text-anchor="middle" style="fill:var(--flag)">+133%</text>
-<rect x="336" y="151" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="361" y="167" text-anchor="middle" style="fill:var(--flag)">+188%</text>
-<rect x="390" y="151" width="50" height="24" rx="3" fill="var(--accent-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="415" y="167" text-anchor="middle" style="fill:var(--accent)">-5%</text>
-<rect x="444" y="151" width="50" height="24" rx="3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="469" y="167" text-anchor="middle" style="fill:var(--ink-soft)">-18%</text>
-<rect x="498" y="151" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="523" y="167" text-anchor="middle" style="fill:var(--flag)">+55%</text>
-<rect x="552" y="151" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="577" y="167" text-anchor="middle" style="fill:var(--flag)">-69%</text>
-<rect x="606" y="151" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="631" y="167" text-anchor="middle" style="fill:var(--flag)">+56%</text>
-<text class="sv-lab-b" x="690" y="167" text-anchor="middle">2 / 12</text>
-<text class="sv-lab-b" x="12" y="197">26 Sep</text><text class="sv-sub" x="70" y="197">F37</text>
-<rect x="120" y="181" width="50" height="24" rx="3" fill="var(--accent-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="145" y="197" text-anchor="middle" style="fill:var(--accent)">+4%</text>
-<rect x="174" y="181" width="50" height="24" rx="3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="199" y="197" text-anchor="middle" style="fill:var(--ink-soft)">-14%</text>
-<rect x="228" y="181" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="253" y="197" text-anchor="middle" style="fill:var(--flag)">-21%</text>
-<rect x="282" y="181" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="307" y="197" text-anchor="middle" style="fill:var(--flag)">+130%</text>
-<rect x="336" y="181" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="361" y="197" text-anchor="middle" style="fill:var(--flag)">+131%</text>
-<rect x="390" y="181" width="50" height="24" rx="3" fill="var(--accent-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="415" y="197" text-anchor="middle" style="fill:var(--accent)">-7%</text>
-<rect x="444" y="181" width="50" height="24" rx="3" fill="var(--surface)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="469" y="197" text-anchor="middle" style="fill:var(--ink-soft)">-11%</text>
-<rect x="498" y="181" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="523" y="197" text-anchor="middle" style="fill:var(--flag)">+188%</text>
-<rect x="552" y="181" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="577" y="197" text-anchor="middle" style="fill:var(--flag)">-58%</text>
-<rect x="606" y="181" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="631" y="197" text-anchor="middle" style="fill:var(--flag)">+119%</text>
-<text class="sv-lab-b" x="690" y="197" text-anchor="middle">2 / 12</text>
-<text class="sv-lab-b" x="12" y="227">29 Sep</text><text class="sv-sub" x="70" y="227">F38</text>
-<rect x="120" y="211" width="50" height="24" rx="3" fill="var(--accent-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="145" y="227" text-anchor="middle" style="fill:var(--accent)">+6%</text>
-<rect x="174" y="211" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="199" y="227" text-anchor="middle" style="fill:var(--flag)">-25%</text>
-<rect x="228" y="211" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="253" y="227" text-anchor="middle" style="fill:var(--flag)">-27%</text>
-<rect x="282" y="211" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="307" y="227" text-anchor="middle" style="fill:var(--flag)">+169%</text>
-<rect x="336" y="211" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="361" y="227" text-anchor="middle" style="fill:var(--flag)">+144%</text>
-<rect x="390" y="211" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="415" y="227" text-anchor="middle" style="fill:var(--flag)">+466%</text>
-<rect x="444" y="211" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="469" y="227" text-anchor="middle" style="fill:var(--flag)">-30%</text>
-<rect x="498" y="211" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="523" y="227" text-anchor="middle" style="fill:var(--flag)">+118%</text>
-<rect x="552" y="211" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="577" y="227" text-anchor="middle" style="fill:var(--flag)">-72%</text>
-<rect x="606" y="211" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="631" y="227" text-anchor="middle" style="fill:var(--flag)">+116%</text>
-<text class="sv-lab-b" x="690" y="227" text-anchor="middle">1 / 12</text>
-<text class="sv-lab-b" x="12" y="257">29 Sep</text><text class="sv-sub" x="70" y="257">F39</text>
-<rect x="120" y="241" width="50" height="24" rx="3" fill="var(--accent-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="145" y="257" text-anchor="middle" style="fill:var(--accent)">+8%</text>
-<rect x="174" y="241" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="199" y="257" text-anchor="middle" style="fill:var(--flag)">-25%</text>
-<rect x="228" y="241" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="253" y="257" text-anchor="middle" style="fill:var(--flag)">-25%</text>
-<rect x="282" y="241" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="307" y="257" text-anchor="middle" style="fill:var(--flag)">+161%</text>
-<rect x="336" y="241" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="361" y="257" text-anchor="middle" style="fill:var(--flag)">+149%</text>
-<rect x="390" y="241" width="50" height="24" rx="3" fill="var(--accent-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="415" y="257" text-anchor="middle" style="fill:var(--accent)">-4%</text>
-<rect x="444" y="241" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="469" y="257" text-anchor="middle" style="fill:var(--flag)">-31%</text>
-<rect x="498" y="241" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="523" y="257" text-anchor="middle" style="fill:var(--flag)">+119%</text>
-<rect x="552" y="241" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="577" y="257" text-anchor="middle" style="fill:var(--flag)">-74%</text>
-<rect x="606" y="241" width="50" height="24" rx="3" fill="var(--flag-wash)" stroke="var(--grid)" stroke-width="1"/><text class="sv-sub" x="631" y="257" text-anchor="middle" style="fill:var(--flag)">+95%</text>
-<text class="sv-lab-b" x="690" y="257" text-anchor="middle">2 / 12</text>
-<rect x="12" y="284" width="14" height="12" rx="2" fill="var(--accent-wash)" stroke="var(--grid)"/><text class="sv-sub" x="32" y="294">inside 10% (the goal)</text><rect x="170" y="284" width="14" height="12" rx="2" fill="var(--surface)" stroke="var(--grid)"/><text class="sv-sub" x="190" y="294">10 to 20%</text><rect x="280" y="284" width="14" height="12" rx="2" fill="var(--flag-wash)" stroke="var(--grid)"/><text class="sv-sub" x="300" y="294">20% or more: the run stops, or the cause is fixed</text>
-<text class="sv-flag" x="12" y="316">each row is a different model version, re-read today against today's targets</text>
-</svg>
-    </div>
-    <figcaption><b>FIG 7</b> - Every run that has reached its last round since 9 September, re-read today by the twin's own reporter. Families differ from row to row, so this is a history of versions, not a comparison. The 29 September F38 row shows a change that made motorbike far worse; the next version fixed it.</figcaption>
-  </figure>
-</section>
-
-<section>
-  <h2>Running it</h2>
-  <p>Everything runs on one Windows workstation with 64 GB of memory: 16 threads for the simulation, a 48 GB Java heap for a quarter-sample run, and about 28 hours for 250 rounds. Before a full run, a four-round probe of about 45 minutes measures what the change costs, and the full run starts only with an approved, measured cost.</p>
-
-  <figure>
-    <div class="fig-scroll">
-    <svg viewBox="0 0 720 250" role="img" aria-label="The 250 run directories on disk by how each ended: 139 short probes, 50 failed, 36 aborted, 12 full runs that reached their last iteration, 12 full runs stopped at a gate or ceiling, and 1 left without a record.">
-<defs><pattern id="p6rg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern></defs>
-<rect x="0" y="0" width="720" height="250" fill="url(#p6rg)"/>
-<text class="sv-band" x="16" y="24">250 RUNS, BY HOW EACH ENDED</text>
-<text class="sv-lab" x="16" y="57">short probes that price a change</text><rect x="330" y="44" width="360.0" height="18" fill="var(--ink-soft)"/><text class="sv-sub" x="698.0" y="57" style="fill:var(--ink)">139</text>
-<text class="sv-lab" x="16" y="89">failed before finishing</text><rect x="330" y="76" width="129.5" height="18" fill="var(--flag)"/><text class="sv-sub" x="467.5" y="89" style="fill:var(--ink)">50</text>
-<text class="sv-lab" x="16" y="121">aborted, stopped by hand</text><rect x="330" y="108" width="93.2" height="18" fill="var(--flag)"/><text class="sv-sub" x="431.2" y="121" style="fill:var(--ink)">36</text>
-<text class="sv-lab" x="16" y="153">full runs that reached their last iteration</text><rect x="330" y="140" width="31.1" height="18" fill="var(--accent)"/><text class="sv-sub" x="369.1" y="153" style="fill:var(--ink)">12</text>
-<text class="sv-lab" x="16" y="185">full runs stopped at a gate or a ceiling</text><rect x="330" y="172" width="31.1" height="18" fill="var(--ink-soft)"/><text class="sv-sub" x="369.1" y="185" style="fill:var(--ink)">12</text>
-<text class="sv-lab" x="16" y="217">left without a record</text><rect x="330" y="204" width="2.6" height="18" fill="var(--flag)"/><text class="sv-sub" x="340.6" y="217" style="fill:var(--ink)">1</text>
-<text class="sv-flag" x="16" y="240">41% of the machine-hours spent on runs went to runs that died</text>
-</svg>
-    </div>
-    <figcaption><b>FIG 8</b> - Every run directory on disk, by how it ended. Most are probes; twelve full runs reached their last round.</figcaption>
-  </figure>
-
-  <p>The workstation was the least reliable part. Runs were killed by a forced Windows Update restart at round 237 of 250, by a disk controller crash, and by a shutdown from the Start menu. Each became a rule in the run launcher: it now refuses to start unless updates are paused past the run's expected end, it launches runs detached from any session, and it can resume a dead run from its last checkpoint.</p>
-</section>
-
-<section>
-  <h2>The record</h2>
-  <p>Every value a run can be sensitive to - 600 of them - is declared in a registry, with its units and where it came from. Values that are assumed or taken from the literature carry a range to sweep them over, or a stated rule for holding them fixed. A check counts any number a script decides for itself, and it stands at zero. Every decision is written into a dated record that is never rewritten, only added to.</p>
-
-  <figure>
-    <div class="fig-scroll">
-    <svg viewBox="0 0 720 262" role="img" aria-label="Bar chart of the 600 declared input values by source. Assumed 223, definition 152, literature 87, derived 56, measured 43, observed 39. Observed, measured and derived total 138. Every assumed value carries a sweep range or a held-fixed rule.">
-      <rect x="0" y="0" width="720" height="262" fill="url(#p6g1)"/>
-      <text class="sv-band" x="16" y="26">600 DECLARED INPUT VALUES, BY SOURCE</text>
-
-      <text class="sv-lab" x="16" y="58">observed</text>
-      <rect x="140" y="46" width="77" height="16" fill="var(--accent)"/>
-      <text class="sv-sub" x="224" y="58" style="fill:var(--ink)">39</text>
-      <text class="sv-lab" x="16" y="86">measured</text>
-      <rect x="140" y="74" width="85" height="16" fill="var(--accent)"/>
-      <text class="sv-sub" x="232" y="86" style="fill:var(--ink)">43</text>
-      <text class="sv-lab" x="16" y="114">derived</text>
-      <rect x="140" y="102" width="110" height="16" fill="var(--accent)"/>
-      <text class="sv-sub" x="257" y="114" style="fill:var(--ink)">56</text>
-      <text class="sv-lab" x="16" y="142">literature</text>
-      <rect x="140" y="130" width="171" height="16" fill="var(--ink-soft)"/>
-      <text class="sv-sub" x="318" y="142" style="fill:var(--ink)">87</text>
-      <text class="sv-lab" x="16" y="170">definition</text>
-      <rect x="140" y="158" width="299" height="16" fill="var(--ink-soft)" opacity=".55"/>
-      <text class="sv-sub" x="446" y="170" style="fill:var(--ink)">152</text>
-      <text class="sv-lab" x="16" y="198">assumed</text>
-      <rect x="140" y="186" width="438" height="16" fill="var(--flag)"/>
-      <text class="sv-sub" x="585" y="198" style="fill:var(--ink)">223</text>
-
-      <text class="sv-sub" x="16" y="232">blue: from this city's own data &middot; grey: from published studies, or a definition such as a unit or a switch</text>
-      <text class="sv-flag" x="16" y="250">pink: assumed, and therefore swept over a stated range or held fixed with a stated reason</text>
-    </svg>
-    </div>
-    <figcaption><b>FIG 9</b> - The 600 declared input values by source. More than a third are still assumptions, each with a range. The registry is published as a <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/cities/newcastle/docs/reference/CONFIG_REFERENCE.md">reference</a>.</figcaption>
-  </figure>
-</section>
-
-<section>
-  <h2>What is still missing</h2>
-  <ul>
-    <li><strong>The walk to a parked car.</strong> The model charges nothing for it, so people drive 59% of trips under a kilometre.</li>
-    <li><strong>Public transport routes for everyone.</strong> Almost half of the attempts to plan a public transport journey find no route.</li>
-    <li><strong>Choices for people without a car.</strong> On a trip no driver is bound to and no transit serves, they have walking, cycling or a taxi, and they cycle and take taxis far more than real people do.</li>
-    <li><strong>The run-to-run band.</strong> How far readings of the same model spread across seeds is declared but not yet measured.</li>
-    <li><strong>The signal offsets</strong> that coordinate intersections, which were not released.</li>
-  </ul>
-  <p>The next post adds a second city on the same framework, and describes how both were built with AI coding agents.</p>
-</section>
-
-<div class="sources">
-  <h2>Sources &amp; anchors</h2>
-  <ol>
-    <li>Figures 2 to 5: drawn from run <code>20260929T072135_250it_25pct</code>'s network, timetables and plans, and from the synthetic population and weekday trips files &middot; figure 7: <code>report_mode_ridership.py</code> on each completed run &middot; figure 8: the run index &middot; map data &copy; OpenStreetMap contributors (ODbL)</li>
-    <li>Network, timetables and the one-mapping rule - <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/network-and-inputs.md">network-and-inputs.md</a> &middot; footpaths - <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/walk-and-bike.md">walk-and-bike.md</a> &middot; signals and crossings - <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/signals-and-crossings.md">signals-and-crossings.md</a></li>
-    <li>Population and daily plans - <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/population-and-demand.md">population-and-demand.md</a> &middot; choices and replanning - <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/seed-and-choice-set.md">seed-and-choice-set.md</a> &middot; lifts - <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/ride-and-pairing.md">ride-and-pairing.md</a> &middot; taxis - <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/taxi-and-rideshare.md">taxi-and-rideshare.md</a></li>
-    <li>Targets, gates and families - <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/public-transport-and-yardsticks.md">public-transport-and-yardsticks.md</a> &middot; <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/monitoring-and-gates.md">monitoring-and-gates.md</a> &middot; <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/sampling-and-families.md">sampling-and-families.md</a> &middot; running costs - <a href="https://github.com/praneetdhoolia/city-digital-twin/blob/main/docs/positions/runs-and-economics.md">runs-and-economics.md</a></li>
-    <li>MATSim - <a href="https://www.matsim.org/">matsim.org</a> &middot; Horni, Nagel &amp; Axhausen (eds.), <em>The Multi-Agent Transport Simulation MATSim</em>, Ubiquity Press (2016) - <a href="https://doi.org/10.5334/baw">doi.org/10.5334/baw</a> &middot; pt2matsim - <a href="https://github.com/matsim-org/pt2matsim">github.com/matsim-org/pt2matsim</a></li>
-  </ol>
-</div>
-
-  </article>
-
-  <p class="colophon"><span><a class="t" data-ref="City digital twin &middot; 8 parts"
-    data-tip="The series so far: the mental model, the track record, the NSW twin, the SUMO experiment, the Newcastle twin and how it works, Mumbai, and the proposal."
-    href="/digital-twins/">City digital twin</a> &middot; Part 6 of the series &middot;</span>
-    <span>&larr; <a class="t" data-ref="Part 5 &middot; The synthetic city"
-    data-tip="A working twin of Greater Newcastle: six hundred thousand synthetic residents with homes and jobs, twelve ways to travel on the region&#x27;s real roads and timetables, a 3D viewer that shows a whole simulated day, and an honest scoreboard against the real city."
-    href="/digital-twins/part-5-a-synthetic-city-held-to-reality.html">A synthetic Newcastle</a></span>
-    <span><a class="t" data-ref="Part 7 &middot; Two cities"
-    data-tip="Mumbai on the same framework in days: 27 million synthetic residents, its suburban trains from the printed timetables, its metro, buses and ferries - and the AI coding agents, and the repository they read like a table of contents, that built both cities."
-    href="/digital-twins/part-7-two-cities-one-framework.html">Two cities, one framework</a> &rarr;</span></p>
-
+<!-- shell:next -->
+<a class="next pic" href="/digital-twins/part-7-two-cities-one-framework.html"><picture class="lt"><source media="(max-width: 734px)" type="image/avif" srcset="/media/home/day/mumbai.960.avif"><source type="image/avif" srcset="/media/twin/day/two-cities.1200.avif 1200w, /media/twin/day/two-cities.1840.avif 1840w, /media/twin/day/two-cities.2400.avif 2400w" sizes="920px"><img src="/media/twin/day/two-cities.1200.webp" width="1200" height="450" alt="" loading="lazy" decoding="async"></picture><picture class="dk"><source media="(max-width: 734px)" type="image/avif" srcset="/media/home/mumbai.960.avif"><source type="image/avif" srcset="/media/twin/two-cities.1200.avif 1200w, /media/twin/two-cities.1840.avif 1840w, /media/twin/two-cities.2400.avif 2400w" sizes="920px"><img src="/media/twin/two-cities.1200.webp" width="1200" height="450" alt="" loading="lazy" decoding="async"></picture><span>Next: Two cities, one framework</span></a>
+<!-- /shell:next -->
+</article>
 </main>
-
-<footer class="site-footer wrap">
-  <span>Praneet Dhoolia</span>
-  <span><a href="https://github.com/praneetdhoolia">GitHub</a> &middot;
-        <a href="https://www.linkedin.com/in/praneet-dhoolia">LinkedIn</a></span>
-</footer>
-
-<div id="tip" role="tooltip"></div>
-
-<script>
-window.GLOSS = {
-  sa1:{t:"SA1",d:"Statistical Area Level 1 - the smallest area the Australian Bureau of Statistics publishes most census results for, typically 200 to 800 people."},
-  gtfs:{t:"GTFS",d:"General Transit Feed Specification - the standard open format for public transport timetables: stops, routes, trips and their times."},
-  scats:{t:"SCATS",d:"Sydney Coordinated Adaptive Traffic System - the adaptive signal control used across NSW. It measures how saturated each approach is and adjusts cycle lengths and green splits in response."},
-  matsim:{t:"MATSim",d:"Multi-Agent Transport Simulation - an open-source Java framework in which every synthetic person executes, scores and revises a daily plan over many rounds. Click to visit."}
-};
-</script>
-<script src="/assets/tip.js" defer></script>
+<script>window.GLOSS = {
+  sa1: "SA1: Statistical Area Level 1: the smallest area for which the Australian Bureau of Statistics publishes most census results, typically 200 to 800 people.",
+  gtfs: "General Transit Feed Specification: the standard open format for public transport timetables, with stops, routes, trips and their times.",
+  scats: "Sydney Coordinated Adaptive Traffic System: the adaptive signal control used across New South Wales.",
+};</script>
 </body>
 </html>

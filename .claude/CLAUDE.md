@@ -1,181 +1,151 @@
-# praneetdhoolia.github.io - project conventions
+# praneetdhoolia.github.io - project rules
 
-Repo-level guidance for any Claude Code session working in this repository.
+Guidance for any Claude Code session in this repository. `GUIDELINES.md` holds the author's working
+process (task sheet, review sheet, use of agents) and applies to every task.
 
 ## What this is
 
-The source for **https://praneetdhoolia.github.io** - Praneet Dhoolia's personal site and
-writing, published by **GitHub Pages** from the `main` branch of
-`praneetdhoolia/praneetdhoolia.github.io`.
+The source for **https://praneetdhoolia.github.io**, Praneet Dhoolia's personal site and writing,
+published by GitHub Pages from `main`. **There is no build step and no Jekyll** (`.nojekyll`): every page
+is served exactly as committed.
 
-**There is no build system and no Jekyll.** Every page is hand-authored HTML served exactly as
-committed (`.nojekyll` turns Jekyll off). The site is:
+- `index.html` is the home page and is about the author: a photograph of Brisbane, one paragraph, and one picture entry for each series and
+  single post. The city digital twin is one entry among them (author, 31 December 2026). `about/index.html` is the About page.
+- A folder (`digital-twins/`, `retrieval-agent/`) is a series: an `index.html` and `part-<n>-<slug>.html`.
+- A standalone post is one `<slug>.html` at the root.
 
-- a root `index.html` - the landing page, a reverse-chronological list of everything written,
-  each entry carrying a short **insight/summary** of the piece;
-- a standalone post is a single `<slug>.html` at the repo root;
-- a folder is a **series**: its own `index.html` (the series landing page) plus parts named
-  `part-<n>-<slug>.html`;
-- `assets/site.css` - the one stylesheet every page links;
-- `media/` - images referenced by posts; `docs/` - served documents (e.g. `docs/Profile.pdf`).
+## Working style
 
-Posts were originally dated Jekyll markdown in `_posts/`. They were converted to HTML artifacts;
-the markdown originals are gone from the working tree but remain in git history.
+1. **Read first.** State your understanding, gaps and contradictions.
+2. **Plan, then get approval** before writing files.
+3. **Implement**, then check: `python .github/scripts/check_posts.py`.
 
-## Working style (apply to every change)
+## Hard limits
 
-1. **Inventory first.** Read the relevant files; state your understanding; flag
-   contradictions, gaps and decisions.
-2. **Plan, then get sign-off.** Propose the change and **wait for approval** before writing
-   files.
-3. **Implement.** Only after approval. Prefer clear TODOs over speculative implementation.
+- **This is a live site.** `main` is what the world sees. Work on a branch; never push to `main` without
+  saying so.
+- **Keep every fact.** The posts are the author's record. Wording may be made shorter and plainer (the
+  author approved this in December 2026), but every figure, finding, limitation, source and link stays, and
+  no claim becomes stronger or weaker. Ask before changing what a post claims.
+- **Keep URLs working.** A renamed page leaves a redirect stub (`canonical`, `meta refresh`, `noindex`).
+  The dated Jekyll stubs under `2024/` and `2025/` were retired by the author; do not restore them.
+- **Self-contained.** No remote scripts, fonts, trackers or analytics. Two exceptions: the shared files in `assets/`, and media the
+  author placed (the YouTube demo in `universal-assistant-langgraph-mcp.html`, loaded only when asked for).
+- **The hosted proposal** may change in look and in what it claims (author, December 2026), but every claim must hold
+  against the twin's own record, and nothing may be invented: no price, client, team, result or commitment.
+- **Say what an image is.** An image that is recreated, illustrative or a demonstration says so in its caption.
 
-## Hard constraints (do not violate)
+## Design: minimal, photographic, Liquid Glass
 
-- **This is a live, public site.** `main` is what the world sees - GitHub Pages publishes it
-  on push. Work on a branch; don't push straight to `main` without saying so.
-- **Don't rewrite published posts' meaning.** Post content is the author's voice and record.
-  Reformatting, restructuring, or re-styling is fair game; changing what a post *claims* is
-  not, unless asked.
-- **URLs.** Keep current pages resolving at their published paths - a rename means adding a
-  redirect stub (`<link rel="canonical">` + `<meta http-equiv="refresh">` + `noindex, follow`)
-  at the path being vacated, and repointing any stub that already targeted it. The original
-  dated Jekyll post paths under `2024/` and `2025/` had such stubs; the author retired them
-  deliberately, so those seven URLs now 404. Recover them from git history if that turns out to
-  be a mistake. Don't drop a stub on your own initiative - that call is the author's.
-- **Self-contained pages.** Pages reference only assets committed to this repo - no CDN scripts,
-  no remote fonts, no external trackers, no analytics. Two deliberate carve-outs: the shared
-  `assets/site.css` (committed here, linked by every page), and **author-placed media embeds**
-  that are part of the content - e.g. the YouTube `<iframe>` demo in
-  `universal-assistant-langgraph-mcp.html`, which predates this rule and is the author's own
-  material. A third, declared by the author in October 2026: the hosted proposal at
-  `digital-twins/the-city-twice/` (Part 8) is a live 3D map. Its code and fonts are copied into
-  its own `vendor/` folder, unchanged and with their licences (MapLibre GL 5.24.0, pmtiles 3.2.1,
-  deck.gl 9.1.14, Instrument Serif and Inter); only its map tiles - Esri imagery, Mapzen terrain,
-  the OpenFreeMap basemap and Overture buildings - stream from their providers. It is the
-  author's artefact as sent: do not restyle or rewrite it, and do not add new third-party embeds
-  without asking.
-- **Every page is responsive and theme-aware** (light + dark via `prefers-color-scheme`), with no
-  horizontal body scroll. Wide content - code blocks, tables - scrolls inside its own box.
+The author rejected a version with a sidebar, coloured icon tiles, boxes and large captions as cluttered. **Remove before
+adding.** Model pages: `index.html`, `about/index.html` and Part 5 of the city series.
 
-## Rule: keep the landing page in sync
+- Three floating glass buttons (a house for home, light or dark, About) are the whole navigation. The home page leaves out the house.
+- Real photographs from above, large type, plain hairline lists. No icons beside list items, no cards, no labels.
+- **Liquid Glass is for controls that float**, few per screen: `g` (frosted, over text) or `g clear` (over photographs). Never on
+  content, never glass on glass. `page.js` adds the bending edge in Chromium browsers; others get frosted glass.
+- One column of 920 px for text and pictures, with the same left and right edges (author, 30 December 2026). Text 21 px, 17 px on a
+  phone, where pictures run full width. Captions 13 px, one short sentence and the credit.
+- **Follow Apple's interface conventions, and nothing may feel cluttered** (author, 31 December 2026). One message, one figure and one control on
+  a screen. Notes and sources go behind an info button. Say a number once. Menus and panels open and close with a short, subtle movement.
+- Light and dark. The head script sets `data-theme` on `<html>` from the reader's choice (`localStorage.theme`) or the device; styles use
+  `[data-theme=dark]`, never `prefers-color-scheme`. Space and the proposal are dark in both.
+- **Every map and aerial photograph comes in two versions** (author, 1 January 2027): daylight for light mode in a folder `day`, dimmed for dark mode beside it under the same name (`media/city/day/loop-wide.1200.avif`,
+  `media/city/loop-wide.1200.avif`). In the page they are two `<picture>` elements, `class="lt"` and then `class="dk"`, both with `loading="lazy"`, so that only the one on show is loaded. `shell.py` does this for the post lists.
+- **Words on a photograph stand on a small frosted plate**, dark on light or light on dark, and are at least 13 px at the size shown. Never words straight on the photograph.
+- **Maps and diagrams are drawn on real aerial or satellite photographs** with an open licence (NSW Spatial Services, State of
+  Queensland, Copernicus Sentinel-2, NASA), in fine bright lines that sit exactly on the streets. Never Esri, Google or Bing.
+  Queensland imagery is CC BY-NC 4.0: credit it so, and never use it in anything commercial, including the proposal.
+- A diagram is right when a stranger understands it in five seconds with the caption covered.
+- The author's hand-drawn LangGraph diagrams stay as drawn; `sketch` turns them white on black in dark mode.
+- Pictures of the digital twin's run viewer use the viewer's own interface, never a remake.
+- Logos are the real ones (`media/logos/`, GitHub and LinkedIn from Font Awesome, CC BY 4.0).
+- San Francisco cannot be hosted: `-apple-system` gives it to Apple devices; others get Inter from `assets/fonts/`, with "Inter wait"
+  (the system font set to Inter's size) until it arrives.
 
-*(This structure and rule follow `pdhoolia/research-notes`, which this site is modelled on.)*
+## Speed
 
-Whenever a post, collection, or series is added (or renamed/removed), update the root
-`index.html` **in the same commit**:
+The site must stay smooth on slow devices.
 
-1. Add a new `<li class="note">` at the **top** of the `ol.notes` list (newest first).
-2. Use the post's `<h1>` as the entry title, and its standfirst as the **summary** - write the
-   standfirst once, reuse it verbatim here (every post has one since the format was unified;
-   the seven converted posts took theirs from the summaries already on the index and the series
-   cards). The summary is the insight, not a restatement of the title. This is the point of the
-   index; an entry without one is incomplete.
-3. For a series, link the entry title to `<folder>/`, tag it `Series · N parts`, and list the
-   parts in a `ul.parts` block. Adding a part updates that entry's part list and count; the entry
-   only moves to the top if the series is the newest work.
-4. Tag each entry with a short category (e.g. Agent Design, MCP, Series).
-5. Use the publication date as the entry date - for new writing, the commit date.
-6. A post that supersedes an older one replaces it in the list - never list the same content
-   twice. A series part that supersedes a standalone post replaces it; don't list both.
+- Only transforms and opacity may animate. No animation runs on its own. One exception: a pressed picture grows into the page it
+  opens (the browser's own page transition, off on weak devices and with reduced motion).
+- `html.plain` replaces glass with solid colour. The page head sets it on weak devices and `page.js` sets it when
+  the first scroll is slow. Any new glass must have a solid fallback.
+- Photographs are AVIF (quality 50) at 1200, 1840 and 2400 pixels wide with a 1200 WebP fallback, `loading="lazy"` below the first
+  screen, with width and height. Phone versions are 800 and 1200 wide, with `sizes="100vw"`. Every view of a map needs every size.
+- A video poster is AVIF; below the first screen it goes in `data-poster`, which `page.js` loads when the reader comes near.
+- Recordings are MP4 with `preload="none"` and a poster, and play only when asked. No GIFs.
+- Large data (over 100 KB) lives in its own file and loads only when the reader opens it.
 
-## Series landing pages
+### The proposal's 3D city
 
-A series folder's `index.html` carries four things, in order (see
-`retrieval-agent/index.html`):
+Offline since 1 January 2027 at the author's wish, until a new 3D Mumbai is ready. Its two addresses redirect to the series. Part 8, its pictures and its code are on the
+branch `praneetdhoolia/apple-redesign`, and these rules apply when it returns.
 
-1. **Masthead** - kicker reading `Series · N parts · <date range>`, the series `<h1>`, and a
-   standfirst saying what the series set out to do.
-2. **The arc, in one breath** - a single `.arc` paragraph naming every part and how each one
-   hands to the next. A reader who stops here should still know the shape of the whole thing.
-3. **Part cards** - one `<a class="part">` per part, the whole card a link, carrying a kicker
-   (`Part N · <thematic label> · <date>`), the part's title, a summary, and a `Read Part N →`
-   affordance.
-4. The standard site footer.
+- It says what it sells on the first screen, then plays one June day in twelve real places. A place shows its problem as it goes today, then with
+  the twin. Time only moves forward. No charts, no boxes, no dark fades over the city (author, 31 December 2026).
+- `shade.js` holds the shaders, `city.js` the engine, `work.js` the unpacking of buildings, `scenes.js` what happens in each place (every act is a
+  function of its own seconds), `show.js` moving between places.
+- While the view moves, the city is drawn once a frame with less detail. When it stops, it is drawn many times and averaged into a stored picture with
+  depth; after that only what moves is drawn. Never change something fixed in every frame: call `C.stale()` once instead.
+- **Test at the author's real screen: 2560 by 1600 at 165 Hz, device ratio 1.5, on Intel graphics, and look at crops at full size.** Shrunken test
+  pictures at 1440 by 900 hid a page that never got sharp (1 January 2027). A whole, sharp picture must stand within 0.3 s of the camera stopping.
+- The finished picture is stored and copied each frame; water and colour redraw it a few times a second, and the page never paints faster than it needs to.
+- Whatever a place adds, it also frees when it ends, index lists included. Watch the memory of the browser's graphics process over two rounds.
+- The reader can move, turn and zoom on every screen, with no separate mode; the dots in the bar bring them back (author, 1 January 2027).
+- Work sent to the graphics card is paced by what it has finished (`behind()`), never by the browser's frame clock, which hides a backlog.
+- Large plain lists of triangles, not many tiny copies: walls are written out four corners each for this reason.
+- Vertex data comes in groups of four 16-bit numbers. Groups of three make Direct3D browsers convert them on the processor and freeze the page.
+- It must hold 60 frames a second on built-in Intel graphics. Three settings (`tier` 0, 1, 2) are chosen from the graphics card; add `?tier=1` to
+  test. Check Firefox and WebKit by eye: both have failed silently where Chromium was right.
+- What the first view does not need loads after it. Landmarks load a light version from afar and the full one only close by.
+- Every number shown has its source in `data/figures.json`, and each screen's note says what is measured, computed or a demonstration.
 
-## Post anatomy
+## Writing
 
-Every post - a series part or a standalone - is the same essay shell. Since October 2026 there is
-one format, not two: the seven converted LangGraph posts were brought onto the shell the
-digital-twins series introduced, word for word, with only the shell, headings, figures, glossary,
-sources and colophon added. `python .github/scripts/check_posts.py` (also CI,
-`.github/workflows/check-posts.yml`) fails any post that drifts from it. In order:
+As the author would tell a colleague: first person, plain, specific, short. Complete, in few words. The text reads as one continuing account,
+like a well written paper: a claim comes with its reason in the same sentence, each paragraph picks up from the last, and what was done is kept
+apart from what follows from it. No run of bold statements, no clipped sentence for effect, no moral at the end of a paragraph (author, 31 December
+2026). Say what happened to the things themselves ("the average car") before any percentile. No text about AI agents in the city series.
 
-1. **`<head>`** - `<title>` is exactly the `<h1>` text plus ` - Praneet Dhoolia`; a
-   `<meta name="description">`; `<link rel="canonical">` at the page's own URL; the favicon;
-   `/assets/site.css`. Post-specific CSS, if any, goes in one `<style>` block here (Part 4 of the
-   digital twins does this for its embedded simulation).
-2. **Site header** - the `site-header` with `Writing` and `About`.
-3. **`div.post-header`**, in order:
-   - `<p class="eyebrow ruled"><span>...</span></p>` - for a series part,
-     `<a href="/<series>/">Series label</a> &middot; Part N &middot; <thematic label>` (sentence
-     case; the series landing's part-card kicker carries the same label in title case); for a
-     standalone, its category (`Agent design`, `MCP`).
-   - `<h1>` with one accented phrase in `<em>`.
-   - `<p class="standfirst">` - the post's one-paragraph point, reused verbatim as the index
-     summary.
-   - `<p class="date"><time datetime="...">...</time> &middot; ~N min read &middot; Part N of M</p>`
-     (`Part N of a series` while a series is open-ended; nothing after the read time for a
-     standalone).
-4. **`article.post-body`** - content in `<section>`s, each opening with a plain-word `<h2>`;
-   `h3`/`h4` inside. **No section numbers and no section sign** (the author's call, October
-   2026: a reader should not need a numbering scheme to follow a post). Prose that points at
-   another part of the post names it by what it holds ("the stack, above", "the results
-   below"), never by a number.
-   - Every image is a `<figure>` holding an `<img>` with `width` and `height`, then
-     `<figcaption><b>FIG N</b> - caption</figcaption>`; figures are numbered from 1. An image
-     drawn once per theme goes in a `<picture>`: `<source srcset="...dark..." media="(prefers-color-scheme:
-     dark)">` then the light `<img>` (the digital-twins maps and viewer images, `media/dt<part>-*.light|dark.*`).
-     A moving interactive thing is shown as a GIF recording of it playing, not an embedded frame.
-   - Lead with what was achieved and show it (maps, the simulator's own viewer, charts); how it
-     works gets a short section. Cross-reference earlier writing with a plain "Previously" or a
-     descriptive phrase linked with the tooltip markup - never "Part 3 did X" in the prose. Diagrams are
-     inline SVG using the `.sv-*` text classes, wide ones inside `<div class="fig-scroll">`.
-   - `.callout` / `.callout.flag` for a takeaway or a caveat.
-   - Ends with `<div class="sources">` - `Sources &amp; anchors` for an essay, `Code &amp;
-     references` for a build post - listing only what the post itself cites.
-5. **`<p class="colophon">`** after the article. For a series part it is generated from one rule
-   (`check_posts.py` enforces it): the series name linked to its landing (`data-ref="<Series>
-   &middot; N parts"`), then `&middot; Part N of the series &middot;`, then `&larr; <title of the
-   previous part>` and `<title of the next part> &rarr;`, each a cross-reference whose link text is
-   the target's `<h1>` up to its colon, whose `data-ref` is the target's eyebrow without the series
-   name, and whose `data-tip` is the target's summary on the series landing. A standalone says
-   `<Category> &middot; A standalone post &middot;` and links its nearest related writing with
-   `data-ref="<Category> &middot; <descriptor>"`. There is no prev/next pager; it was retired with
-   the format unification.
-6. **Site footer**, then `<div id="tip" role="tooltip"></div>`, the page's `window.GLOSS`
-   (every `data-k` key used must be defined), and `<script src="/assets/tip.js" defer></script>`.
+- Say the thing itself. No sentence that announces, sums up or repeats a heading.
+- A figure that matters goes in a sentence. All others go under one folded "All the figures"; then folded "Sources".
+- Explain a term in the sentence where it first appears. Use a pop-up term only when that would break the sentence.
+- **No em dashes, and no spaced hyphen or en dash used as one.** Ranges in prose read "0.25 to 0.5".
+- No numbered figures or sections, no capitals for emphasis.
+- No slogans, rhetorical questions, staged contrasts ("not X, but Y"), lists of three for rhythm, or stock words.
+  `check_posts.py` rejects the most common ones.
+
+## Page structure
+
+The repeated parts (head, bar, post lists, date line, next link) are stamped by `.github/scripts/shell.py` between
+`<!-- shell:NAME -->` markers. Never edit inside them.
+
+- **One post list:** `.github/scripts/nav.json`. Change it, then run `python .github/scripts/shell.py`. A group with a `url` is a series and has one
+  entry on the home page; every other post has its own. `home` names the entry's picture (3:2, `media/home/<home>.560.avif`, `.760.avif`,
+  `.960.avif` and `.560.webp`; `drawn` marks a diagram that turns dark). A city post also has a tile (`img`, a square cut from a picture of that
+  post) for its series page and an opening picture (`open`), shown above "Next".
+- **New post:** add it to `nav.json`, then `python .github/scripts/shell.py --new <file> > <file>`.
+
+A post, in order: `<h1>` (exactly the title in `nav.json`), the date line, usually one opening picture, two short paragraphs that
+give the point, sections under plain `<h2>`, `<details class="more"><summary>All the figures</summary>` if needed,
+`<details><summary>Sources</summary><ul class="src">`, the next link.
+
+| Need | Markup |
+|---|---|
+| Picture | `<figure class="wide" data-zoom><picture><source type="image/avif" srcset="x.1200.avif 1200w, x.1840.avif 1840w, x.2400.avif 2400w" sizes="(max-width: 734px) 100vw, 920px"><img src="x.1200.webp" width height alt loading="lazy" decoding="async"></picture><figcaption>`; leave out `wide` for the text column; `data-zoom` lets the reader enlarge it |
+| Map with views | `<figure class="wide"><div class="views"><picture>...x-all...</picture><div class="seg g clear" role="group" aria-label style="--n:4"><i></i><button type="button" aria-pressed="true" data-v="all">All</button>...</div></div><figcaption>`; files are `<name>-<view>.<width>.<avif or webp>` |
+| Bars | `<div class="bars"><div>Name<i style="--x:33%;--w:12%"></i><b>+36%</b></div></div>`; `class="ok"` on a row is green |
+| Sketch | `<figure class="sketch" data-zoom>` |
+| Recording | `<figure class="wide"><div class="clip"><video src poster width height preload="none" playsinline muted controls aria-label></video></div><figcaption>` |
+| Code | `<div class="code"><pre><code>...</code></pre></div>`; code over about 25 lines goes in `<details><summary>What it is</summary>` |
+| Term | `<span class="t" data-k="key">term</span>` with `window.GLOSS = {\n  key: "Meaning",\n};` in an inline script before `</body>` |
+| Table | `<div class="scroll"><table>`, folded; numbers get `class="n"` |
 
 ## Conventions
 
-- **Cross-references carry a hover description.** A link in prose (or in a colophon) to another
-  post on this site is never a bare link - the reader should learn what is behind it without
-  clicking. Mark it up for the shared tooltip:
-  `<a class="t" data-ref="Part 1 &middot; The model" data-tip="One sentence on what they will
-  find there." href="/...">link text</a>`. The page needs `<div id="tip" role="tooltip"></div>`
-  and `<script src="/assets/tip.js" defer></script>` before `</body>`. This does **not** apply to
-  the index and series-landing cards - those already show the target's title and summary on
-  screen.
-- **Tooltips are one shared script.** `assets/tip.js` drives all three tooltip forms - `data-k`
-  (glossary, defined per page as `window.GLOSS = {...}` in an inline `<script>` before the file
-  loads), `data-src` (outbound citation, labelled SOURCE), and `data-ref` + `data-tip`
-  (cross-reference). Styling lives in `assets/site.css` (`.t`, `#tip`). Never paste the engine
-  inline into a page.
-- **No em dashes. Anywhere.** Not in prose, headings, `<title>` tags, meta descriptions, SVG
-  labels, tooltip text, alt text, commit messages, or PR bodies. Use a plain spaced hyphen
-  (`Tutor - The University of Queensland`), or restructure with a comma, colon or full stop.
-  Neither the raw character (U+2014) nor the `&mdash;` entity belongs in this repo. En dashes (`&ndash;`)
-  are fine and are still the right thing for ranges (`Feb 2022 &ndash; Jun 2026`).
-- **Page naming.** Standalone post: `<kebab-slug>.html` at the repo root. Series: a
-  `<kebab-slug>/` folder holding `index.html` and `part-<n>-<kebab-slug>.html`. Keep slugs stable
-  - a rename means a new redirect stub.
-- **Paths in HTML are site-absolute** (`/assets/site.css`, `/media/foo.png`, `/retrieval-agent/`).
-  This is a user site served from the domain root, so there is no baseurl to worry about, and
-  absolute paths work identically from a root page, a series folder, and a dated stub.
-- **New pages start from an existing one.** Copy the nearest sibling (a post artifact, or
-  `retrieval-agent/index.html` for a series) rather than writing markup from scratch, so the
-  header, footer, `<link rel="canonical">` and metadata stay consistent, then check it against
-  the post anatomy with `python .github/scripts/check_posts.py`.
+- **Paths in HTML are site-absolute** (`/assets/style.css`).
+- **Names.** Kebab-case slugs, kept stable.
 - **Branch naming.** `<git-handle>/<short-kebab-description>`, with `<git-handle>` derived from
   the active git identity (the `…+<handle>@users.noreply.github.com` email, else the owner
   segment of the `origin` remote - here `praneetdhoolia`). **Never `claude/*`** - if the
@@ -199,31 +169,18 @@ sources and colophon added. `python .github/scripts/check_posts.py` (also CI,
      the only layer that catches a body injected by the cloud **platform** (outside the agent's
      tool loop, and not in git history, so layers 1–3 structurally cannot see it). It is a
      scrub-after-creation.
-- **Path references in prose.** Never abbreviate a file path with `…`/`...` (e.g.
-  `retrieval-agent/.../part.html`). Renderers auto-link it into a literal, broken URL. Write the
-  full real path - `retrieval-agent/part-1-expanding-the-template.html`.
+- **Paths in prose.** Write the full real path; never shorten it with dots.
 
-## Repo map
+## Files
 
 | Path | What it holds |
 |------|---------------|
-| `index.html` | Landing page: reverse-chron list of all writing, one summary per entry. |
-| `about/index.html` | The `/about/` page. |
-| `retrieval-agent/` | Series: `index.html` landing page + `part-1…5-*.html`. |
-| `digital-twins/` | Series: `index.html` landing page + `part-<n>-*.html` (Parts 1&ndash;8). |
-| `digital-twins/the-city-twice/` | The proposal Part 8 is about, hosted as sent: `index.html`, its `data/*.js` (the Newcastle trails come from the twin run `20260929T012258_250it_25pct`), and `vendor/` (third-party code and fonts with their licences). Part 8's figures are redrawn from these data files, and its three slide GIFs (`media/dt8-slide-*.gif`) are recordings of the page playing. |
-| `software-engineering-agent-langgraph.html`, `universal-assistant-langgraph-mcp.html` | Standalone posts. |
-| `assets/tip.js` | The shared glossary / source / cross-reference tooltip engine. |
-| `assets/site.css` | The single shared stylesheet (light + dark, system fonts, responsive). Includes the **essay-artifact layer** - `figure`/`figcaption`, `.fig-scroll`, the `.sv-*` SVG text classes, `.callout` (and `.callout.flag`), `.sources`, `.colophon`, `.eyebrow.ruled`, and the `.t` / `#tip` glossary tooltip - so a post that argues with diagrams needs no bespoke CSS. |
-| `media/` | Images, GIFs and diagrams referenced by posts (`/media/...`). |
-| `docs/` | Static documents served from the site (e.g. `docs/Profile.pdf`). |
-| `.nojekyll` | Turns GitHub Pages' Jekyll processing off; the HTML is served as committed. |
-| `.claude/CLAUDE.md` | This file - the project conventions, loaded into every session. |
-| `.claude/settings.json` | Harness config: attribution suppression, SessionStart + PreToolUse hooks, sandbox network allowlist. |
-| `.claude/hooks/` | PreToolUse session-link guards + the SessionStart branch-naming reminder. |
-| `.githooks/commit-msg` | Strips any `claude.ai/code` session link from commit messages. |
-| `.github/workflows/strip-session-ref.yml` | Server-side scrub of a session link from a PR body. |
-| `.github/scripts/check_posts.py` | The post-anatomy check (standard library only): every post against the shell above, the index and series landings against the files on disk, and no em dash in any served file. Run before every commit. |
-| `.github/scripts/check_svg_text.py` | Lays every post out in a headless browser and fails any inline-SVG label that runs past its box or the diagram's edge (the author's rule, October 2026: no text clipping outside boxes). Needs Playwright; run it after drawing or editing a diagram. |
-| `.github/workflows/check-posts.yml` | Runs `check_posts.py` and `check_svg_text.py` on every PR and every push to `main`. |
-| `.gitattributes` | Pins LF endings for `*.sh` / `.githooks/*` so hooks stay runnable on Linux. |
+| `assets/style.css`, `assets/page.js`, `assets/fonts/` | The shared design: one stylesheet, one script, Inter with its licence. |
+| `digital-twins/sim/` | The Brisbane simulation, its photograph tiles and run data, opened from Part 4. |
+| `digital-twins/the-city-twice/` | The proposal, a live 3D Mumbai in WebGL 2 with no library. `map/` holds ground tiles (`t`), buildings, trees and streets (`b`), flyovers, tracks and stations (`s`), landmarks, vehicles and people (`m`), and the pictures of walls, roofs and leaves (`tex`), with `sources.json` for every author and licence; `data/` the places' shapes and the sources of each figure. |
+| `media/maps/`, `media/video/`, `media/` | Maps, recordings, and other images. |
+| `docs/` | Served documents: the CV and thesis. |
+| `.github/scripts/nav.json`, `shell.py` | The post list, and the tool that stamps the shared shell. |
+| `.github/scripts/check_posts.py` | Page rules. Run before every commit; also run by `check-posts.yml`. |
+| `.github/scripts/check_svg_text.py` | Fails a diagram label that leaves its box. Needs Playwright. |
+| `.claude/`, `.githooks/`, `.github/workflows/` | Session settings, attribution guards and checks. |

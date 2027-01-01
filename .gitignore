@@ -17,3 +17,4 @@ node_modules/
 
 # Browser-tooling scratch output (Playwright MCP screenshots, console logs)
 .playwright-mcp/
+__pycache__/

@@ -1,348 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- shell:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My mental model of a city: what held up, what didn't - Praneet Dhoolia</title>
-<meta name="description" content="A city is stocks, flows and sensors. The skeleton held; six of its assumptions did not. The model I started with, the corrections the literature forced, and where every one of them points.">
+<title>My mental model of a city - Praneet Dhoolia</title>
+<meta name="description" content="A city can be described as things, flows and sensors, but six assumptions I had made about modelling one that way did not hold up.">
 <link rel="canonical" href="https://praneetdhoolia.github.io/digital-twins/part-1-my-mental-model-of-a-city.html">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script>(function(n){var t;try{t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(matchMedia('(prefers-reduced-transparency:reduce)').matches||n.deviceMemory<=4||n.hardwareConcurrency<=4||!CSS.supports('(backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))'))document.documentElement.classList.add('plain');if(!/Mac|iP/.test(n.platform)){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='/assets/fonts/inter.woff2';document.head.appendChild(l)}})(navigator)</script>
+<script src="/assets/page.js" defer></script>
+<!-- /shell:head -->
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="home" href="/">Praneet Dhoolia</a>
-    <nav>
-      <a href="/">Writing</a>
-      <a href="/about/">About</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-
-  <div class="post-header">
-    <p class="eyebrow ruled"><span><a href="/digital-twins/">City digital twin</a> &middot; Part 1 &middot; The model</span></p>
-    <h1>My mental model of a city: <em>what held up, what didn't</em></h1>
-    <p class="standfirst">I entered this space with a tidy mental model: a city is stocks, flows, and sensors. The literature and my own experiments kept the skeleton - and broke six of its assumptions. This post is the model, the corrections, and the ideas from other fields that forced them.</p>
-    <p class="date"><time datetime="2026-08">August 2026</time> &middot; ~10 min read &middot; Part 1 of a series</p>
-  </div>
-
-  <article class="post-body">
-
-<section>
-  <h2>The model I started with</h2>
-  <p>Here is the model, as I first wrote it down. A city is its people, its culture, its institutions, its businesses, its infrastructure, and its governance. All of these sit on a geographic structure. Every person, shop, hospital, and land parcel has a place.</p>
-  <p>Between these entities run <strong>flows</strong>. The transport flow moves people from residences to workplaces, schools, hospitals, markets, and airports. It has weekday rhythms, weekend patterns, and event surges. The fiscal flow moves money. People earn and spend. Businesses and institutions earn and spend. Everyone pays taxes. Governments collect that money and plan projects that put it back into maintenance and improvement. Goods, water, energy, and information flow through the same structure.</p>
-  <p>And the city watches itself. It puts out a wide variety of "sensors" - I use the word in a broad sense. Traffic cameras give a sense of road load. Tap-on and tap-off readers on public transport are payment devices, but they also count every journey by mode, exactly. Every income, expense, and tax return is lodged digitally. Every land purchase, sale, and plan is recorded. Governments publish budgets. Schools record attendance. Hospitals report aggregate patient counts. Roughly twice a decade, the census surveys everyone at once.</p>
-
-  <figure>
-    <svg viewBox="0 0 720 330" role="img" aria-label="A diagram of the city in three layers. The bottom layer holds entities and places on geography. The middle layer holds flows of people and money between entities. The top layer holds the instruments that observe both.">
-      <defs>
-        <pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/>
-        </pattern>
-        <marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
-        </marker>
-      </defs>
-      <rect x="0" y="0" width="720" height="330" fill="url(#g1)"/>
-
-      <rect x="120" y="18" width="586" height="74" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
-      <text class="sv-band" x="138" y="42">SENSES</text>
-      <text class="sv-sub" x="138" y="60">tap-on / tap-off · traffic cameras · tax lodgements · land registry</text>
-      <text class="sv-sub" x="138" y="76">budgets · school and hospital records · surveys · the census</text>
-
-      <rect x="120" y="126" width="586" height="74" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-      <text class="sv-band" x="138" y="150" style="fill:var(--ink)">FLOWS</text>
-      <text class="sv-sub" x="138" y="168">transport - trips between homes, work, schools, hospitals, events</text>
-      <text class="sv-sub" x="138" y="184">fiscal - wages, spending, taxes, budgets · goods · energy · information</text>
-
-      <rect x="120" y="234" width="586" height="74" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-      <text class="sv-band" x="138" y="258" style="fill:var(--ink)">ENTITIES &amp; PLACES</text>
-      <text class="sv-sub" x="138" y="276">people · households · businesses · institutions · infrastructure</text>
-      <text class="sv-sub" x="138" y="292">land parcels - all anchored to geography</text>
-
-      <path d="M78 263 C 40 240 40 176 78 160" fill="none" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#m1)"/>
-      <path d="M78 160 C 40 138 40 74 78 52" fill="none" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#m1)" stroke-dasharray="4 3"/>
-      <text class="sv-sub" transform="translate(14 163) rotate(-90)" text-anchor="middle">flows move between entities</text>
-      <text class="sv-sub" transform="translate(28 163) rotate(-90)" text-anchor="middle" style="fill:var(--accent)">senses observe both</text>
-    </svg>
-    <figcaption><b>FIG 1</b> - My starting mental model. Entities and places hold the state. Flows change the state. Senses record it. The skeleton survives everything that follows. Several of its assumptions do not.</figcaption>
-  </figure>
-
-  <p>I later learned this skeleton has a name. Engineers call it a <a class="t" data-k="statespace" href="https://en.wikipedia.org/wiki/State-space_representation">state-space model</a>: a state, dynamics that change the state, and an observation function that reports part of it. That is the durable part of the model, and I did not have to invent it. The corrections below challenge the assumptions I had on top of this model and its use.</p>
-</section>
-
-<section>
-  <h2>The full twin I was aiming for</h2>
-  <p>Follow the model to its natural ambition. Put the entities, the flows, and the sensor streams into one system. Then every plan a council proposes - reactive, proactive, or strategic - could be tested before it is built. Simulate the flows under realistic loads. Add what we know about behaviour. Estimate the value of the plan in the model, not in the city.</p>
-  <p>And follow the ambition to its limit. With enough instrumentation, the model's state tracks the city's state, closely and in near real time. Every person, car, bus, and dollar has a live counterpart. A forecast run on that model approximates what the real city will do. Call it the <strong>full city digital twin</strong>. That was the destination I had in mind when I started.</p>
-</section>
-
-<section>
-  <h2><span class="fix">CORRECTION 1</span>The city senses itself unevenly</h2>
-  <p>The first crack in my assumptions appeared as soon as I catalogued real Australian data sources. The sensors do not report at the same speed - not even close. A transit vehicle-position feed updates <a href="https://translink.com.au/about-translink/open-data/gtfs-rt" data-src="TransLink open data - GTFS-realtime feeds">every 15 to 30 seconds</a>. The electricity market publishes <a href="https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem" data-src="AEMO - National Electricity Market data">demand every five minutes</a>. Land valuations arrive <a href="https://www.data.qld.gov.au/dataset/historical-trends-in-land-valuations" data-src="Queensland Government - historical land valuation trends">once a year</a>. Council budgets arrive <a href="https://www.brisbane.qld.gov.au/about-council/governance-and-strategy/annual-plan-and-budget/2025-26-brisbane-budget" data-src="Brisbane City Council - Annual Plan and Budget">once a year, as PDF documents</a>. National taxation statistics lag by <a href="https://www.ato.gov.au/about-ato/research-and-statistics/in-detail/taxation-statistics/taxation-statistics-2022-23" data-src="Australian Taxation Office - taxation statistics">about two years</a>. The census runs every five years, and its first results take <a href="https://www.abs.gov.au/about/data-services/application-programming-interfaces-apis" data-src="Australian Bureau of Statistics - data services and release timing">ten months to appear</a>.</p>
-
-  <figure>
-    <div class="fig-scroll">
-    <svg viewBox="0 0 720 300" role="img" aria-label="A logarithmic timeline of observation cadence from seconds to five years. Transit positions and electricity sit at the fast end. Budgets, valuations, tax statistics, and the census sit at the slow end. The spread covers about seven orders of magnitude.">
-      <defs>
-        <pattern id="g2" width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/>
-        </pattern>
-      </defs>
-      <rect x="0" y="0" width="720" height="300" fill="url(#g2)"/>
-
-      <line x1="70" y1="232" x2="690" y2="232" stroke="var(--ink)" stroke-width="1.3"/>
-      <g class="sv-sub" text-anchor="middle">
-        <line x1="93" y1="232" x2="93" y2="238" stroke="var(--ink)"/><text x="93" y="254">15 s</text>
-        <line x1="192" y1="232" x2="192" y2="238" stroke="var(--ink)"/><text x="192" y="254">5 min</text>
-        <line x1="282" y1="232" x2="282" y2="238" stroke="var(--ink)"/><text x="282" y="254">1 hour</text>
-        <line x1="396" y1="232" x2="396" y2="238" stroke="var(--ink)"/><text x="396" y="254">1 day</text>
-        <line x1="519" y1="232" x2="519" y2="238" stroke="var(--ink)"/><text x="519" y="254">1 month</text>
-        <line x1="608" y1="232" x2="608" y2="238" stroke="var(--ink)"/><text x="608" y="254">1 year</text>
-        <line x1="666" y1="232" x2="666" y2="238" stroke="var(--ink)"/><text x="666" y="254">5 years</text>
-      </g>
-      <text class="sv-sub" x="380" y="284" text-anchor="middle">observation cadence (logarithmic) - a spread of ≈ 7 orders of magnitude</text>
-
-      <g stroke="var(--accent)" stroke-width="1.3">
-        <line x1="93"  y1="232" x2="93"  y2="176"/>
-        <line x1="192" y1="232" x2="192" y2="120"/>
-        <line x1="282" y1="232" x2="282" y2="176"/>
-        <line x1="519" y1="232" x2="519" y2="120"/>
-        <line x1="598" y1="232" x2="598" y2="176"/>
-        <line x1="618" y1="232" x2="618" y2="96"/>
-        <line x1="640" y1="232" x2="640" y2="150"/>
-        <line x1="666" y1="232" x2="666" y2="52"/>
-      </g>
-      <g fill="var(--accent)">
-        <circle cx="93"  cy="176" r="4"/><circle cx="192" cy="120" r="4"/>
-        <circle cx="282" cy="176" r="4"/><circle cx="519" cy="120" r="4"/>
-        <circle cx="598" cy="176" r="4"/><circle cx="618" cy="96" r="4"/>
-        <circle cx="640" cy="150" r="4"/><circle cx="666" cy="52" r="4"/>
-      </g>
-      <g class="sv-lab">
-        <text x="100" y="170">transit vehicle positions</text>
-        <text x="199" y="114">electricity dispatch</text>
-        <text x="289" y="170">air quality</text>
-        <text x="430" y="114" text-anchor="start">transit patronage</text>
-        <text x="592" y="170" text-anchor="end">traffic census ·</text>
-        <text x="612" y="90" text-anchor="end">land valuations · council budget</text>
-        <text x="634" y="144" text-anchor="end">tax statistics (~2 yr lag) ·</text>
-        <text x="660" y="46" text-anchor="end">the census ·</text>
-      </g>
-      <text class="sv-sub" x="93" y="36">streams</text>
-      <text class="sv-sub" x="690" y="284" text-anchor="end">ledgers &amp; surveys</text>
-    </svg>
-    </div>
-    <figcaption><b>FIG 2</b> - The cadence of the city's senses, on Australian public data. The fast end updates before you finish a coffee. The slow end updates twice a decade.</figcaption>
-  </figure>
-
-  <p>The spread covers roughly seven orders of magnitude. The consequence is that there is no single moment at which the whole city model is current. I had initially assumed that one store and one schema could "accommodate all of this." The cadence chart clearly showed faults with that assumption.</p>
-</section>
-
-<section>
-  <h2><span class="fix">CORRECTION 2</span>The sensors are not the city</h2>
-  <p>My initial mental model equated observation with state. List enough sensors, and their union is the city. It is not. Tap-on and tap-off counts do not account for fare evasion. Tax data cannot account for the cash economy. Cameras may not cover all the corners. Every sensor was purpose-installed, and it only addresses that purpose.</p>
-  <p>I realised that there was no sensor or flow for culture, trust, social networks, unpaid care work, or political mood. However, these are load-bearing for whether a policy succeeds.</p>
-  <p>The discipline I adopted from this: the model holds the <span class="t" data-k="state">state</span>, and the sensors hold an <span class="t" data-k="obsfn">observed shadow</span> of it. The gap between the two must stay visible in every result. There is also a practical edge to this correction. "The city senses itself" does not mean <em>I</em> can sense the city. Individual tax, tap, and health records are observed by the state and rightly withheld from everyone else. A twin built outside government gets aggregates, and must synthesise the rest - openly.</p>
-</section>
-
-<section>
-  <h2><span class="fix">CORRECTION 3</span>People are not particles</h2>
-  <p>My initial mental model treated people the way physics treats particles. But people react to the policy being tested. Widen a road, and new trips appear to fill it. The effect is so consistent that economists call it the <a class="t" data-k="induced" href="https://doi.org/10.1257/aer.101.6.2616">fundamental law of road congestion</a>. Announce a rail line, and land prices move before the first train runs.</p>
-  <p>Economics has a name for the general trap. The <a class="t" data-k="lucas" href="https://en.wikipedia.org/wiki/Lucas_critique">Lucas critique</a> says that behaviour estimated under the old rules does not survive a change in the rules, because people re-optimise. Its cousin, <a class="t" data-k="goodhart" href="https://en.wikipedia.org/wiki/Goodhart%27s_law">Goodhart's law</a>, warns that when a measure becomes a target, it stops being a good measure. Both apply to twins directly. A model calibrated on yesterday's trips cannot simply replay them under tomorrow's policy.</p>
-  <p>The correction: a useful twin must model <strong>choice</strong>, not only flow. Give the simulated people options - mode, route, departure time - and let the policy change what those options cost. That is precisely what agent-based transport models do.</p>
-</section>
-
-<section>
-  <h2><span class="fix">CORRECTION 4</span>One run is not the answer</h2>
-  <p>I initially thought in deterministic terms: given a starting state, I can simulate, estimate, and prove a final state. Real simulations do not subscribe to that notion. The same city, under the same policy, produces a spread of outcomes.</p>
-  <p>So one simulation run is not the answer. It is a single draw from a distribution. I must think in terms of ensembles: many runs across random <span class="t" data-k="seed">seeds</span>, swept across the parameters I could not measure. Report the spread. Where a conclusion depends on an unmeasured parameter, report the curve and not a single number. My refined mental model gives every quantity a distribution. It treats a lone precise number as a warning sign, not a comfort.</p>
-</section>
-
-<section>
-  <h2><span class="fix">CORRECTION 5</span>Governance is the controller, not just another entity</h2>
-  <p>I initially thought of governance as yet another entity among many, next to businesses and institutions. That was an error. Governance owns most of the sensor list - the tax ledger, the land registry, the census. And it acts on what it senses, through budgets, projects, and rules. In control-engineering terms, governance is the <span class="t" data-k="controller">feedback controller</span> of the system. The city is a closed loop: sense, decide, act, change, sense again.</p>
-
-  <figure>
-    <svg viewBox="0 0 720 260" role="img" aria-label="A closed control loop. City state is read by the senses, governance decides, budgets and rules act on the city, and the loop repeats. A digital twin that informs decisions is shown entering the loop at the decision stage.">
-      <defs>
-        <pattern id="g3" width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/>
-        </pattern>
-        <marker id="m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
-        </marker>
-        <marker id="m3p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="var(--flag)"/>
-        </marker>
-      </defs>
-      <rect x="0" y="0" width="720" height="260" fill="url(#g3)"/>
-
-      <rect x="46" y="100" width="140" height="52" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
-      <text class="sv-lab-b" x="62" y="122">CITY STATE</text>
-      <text class="sv-sub" x="62" y="139">entities · flows</text>
-
-      <rect x="276" y="30" width="160" height="52" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3"/>
-      <text class="sv-lab-b" x="292" y="52">SENSES</text>
-      <text class="sv-sub" x="292" y="69">partial · uneven cadence</text>
-
-      <rect x="530" y="100" width="150" height="52" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
-      <text class="sv-lab-b" x="546" y="122">GOVERNANCE</text>
-      <text class="sv-sub" x="546" y="139">decides</text>
-
-      <rect x="286" y="176" width="140" height="52" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
-      <text class="sv-lab-b" x="302" y="198">BUDGETS &amp; RULES</text>
-      <text class="sv-sub" x="302" y="215">act on the city</text>
-
-      <path d="M186 108 C 218 84 246 68 276 60" fill="none" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#m3)"/>
-      <path d="M436 60 C 476 68 508 84 540 100" fill="none" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#m3)"/>
-      <path d="M540 152 C 504 172 470 190 426 198" fill="none" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#m3)"/>
-      <path d="M286 198 C 250 190 220 172 188 152" fill="none" stroke="var(--accent)" stroke-width="1.3" marker-end="url(#m3)"/>
-
-      <path d="M604 224 C 604 200 604 176 604 156" fill="none" stroke="var(--flag)" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#m3p)"/>
-      <text class="sv-flag" x="596" y="244" text-anchor="middle">a twin that informs decisions</text>
-      <text class="sv-flag" x="596" y="257" text-anchor="middle">enters the loop it models</text>
-    </svg>
-    <figcaption><b>FIG 3</b> - The city as a closed loop, with governance as its controller. The <span style="color:var(--flag)">pink insertion</span> is the deep consequence: a twin used for decisions becomes part of the system it models.</figcaption>
-  </figure>
-
-  <p>This correction taught me two things. First, the fiscal flow is special. Budgets and rules are how governance acts on the city. So a model of money is a model of the main lever. Second, a twin that informs decisions becomes part of the loop. Its forecasts change the behaviour it tried to forecast. That is a permanent condition of this work.</p>
-</section>
-
-<section>
-  <h2><span class="fix">CORRECTION 6</span>Compare, not forecast</h2>
-  <p>Even with enough sensors, a forecast cannot approximate reality for long. <a class="t" data-k="nwp" href="https://en.wikipedia.org/wiki/Numerical_weather_prediction">Numerical weather prediction</a> has near-perfect physics, planetary-scale sensing, and decades of relentless improvement. It can predict accurately for about ten useful days. Beyond that, <span class="t" data-k="chaos">sensitive dependence</span> takes over: tiny errors in the initial state grow until the forecast is unreliable.</p>
-  <p>A city is a much harder case than weather. It has chaotic dynamics and agents who re-optimise and a controller inside the loop. More sensors may shrink the initial error. They do not control its growth. So the full twin fails as a forecast machine even in the limit.</p>
-  <p>Here is what works. Run scenario A and scenario B on the same model, with identical assumptions, identical demand, and identical seeds. The shared errors largely cancel. The <em>difference</em> between A and B is far more trustworthy than the final state of either. A twin earns its keep on comparisons - this versus that - not on predictions.</p>
-
-  <div class="callout">
-    <span class="k">What to build instead</span>
-    <p>Do not build a machine that predicts the city. Build a machine that compares futures for the city, under stated assumptions, with the uncertainty shown.</p>
-  </div>
-</section>
-
-<section>
-  <h2>My mental model now</h2>
-  <p>In my refined mental model, I keep the initial skeleton. It is still a state-space model: state, dynamics, observation. I now understand that the state is partly unobserved, and the unobserved part stays labelled. The observation function is a shadow at mixed cadences, not a mirror. The dynamics contain choosing agents, not particles. Every quantity carries a distribution. Governance sits outside the bands, as the controller of the loop. And the output that matters is a comparison, not a prophecy.</p>
-
-  <figure>
-    <div class="fig-scroll">
-    <svg viewBox="0 0 720 360" role="img" aria-label="The revised model. The three layers remain, with amendments marked: an unobserved region of the state, choosing agents in the flows, mixed-cadence partial observation, a governance control loop outside the bands, and a note that every quantity carries a distribution.">
-      <defs>
-        <pattern id="g4" width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/>
-        </pattern>
-        <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="7" stroke="var(--flag)" stroke-width="1.4" opacity=".5"/>
-        </pattern>
-        <marker id="m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-soft)"/>
-        </marker>
-        <marker id="m4p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="var(--flag)"/>
-        </marker>
-      </defs>
-      <rect x="0" y="0" width="720" height="360" fill="url(#g4)"/>
-
-      <!-- OBSERVATION band -->
-      <rect x="120" y="18" width="470" height="74" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
-      <text class="sv-band" x="138" y="42">OBSERVATION - a shadow, not a mirror</text>
-      <text class="sv-sub" x="138" y="60">partial coverage · installed for someone's purpose</text>
-      <text class="sv-sub" x="138" y="76">cadence spread ≈ 7 orders of magnitude (Fig 2)</text>
-
-      <!-- FLOWS band -->
-      <rect x="120" y="126" width="470" height="74" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-      <text class="sv-band" x="138" y="150" style="fill:var(--ink)">DYNAMICS - choosing agents, not particles</text>
-      <text class="sv-sub" x="138" y="168">people re-optimise when policy changes the costs</text>
-      <text class="sv-sub" x="138" y="184">mode · route · departure time · location</text>
-
-      <!-- STATE band with unobserved region -->
-      <rect x="120" y="234" width="470" height="74" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
-      <rect x="452" y="235" width="137" height="72" rx="4" fill="url(#hatch)"/>
-      <text class="sv-band" x="138" y="258" style="fill:var(--ink)">STATE - partly unobserved</text>
-      <text class="sv-sub" x="138" y="276">people · businesses · parcels · infrastructure</text>
-      <text class="sv-flag" x="460" y="276">culture · trust</text>
-      <text class="sv-flag" x="460" y="291">informal economy</text>
-
-      <!-- governance loop on the right -->
-      <rect x="612" y="126" width="96" height="74" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
-      <text class="sv-lab-b" x="626" y="152">GOVERN-</text>
-      <text class="sv-lab-b" x="626" y="168">ANCE</text>
-      <text class="sv-sub" x="626" y="186">controller</text>
-      <path d="M590 52 C 636 60 656 88 660 126" fill="none" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#m4)"/>
-      <path d="M660 200 C 656 238 636 264 590 272" fill="none" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#m4)"/>
-      <text class="sv-sub" x="700" y="98" text-anchor="end">senses</text>
-      <text class="sv-sub" x="702" y="242" text-anchor="end">acts</text>
-
-      <!-- uncertainty note -->
-      <path d="M78 263 C 40 240 40 176 78 160" fill="none" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#m4)"/>
-      <path d="M78 160 C 40 138 40 74 78 52" fill="none" stroke="var(--ink-soft)" stroke-width="1.2" marker-end="url(#m4)" stroke-dasharray="4 3"/>
-
-      <line x1="120" y1="336" x2="590" y2="336" stroke="var(--flag)" stroke-width="1.2" stroke-dasharray="4 3"/>
-      <text class="sv-flag" x="355" y="352" text-anchor="middle">every quantity carries a distribution · outputs are comparisons, never prophecies</text>
-    </svg>
-    </div>
-    <figcaption><b>FIG 4</b> - My refined mental model. Same skeleton, six amendments. <span style="color:var(--flag)">Pink</span> marks what my initial model could not say: the unobserved state, the uncertainty, and the refusal to prophesy.</figcaption>
-  </figure>
-
-  <p>To be honest, these corrections were standard knowledge in many neighbouring fields - control engineering, econometrics, meteorology, transport science. It was fortunate that the literature review helped me appreciate that they all apply here, at once, to the same mental model.</p>
-
-  <div class="callout flag">
-    <span class="k">Where this leads</span>
-    <p>Look at the direction every correction pushes. Uneven senses say: live at one pace. Choosing agents say: model the choices your question touches, not all choices. Native uncertainty says: run ensembles, which only small models afford. Comparison-over-prophecy says: pick an A and a B. Every arrow points the same way - <strong>scope the twin</strong>. What happens to teams that build the everything-twin anyway is the next post.</p>
-  </div>
-</section>
-
-<div class="sources">
-  <h2>Sources &amp; anchors</h2>
-  <ol>
-    <li>State-space representation (the skeleton's proper name) - <a href="https://en.wikipedia.org/wiki/State-space_representation">en.wikipedia.org</a></li>
-    <li>Lucas, R. (1976), the critique of policy evaluation with fixed behaviour - <a href="https://en.wikipedia.org/wiki/Lucas_critique">en.wikipedia.org</a> · Goodhart's law - <a href="https://en.wikipedia.org/wiki/Goodhart%27s_law">en.wikipedia.org</a></li>
-    <li>Duranton, G. &amp; Turner, M. (2011), "The Fundamental Law of Road Congestion", <em>American Economic Review</em> - <a href="https://doi.org/10.1257/aer.101.6.2616">doi.org</a></li>
-    <li>Numerical weather prediction and its predictability horizon - <a href="https://en.wikipedia.org/wiki/Numerical_weather_prediction">en.wikipedia.org</a></li>
-    <li>Cadence examples: TransLink GTFS-realtime - <a href="https://translink.com.au/about-translink/open-data/gtfs-rt">translink.com.au</a> · AEMO NEM data - <a href="https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem">aemo.com.au</a> · Queensland land valuation trends - <a href="https://www.data.qld.gov.au/dataset/historical-trends-in-land-valuations">data.qld.gov.au</a> · Brisbane City Council budget - <a href="https://www.brisbane.qld.gov.au/about-council/governance-and-strategy/annual-plan-and-budget/2025-26-brisbane-budget">brisbane.qld.gov.au</a> · ATO taxation statistics - <a href="https://www.ato.gov.au/about-ato/research-and-statistics/in-detail/taxation-statistics/taxation-statistics-2022-23">ato.gov.au</a> · ABS data services - <a href="https://www.abs.gov.au/about/data-services/application-programming-interfaces-apis">abs.gov.au</a></li>
-  </ol>
-</div>
-
-  </article>
-
-  <p class="colophon"><span><a class="t" data-ref="City digital twin &middot; 8 parts"
-    data-tip="The series so far: the mental model, the track record, the NSW twin, the SUMO experiment, the Newcastle twin and how it works, Mumbai, and the proposal."
-    href="/digital-twins/">City digital twin</a> &middot; Part 1 of the series &middot;</span>
-    <span><a class="t" data-ref="Part 2 &middot; The track record"
-    data-tip="The everything-twins governments funded over the last decade, the scoped twins that outlived them, and a US$2 billion foundation-model company re-running the same experiment. What survives is scoped - and one scoped capability is still missing."
-    href="/digital-twins/part-2-lets-simulate-everything.html">&ldquo;Let&#x27;s simulate everything&rdquo; experiments</a> &rarr;</span></p>
-
+<!-- shell:bars -->
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="g" id="home" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.4 12 3.9l9 7.5M5.8 9.4V20h12.4V9.4"/></svg></a><nav><button type="button" class="g" id="mode" aria-label="Dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="g" href="/about/">About</a></nav></header>
+<!-- /shell:bars -->
+<main id="main">
+<article>
+<h1>My mental model of a city</h1>
+<!-- shell:when -->
+<p class="when"><time datetime="2026-08">August 2026</time>, part 1 of <a href="/digital-twins/">Building a city digital twin</a></p>
+<!-- /shell:when -->
+<figure class="wide"><div class="views"><picture class="lt"><source media="(max-width: 734px)" type="image/avif" srcset="/media/city/day/city-phone-all.800.avif 800w, /media/city/day/city-phone-all.1170.avif 1170w" sizes="100vw" width="1170" height="1170"><source media="(max-width: 734px)" srcset="/media/city/day/city-phone-all.1170.webp" width="1170" height="1170"><source type="image/avif" srcset="/media/city/day/city-wide-all.1200.avif 1200w, /media/city/day/city-wide-all.1840.avif 1840w, /media/city/day/city-wide-all.2400.avif 2400w" sizes="920px"><img loading="lazy" src="/media/city/day/city-wide-all.1200.webp" width="2400" height="1511" alt="Central Brisbane from above. Buildings are tinted and outlined in green, bus routes are yellow lines along the streets, train lines are purple, ferry routes are blue dots along the river, and traffic cameras are red dots at the street corners." fetchpriority="high" decoding="async"></picture><picture class="dk"><source media="(max-width: 734px)" type="image/avif" srcset="/media/city/city-phone-all.800.avif 800w, /media/city/city-phone-all.1170.avif 1170w" sizes="100vw" width="1170" height="1170"><source media="(max-width: 734px)" srcset="/media/city/city-phone-all.1170.webp" width="1170" height="1170"><source type="image/avif" srcset="/media/city/city-wide-all.1200.avif 1200w, /media/city/city-wide-all.1840.avif 1840w, /media/city/city-wide-all.2400.avif 2400w" sizes="920px"><img loading="lazy" src="/media/city/city-wide-all.1200.webp" width="2400" height="1511" alt="Central Brisbane from above. Buildings are tinted and outlined in green, bus routes are yellow lines along the streets, train lines are purple, ferry routes are blue dots along the river, and traffic cameras are red dots at the street corners." fetchpriority="high" decoding="async"></picture><div class="seg g clear" role="group" aria-label="What is marked" style="--n:4"><i></i><button type="button" aria-pressed="true" data-v="all">All</button><button type="button" aria-pressed="false" data-v="things">Things</button><button type="button" aria-pressed="false" data-v="flows">Flows</button><button type="button" aria-pressed="false" data-v="sensors">Sensors</button></div></div><figcaption>Central Brisbane. Photograph © State of Queensland, CC BY-NC 4.0. Routes: TransLink. Cameras: Brisbane City Council. Buildings © OpenStreetMap contributors.</figcaption></figure>
+<p>I started with a simple picture of a city: things, the flows between them, and sensors that watch both. That picture has held up. But I had also made six assumptions about the model I could build on it, and as I read how other fields handle the same problems, I gave up each of them.</p>
+<p>The things are people, culture, institutions, businesses, infrastructure and government, and each has a place on the map. The flows are trips between homes, work, schools, hospitals, markets and airports, which change on weekdays, weekends and event days. Money flows too, through wages, spending, taxes and public projects, and so do goods, water, energy and information.</p>
+<p>A sensor is anything that keeps a record. Traffic cameras show how busy a road is. Card readers on public transport are there to take payments, but because each one is recorded they also count every paid journey by mode. In the same sense, tax returns, land sales, budgets, school attendance, hospital counts and the census are sensors too.</p>
+<p>Engineers call this a <a href="https://en.wikipedia.org/wiki/State-space_representation">state-space model</a>: the state of a system, the rules that change it, and instruments that report part of it. I wanted one for a whole city, kept up to date in near real time, with a live counterpart for every person, car, bus and dollar. A council could then test any plan, reactive, proactive or strategic, before building it.</p>
+<h2>How often each sensor reports</h2>
+<figure class="wide" data-zoom><picture class="lt"><source media="(max-width: 734px)" type="image/avif" srcset="/media/city/day/time-phone.800.avif 800w, /media/city/day/time-phone.1170.avif 1170w" sizes="100vw" width="1170" height="1680"><source media="(max-width: 734px)" srcset="/media/city/day/time-phone.1170.webp" width="1170" height="1680"><source type="image/avif" srcset="/media/city/day/time-wide.1200.avif 1200w, /media/city/day/time-wide.1840.avif 1840w, /media/city/day/time-wide.2400.avif 2400w" sizes="920px"><img src="/media/city/day/time-wide.1200.webp" width="2400" height="1156" alt="A red line across central Brisbane with six stops, from the sensor that reports most often to the one that reports least often. Train and bus positions come every 15 seconds, electricity demand every 5 minutes, air quality every hour, passenger counts every month, land values, budgets and traffic counts every year, and the census every five years. The dots along the line get further apart." loading="lazy" decoding="async"></picture><picture class="dk"><source media="(max-width: 734px)" type="image/avif" srcset="/media/city/time-phone.800.avif 800w, /media/city/time-phone.1170.avif 1170w" sizes="100vw" width="1170" height="1680"><source media="(max-width: 734px)" srcset="/media/city/time-phone.1170.webp" width="1170" height="1680"><source type="image/avif" srcset="/media/city/time-wide.1200.avif 1200w, /media/city/time-wide.1840.avif 1840w, /media/city/time-wide.2400.avif 2400w" sizes="920px"><img src="/media/city/time-wide.1200.webp" width="2400" height="1156" alt="A red line across central Brisbane with six stops, from the sensor that reports most often to the one that reports least often. Train and bus positions come every 15 seconds, electricity demand every 5 minutes, air quality every hour, passenger counts every month, land values, budgets and traffic counts every year, and the census every five years. The dots along the line get further apart." loading="lazy" decoding="async"></picture><figcaption>The dots spread out as readings become rarer. The spacing is not to scale. Photograph © State of Queensland, CC BY-NC 4.0.</figcaption></figure>
+<p><a href="https://translink.com.au/about-translink/open-data/gtfs-rt">Bus and train positions</a> arrive every 15 to 30 seconds and <a href="https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem">electricity demand</a> every five minutes. <a href="https://www.data.qld.gov.au/dataset/historical-trends-in-land-valuations">Land values</a> come once a year. So do <a href="https://www.brisbane.qld.gov.au/about-council/governance-and-strategy/annual-plan-and-budget/2025-26-brisbane-budget">council budgets</a>, as PDFs. National <a href="https://www.ato.gov.au/about-ato/research-and-statistics/in-detail/taxation-statistics/taxation-statistics-2022-23">tax statistics</a> run about two years late. The census is every five years, and its <a href="https://www.abs.gov.au/about/data-services/application-programming-interfaces-apis">first results</a> take ten months.</p>
+<p>I had planned to keep all of this in one store with one schema, as if it described the same moment. But the fastest readings arrive about ten million times as often as the slowest, which is seven orders of magnitude, so there is no single moment when a model of the whole city is current.</p>
+<h2>What the sensors miss</h2>
+<p>Each sensor was installed for one purpose and covers only that, so card readers miss people who do not pay, tax data misses cash, and cameras may miss some corners. I found no sensor at all for culture, trust, social networks, unpaid care work or political mood, although the success of a policy depends on them.</p>
+<p>So I treat the readings as a partial record of the city, and keep the gap visible in every result. I cannot even see most of the record. Government holds individual tax, travel and health data and rightly withholds it. A twin built outside government gets totals, has to generate the rest, and should say so.</p>
+<h2>People react to the policy</h2>
+<p>I had treated people the way physics treats particles. But when a road is widened, new trips fill it, so consistently that economists call it the <a href="https://doi.org/10.1257/aer.101.6.2616">fundamental law of road congestion</a>. When a rail line is announced, land prices move before the first train runs.</p>
+<p>Economists call this problem the <a href="https://en.wikipedia.org/wiki/Lucas_critique">Lucas critique</a>: behaviour measured under old rules does not survive new ones, because people adjust. <a href="https://en.wikipedia.org/wiki/Goodhart%27s_law">Goodhart’s law</a> makes a related point, that a measure which becomes a target stops being a good measure.</p>
+<p>A model therefore cannot replay yesterday’s trips under tomorrow’s policy. It has to give people a choice of mode, route, departure time and place, and let the policy change what each one costs. Agent-based transport models do this.</p>
+<h2>One run is one possible outcome</h2>
+<p>I expected to start a simulation, let it finish, and have the answer. Real simulations do not work that way. The same city under the same policy gives a spread of outcomes, and one run is a single draw from it.</p>
+<p>I now plan for many runs, with different random seeds (the starting numbers for chance events) and across the values I could not measure, and report the spread. Where a conclusion depends on one of those values, I show the whole curve. A single precise number is a warning sign, because the spread has been left out of it.</p>
+<h2>Government is part of the loop</h2>
+<figure class="wide" data-zoom><picture class="lt"><source media="(max-width: 734px)" type="image/avif" srcset="/media/city/day/loop-phone.800.avif 800w, /media/city/day/loop-phone.1170.avif 1170w" sizes="100vw" width="1170" height="1320"><source media="(max-width: 734px)" srcset="/media/city/day/loop-phone.1170.webp" width="1170" height="1320"><source type="image/avif" srcset="/media/city/day/loop-wide.1200.avif 1200w, /media/city/day/loop-wide.1840.avif 1840w, /media/city/day/loop-wide.2400.avif 2400w" sizes="920px"><img src="/media/city/day/loop-wide.1200.webp" width="2400" height="1511" alt="A loop of three steps drawn over central Brisbane. Sensors report, in red, leads to City Hall, where government decides. That leads to the city changes, in green, which leads back to the sensors. A dotted arrow from a digital twin joins at government." loading="lazy" decoding="async"></picture><picture class="dk"><source media="(max-width: 734px)" type="image/avif" srcset="/media/city/loop-phone.800.avif 800w, /media/city/loop-phone.1170.avif 1170w" sizes="100vw" width="1170" height="1320"><source media="(max-width: 734px)" srcset="/media/city/loop-phone.1170.webp" width="1170" height="1320"><source type="image/avif" srcset="/media/city/loop-wide.1200.avif 1200w, /media/city/loop-wide.1840.avif 1840w, /media/city/loop-wide.2400.avif 2400w" sizes="920px"><img src="/media/city/loop-wide.1200.webp" width="2400" height="1511" alt="A loop of three steps drawn over central Brisbane. Sensors report, in red, leads to City Hall, where government decides. That leads to the city changes, in green, which leads back to the sensors. A dotted arrow from a digital twin joins at government." loading="lazy" decoding="async"></picture><figcaption>City Hall stands here for all levels of government. Photograph © State of Queensland, CC BY-NC 4.0. City Hall outline © OpenStreetMap contributors.</figcaption></figure>
+<p>I had listed government as one more thing in the city. It is closer to a thermostat: it reads the sensors, decides, and acts. It owns most of the sensors, including the tax records, the land registry and the census, and it acts through budgets, projects and rules.</p>
+<p>Two things follow for a twin. Public money is the main lever government has, so a model of it is a model of the lever. And a twin that advises government joins the loop, so its forecast changes the behaviour it tried to forecast, however good the model is.</p>
+<h2>Comparisons instead of forecasts</h2>
+<p><a href="https://en.wikipedia.org/wiki/Numerical_weather_prediction">Weather forecasting</a> has near-perfect physics, sensors across the planet and decades of improvement, and it is accurate for about ten days. After that, tiny errors in the starting state have grown too large. A city is much harder. It is chaotic too, its people adapt, and government is inside the loop. More sensors shrink the first error but do not control its growth, so I think the full twin would fail as a forecaster even with unlimited sensors.</p>
+<p>What works is running two plans through the same model, with the same assumptions, demand and seeds. The shared errors largely cancel, and the difference between the two is far more trustworthy than either result.</p>
+<h2>What I would build now</h2>
+<p>Taken together, this points to a small twin. It would run at one pace, model only the choices its question touches, compare two plans, and run many times, which only a small model can afford. Every number would carry its range, and what nobody measures, such as trust or the informal economy, would stay labelled as unknown.</p>
+<p>None of this was new to people in control engineering, econometrics, meteorology or transport science. I was fortunate that the reading showed me it all applies here at once. Next I look at what became of the teams that did set out to build a twin of everything.</p>
+<details><summary>Sources</summary><ul class="src">
+<li><a href="https://en.wikipedia.org/wiki/State-space_representation">State-space representation</a>, Wikipedia</li>
+<li>Lucas, R. (1976), on judging policy with fixed behaviour: <a href="https://en.wikipedia.org/wiki/Lucas_critique">Lucas critique</a>, Wikipedia</li>
+<li><a href="https://en.wikipedia.org/wiki/Goodhart%27s_law">Goodhart’s law</a>, Wikipedia</li>
+<li>Duranton, G. and Turner, M. (2011), <a href="https://doi.org/10.1257/aer.101.6.2616">“The Fundamental Law of Road Congestion”</a>, <cite>American Economic Review</cite></li>
+<li><a href="https://en.wikipedia.org/wiki/Numerical_weather_prediction">Numerical weather prediction</a> and how far ahead it is reliable, Wikipedia</li>
+<li>TransLink, <a href="https://translink.com.au/about-translink/open-data/gtfs-rt">GTFS-realtime feeds</a></li>
+<li>Australian Energy Market Operator, <a href="https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem">National Electricity Market data</a></li>
+<li>Queensland Government, <a href="https://www.data.qld.gov.au/dataset/historical-trends-in-land-valuations">historical trends in land valuations</a></li>
+<li>Brisbane City Council, <a href="https://www.brisbane.qld.gov.au/about-council/governance-and-strategy/annual-plan-and-budget/2025-26-brisbane-budget">2025-26 budget</a></li>
+<li>Australian Taxation Office, <a href="https://www.ato.gov.au/about-ato/research-and-statistics/in-detail/taxation-statistics/taxation-statistics-2022-23">taxation statistics 2022-23</a></li>
+<li>Australian Bureau of Statistics, <a href="https://www.abs.gov.au/about/data-services/application-programming-interfaces-apis">data services</a></li>
+<li>First picture: Queensland Government aerial imagery, TransLink weekday timetable for January 2027, Brisbane City Council <a href="https://data.brisbane.qld.gov.au/explore/dataset/traffic-cctv-cameras/">traffic camera locations</a> (CC BY 4.0), OpenStreetMap buildings</li>
+</ul></details>
+<!-- shell:next -->
+<a class="next pic" href="/digital-twins/part-2-lets-simulate-everything.html"><picture class="lt"><source media="(max-width: 734px)" type="image/avif" srcset="/media/home/day/everything.960.avif"><source type="image/avif" srcset="/media/city/day/campus-wide.1200.avif 1200w, /media/city/day/campus-wide.1840.avif 1840w, /media/city/day/campus-wide.2400.avif 2400w" sizes="920px"><img src="/media/city/day/campus-wide.1200.webp" width="1200" height="450" alt="" loading="lazy" decoding="async"></picture><picture class="dk"><source media="(max-width: 734px)" type="image/avif" srcset="/media/home/everything.960.avif"><source type="image/avif" srcset="/media/city/campus-wide.1200.avif 1200w, /media/city/campus-wide.1840.avif 1840w, /media/city/campus-wide.2400.avif 2400w" sizes="920px"><img src="/media/city/campus-wide.1200.webp" width="1200" height="450" alt="" loading="lazy" decoding="async"></picture><span>Next: “Let’s simulate everything” experiments</span></a>
+<!-- /shell:next -->
+</article>
 </main>
-
-<footer class="site-footer wrap">
-  <span>Praneet Dhoolia</span>
-  <span><a href="https://github.com/praneetdhoolia">GitHub</a> &middot;
-        <a href="https://www.linkedin.com/in/praneet-dhoolia">LinkedIn</a></span>
-</footer>
-
-<div id="tip" role="tooltip"></div>
-
-<script>
-window.GLOSS = {
-  statespace:{t:"State-space model",d:"An engineering description of a system in three parts: a state (what the system is right now), dynamics (rules for how the state changes), and an observation function (what your instruments report about the state). Click to read more."},
-  state:{t:"State",d:"The complete condition of the system at one moment - every entity, position, and balance. No real observer sees all of it."},
-  obsfn:{t:"Observed shadow",d:"What the sensors actually report: a partial, delayed, purpose-shaped projection of the state. The model must never confuse this shadow with the state itself."},
-  induced:{t:"Induced demand",d:"New road capacity generates new traffic in roughly equal proportion, so congestion returns. Measured across US cities by Duranton & Turner (2011). Click for the paper."},
-  capital:{t:"Capitalisation",d:"Markets fold expected future benefits into prices today. A promised rail line raises nearby land values before it opens - the future access is 'capitalised' into the price."},
-  lucas:{t:"Lucas critique",d:"Robert Lucas's 1976 argument: relationships estimated from behaviour under old rules break when the rules change, because people re-optimise. Click to read more."},
-  goodhart:{t:"Goodhart's law",d:"When a measure becomes a target, it ceases to be a good measure - people optimise the metric, not the goal it stood for. Click to read more."},
-  seed:{t:"Seed",d:"The number that initialises a simulation's random-number generator. The same seed reproduces the same run exactly. A sweep across many seeds reveals the spread of outcomes."},
-  controller:{t:"Feedback controller",d:"In control engineering, the component that reads the sensors, compares against a goal, and issues corrective action - a thermostat is the classic example. Here: governance."},
-  nwp:{t:"Numerical weather prediction",d:"Weather forecast computed from atmospheric physics and an observed initial state - the most mature, best-instrumented digital twin humanity runs. Click to read more."},
-  chaos:{t:"Sensitive dependence",d:"The signature of chaotic systems: microscopic differences in the starting state grow exponentially, so long-range prediction fails no matter how good the model is."}
-};
-</script>
-<script src="/assets/tip.js" defer></script>
 </body>
 </html>

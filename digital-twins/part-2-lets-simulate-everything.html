@@ -1,237 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- shell:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>&ldquo;Let's simulate everything&rdquo; experiments: what worked &amp; what didn't - Praneet Dhoolia</title>
-<meta name="description" content="The everything-twins governments funded over the last decade, the scoped twins that outlived them, and a US$2 billion foundation-model company re-running the same experiment. What survives is scoped.">
+<title>“Let’s simulate everything” experiments - Praneet Dhoolia</title>
+<meta name="description" content="Governments have funded twins of entire cities for ten years, and what survives in each case is a small part with a clear purpose.">
 <link rel="canonical" href="https://praneetdhoolia.github.io/digital-twins/part-2-lets-simulate-everything.html">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script>(function(n){var t;try{t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(matchMedia('(prefers-reduced-transparency:reduce)').matches||n.deviceMemory<=4||n.hardwareConcurrency<=4||!CSS.supports('(backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))'))document.documentElement.classList.add('plain');if(!/Mac|iP/.test(n.platform)){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='/assets/fonts/inter.woff2';document.head.appendChild(l)}})(navigator)</script>
+<script src="/assets/page.js" defer></script>
+<!-- /shell:head -->
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="home" href="/">Praneet Dhoolia</a>
-    <nav>
-      <a href="/">Writing</a>
-      <a href="/about/">About</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-
-  <div class="post-header">
-    <p class="eyebrow ruled"><span><a href="/digital-twins/">City digital twin</a> &middot; Part 2 &middot; The track record</span></p>
-    <h1>&ldquo;Let's simulate everything&rdquo; experiments: <em>what worked &amp; what didn't</em></h1>
-    <p class="standfirst">The previous post argued from first principles: scope the digital twin, or it won't work. This post checks the argument against the track record: the government everything-twins of the last decade, and the scoped products that outlived them. Then the live case - a US$2 billion company that re-runs the experiment with foundation models.</p>
-    <p class="date"><time datetime="2026-08">August 2026</time> &middot; ~9 min read &middot; Part 2 of a series</p>
-  </div>
-
-  <article class="post-body">
-
-<section>
-  <h2>The claim, made testable</h2>
-  <p><a class="t" data-ref="Part 1 &middot; The model"
-     data-tip="A city as entities, flows and senses - a state-space model, and the six assumptions resting on it that broke."
-     href="/digital-twins/part-1-my-mental-model-of-a-city.html">Post 1</a> ended with a promise. I had argued, from first principles, that every correction to my mental model pushed one way. A city twin must be scoped, or it won't work. But an argument from first principles is cheap until the record agrees with it. So this post brings the record.</p>
-  <p>Governments have funded city-scale everything-twins for more than a decade. Companies have sold scoped twins into the same market for just as long. Both histories are public. I explored both to see what worked and what didn't.</p>
-  <p>First, terms. I call a twin an <strong>everything-twin</strong> when its stated scope is the whole city - geometry, movement, economy, environment - in one system. A <strong>scoped twin</strong> answers a named question about one subsystem, at one cadence.</p>
-</section>
-
-<section>
-  <h2>What happened to the everything-twins</h2>
-  <p>Singapore built the most famous one. <a class="t" data-src="Virtual Singapore - NRF / SLA / GovTech, launched December 2014" href="https://en.wikipedia.org/wiki/Virtual_Singapore">Virtual Singapore</a> launched in December 2014, with S$73 million and a national ambition. It was the first digital twin of an entire country. Eleven years on, its durable core is a detailed 3D model of the island. Agencies use it for visualisation and for scoped test cases, such as crowd evacuation at the sports hub. That core is genuinely good. But look at what it is: geometry, plus scoped experiments run on the geometry. The living simulation of everything - people, money, behaviour - did not arrive.</p>
-  <p>The United Kingdom ran the experiment at national scale. HM Treasury launched the <a class="t" data-src="National Digital Twin programme - CDBB legacy site" href="https://www.cdbb.cam.ac.uk/what-we-did/national-digital-twin-programme">National Digital Twin programme</a> in 2018. The prize was sized at up to £7 billion per year across the UK's infrastructure sectors. The delivery centre closed in September 2022. No national twin exists. What survived is instructive: a set of framework documents, a practitioner community, and one demonstrator. The demonstrator, <a class="t" data-src="CReDo - Connected Places Catapult" href="https://cp.catapult.org.uk/news/water-energy-telecoms-connected-digital-twin-lighthouse-demonstrator/">CReDo</a>, connects three utility networks to study one hazard - flooding. It is the most scoped artifact the programme produced, and it is the part still running. The programme itself was reborn under the Department for Business and Trade. Eight years after launch, it is appointing <span class="t" data-k="ontology">ontology</span> suppliers and building prototype demonstrators.</p>
-  <p>Queensland is the local instance. The state prototyped a South East Queensland twin with CSIRO's Data61 in 2021, on the open-source <span class="t" data-k="terria">TerriaJS</span> platform. KPMG delivered a business case that December. The <a class="t" data-src="Projects and programs - Department of State Development, Infrastructure and Planning" href="https://www.statedevelopment.qld.gov.au/infrastructure/projects-and-programs">program page</a> now describes the investigation in the past tense. The department has moved to a "statewide infrastructure insights capability" for its capital pipeline. Two of the twin's use cases survive, and both are about pipeline coordination. Six years out from the 2032 Games, no public twin has shipped.</p>
-
-  <figure>
-    <div class="fig-scroll">
-    <svg viewBox="0 0 720 322" role="img" aria-label="A diagram of three everything-twin programs. Each row shows the promised scope on the left and the surviving core on the right. Singapore's national twin survives as a 3D geometry platform. The UK's national twin survives as frameworks and one flood demonstrator. Queensland's twin survives as an insights pivot, with no shipped twin.">
-      <defs>
-        <pattern id="g1" width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M20 0H0V20" fill="none" stroke="var(--grid)" stroke-width="1"/>
-        </pattern>
-        <marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-soft)"/>
-        </marker>
-      </defs>
-      <rect x="0" y="0" width="720" height="322" fill="url(#g1)"/>
-
-      <text class="sv-band" x="16" y="30">PROMISED</text>
-      <text class="sv-band" x="470" y="30" style="fill:var(--flag)">SURVIVED</text>
-
-      <!-- Singapore -->
-      <rect x="16" y="46" width="300" height="66" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
-      <text class="sv-lab-b" x="30" y="68">SINGAPORE · 2014 · S$73M</text>
-      <text class="sv-sub" x="30" y="86">"digital twin of a country"</text>
-      <text class="sv-sub" x="30" y="100">geometry + movement + services + planning</text>
-      <line x1="322" y1="79" x2="458" y2="79" stroke="var(--ink-soft)" stroke-width="1.4" marker-end="url(#m1)"/>
-      <rect x="466" y="46" width="238" height="66" rx="5" fill="var(--surface)" stroke="var(--rule)" stroke-width="1.2"/>
-      <text class="sv-lab-b" x="480" y="68">3D geometry platform</text>
-      <text class="sv-sub" x="480" y="86">visualisation · scoped test cases</text>
-      <text class="sv-sub" x="480" y="100">(crowd evacuation, coverage studies)</text>
-
-      <!-- UK -->
-      <rect x="16" y="130" width="300" height="66" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
-      <text class="sv-lab-b" x="30" y="152">UNITED KINGDOM · 2018</text>
-      <text class="sv-sub" x="30" y="170">national twin of infrastructure</text>
-      <text class="sv-sub" x="30" y="184">prize sized at up to £7bn per year</text>
-      <line x1="322" y1="163" x2="458" y2="163" stroke="var(--ink-soft)" stroke-width="1.4" marker-end="url(#m1)"/>
-      <rect x="466" y="130" width="238" height="66" rx="5" fill="var(--surface)" stroke="var(--rule)" stroke-width="1.2"/>
-      <text class="sv-lab-b" x="480" y="152">frameworks + one demonstrator</text>
-      <text class="sv-sub" x="480" y="170">Gemini papers · DT Hub community</text>
-      <text class="sv-sub" x="480" y="184">CReDo: flooding × 3 utility networks</text>
-
-      <!-- QLD -->
-      <rect x="16" y="214" width="300" height="66" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
-      <text class="sv-lab-b" x="30" y="236">QUEENSLAND (SEQ) · 2021</text>
-      <text class="sv-sub" x="30" y="254">region-scale twin for 2032</text>
-      <text class="sv-sub" x="30" y="268">TerriaJS prototype · KPMG business case</text>
-      <line x1="322" y1="247" x2="458" y2="247" stroke="var(--flag)" stroke-width="1.4" marker-end="url(#m1)"/>
-      <rect x="466" y="214" width="238" height="66" rx="5" fill="var(--flag-wash)" stroke="var(--flag)" stroke-width="1.4"/>
-      <text class="sv-lab-b" x="480" y="236" style="fill:var(--flag)">"insights" pivot</text>
-      <text class="sv-sub" x="480" y="254">investigation closed · 2 use cases</text>
-      <text class="sv-sub" x="480" y="268">no public twin shipped</text>
-
-      <text class="sv-flag" x="16" y="308">the surviving core is always smaller than the promise - and always scoped</text>
-    </svg>
-    </div>
-    <figcaption><b>FIG 1</b> - Three everything-twin programs, promise against surviving core. None crashed loudly. <b>Each converged to the largest piece one team could keep current and validated</b> - or to a 404.</figcaption>
-  </figure>
-
-  <p>The research literature reached the same verdict by another route. A <a class="t" data-src="'Insurmountable limitations of city-scale digital twins?' - Computational Urban Science, 2025" href="https://link.springer.com/article/10.1007/s43762-025-00174-0">2025 critique</a> in <em>Computational Urban Science</em> separates simple, complicated, and complex systems. Twins work well on the first two. Cities are the third, and there the limits are structural, not budgetary. A <a class="t" data-src="'The role of complexity for digital twins of cities' - Caldarelli et al., Nature Computational Science, 2023" href="https://www.nature.com/articles/s43588-023-00431-4">2023 paper</a> in <em>Nature Computational Science</em>, by Caldarelli, Batty, Helbing and colleagues, makes the matching argument from complexity science.</p>
-  <div class="callout">
-    <span class="k">Takeaway</span>
-    <p>Grand starting visions of everything-twins weren't sustained. Each program converged to its scoped survivable core - a geometry platform, a flood demonstrator, a framework document - or to paper. <strong>What survives is scoped.</strong></p>
-  </div>
-</section>
-
-<section>
-  <h2>What the scoped twins did</h2>
-  <p>The twins that shipped, and stayed shipped, were born scoped. <a class="t" data-src="OnePlan / VenueTwin - Paris 2024 case study" href="https://www.oneplan.io/case-studies/paris-2024-olympics-digital-twins/">OnePlan's VenueTwin</a> was the official digital-twin supplier for Paris 2024. It modelled 49 venues, claimed large planning-time savings, and was retained for Milano Cortina 2026. It scopes hard: venues, overlays, and operations - not the city around them.</p>
-  <p><a class="t" data-k="aimsunlive" href="https://www.aimsun.com/aimsun-live/">Aimsun Live</a> runs as a real-time traffic twin inside road-operations centres. One subsystem, one cadence, one class of question. <a class="t" data-src="NSW Spatial Digital Twin - live portal" href="https://portal.spatial.nsw.gov.au/explorer/index.html">New South Wales</a> and <a class="t" data-src="Digital Twin Victoria" href="https://www.land.vic.gov.au/maps-and-spatial/digital-twin-victoria">Victoria</a> both shipped spatial twins on TerriaJS. They are honest about their scope. They visualise, and they do not claim to simulate. My own university runs the same pattern at campus scale. The <a class="t" data-src="UQ leading the way in digital twin applications - School of Architecture, Design and Planning, 2025" href="https://adp.uq.edu.au/article/2025/04/uq-leading-way-digital-twin-applications">UQ St Lucia campus twin</a> models floods, movement, building occupancy, and energy use for one campus. It has flagged buildings that sit near-empty with the air-conditioning still running. Even CReDo, the one durable output of the UK program, obeys the same rule: one hazard, three networks, one region.</p>
-</section>
-
-<section>
-  <h2>The pattern, live: a US$2 billion test case</h2>
-  <p>You could object that the record of everything-twins above is a story about government mapping programs. Old platforms, slow procurement, no machine learning. So take the strongest counterexample on offer, funded five months ago.</p>
-  <p><a class="t" data-src="Simile - Series B announcement, July 2026" href="https://www.simile.com/blog/series-b">Simile</a> is the most credentialed attempt yet at an everything-twin of human behaviour. Its founders include the inventor of the <span class="t" data-k="genagents">generative-agents</span> paradigm and the scientist who coined the term <span class="t" data-k="foundation">foundation model</span>. Its stated mission is to "simulate all eight billion people on earth, accurately and honestly." It launched in February 2026 and reached a US$2 billion valuation by July.</p>
-  <p>The validated part is real. In the founders' study, 1,052 interview-based agents reproduced their subjects' survey answers at 85% of the subjects' own <span class="t" data-k="retest">test-retest consistency</span>. Enterprises including CVS and Gallup pay for the product. This is not vapour.</p>
-  <p>Now look at the envelope of that validation. <a class="t" data-src="Gallup methodology note on synthetic responses" href="https://news.gallup.com/opinion/methodology/709373/gallup-begins-research-synthetic-responses.aspx">Gallup</a> is testing the method independently, and it has published the boundaries. The agents perform best on topics close to the original interviews. Accuracy decays with topic distance and with time. Gallup will not use simulated responses for published population estimates. That is a fidelity envelope, stated by a neutral party with no stake in my thesis. It is the scoped core, drawn inside the universal mission.</p>
-  <p>One more caution, in plain words. Simile's chief scientist says the product can answer "if we do X, what happens?" That is a hard claim to earn. The agents learned from people who live under today's rules. Change the rules, and people change what they do. Data from the old rules cannot say how. Economists call this trap the <a class="t" data-k="lucas" href="https://en.wikipedia.org/wiki/Lucas_critique">Lucas critique</a>. I do not predict Simile's failure. I only observe where the evidence sits. Customers pay for the scoped part. The independent validators drew the boundary around the scoped part. The universal part remains a mission statement. The pattern held for a S$73 million government program. It is holding, so far, for a US$2 billion foundation-model company.</p>
-</section>
-
-<section>
-  <h2>Capability maturity map &amp; opportunities</h2>
-  <p>Put the track record on a capability map. Venue twins are maturing. They shipped, and they are on their second Olympics. Traffic twins are maturing. They run live inside operations centres. Spatial visualisation is maturing, with two state-level examples in Australia. Land-use modelling is only part-way there. The open tooling is dormant, and the commercial platforms serve North America. Behaviour simulation is new, contested, and heavily funded. One capability is missing. Nobody credibly couples a spatial twin to a municipality's money.</p>
-
-  <figure>
-    <div class="fig-scroll">
-    <svg viewBox="0 0 720 250" role="img" aria-label="A map of the city-twin market as six cells. Venue twins, traffic twins, spatial visualisation, land use, and behaviour simulation are maturing or emerging. The capability coupling fiscal modelling to a spatial twin is missing.">
-      <rect x="0" y="0" width="720" height="250" fill="url(#g1)"/>
-
-      <rect x="16" y="20" width="222" height="88" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2"/>
-      <text class="sv-lab-b" x="30" y="44">VENUES</text>
-      <text class="sv-sub" x="30" y="62">maturing</text>
-      <text class="sv-sub" x="30" y="78">OnePlan / VenueTwin</text>
-      <text class="sv-sub" x="30" y="92">Paris 2024 → Milano Cortina 2026</text>
-
-      <rect x="249" y="20" width="222" height="88" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2"/>
-      <text class="sv-lab-b" x="263" y="44">TRAFFIC</text>
-      <text class="sv-sub" x="263" y="62">maturing</text>
-      <text class="sv-sub" x="263" y="78">Aimsun Live · PTV</text>
-      <text class="sv-sub" x="263" y="92">operations centres, live</text>
-
-      <rect x="482" y="20" width="222" height="88" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2"/>
-      <text class="sv-lab-b" x="496" y="44">SPATIAL VIZ</text>
-      <text class="sv-sub" x="496" y="62">maturing · ×2 in Australia</text>
-      <text class="sv-sub" x="496" y="78">NSW + Victoria on TerriaJS</text>
-      <text class="sv-sub" x="496" y="92">visualise, don't simulate</text>
-
-      <rect x="16" y="122" width="222" height="88" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="5 4"/>
-      <text class="sv-lab-b" x="30" y="146">LAND USE</text>
-      <text class="sv-sub" x="30" y="164">part-way there</text>
-      <text class="sv-sub" x="30" y="180">UrbanSim: open libs dormant,</text>
-      <text class="sv-sub" x="30" y="194">cloud models North America only</text>
-
-      <rect x="249" y="122" width="222" height="88" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="5 4"/>
-      <text class="sv-lab-b" x="263" y="146">BEHAVIOUR</text>
-      <text class="sv-sub" x="263" y="164">emerging, contested</text>
-      <text class="sv-sub" x="263" y="180">Simile · Aaru · others</text>
-      <text class="sv-sub" x="263" y="194">validated envelope: scoped</text>
-
-      <rect x="482" y="122" width="222" height="88" rx="5" fill="var(--flag-wash)" stroke="var(--flag)" stroke-width="1.6"/>
-      <text class="sv-lab-b" x="496" y="146" style="fill:var(--flag)">FISCAL × SPATIAL</text>
-      <text class="sv-flag" x="496" y="164">missing</text>
-      <text class="sv-sub" x="496" y="180">a spatial twin coupled to</text>
-      <text class="sv-sub" x="496" y="194">municipal revenue &amp; expenses</text>
-
-      <text class="sv-flag" x="16" y="236">every maturing capability is scoped - the missing one can be too</text>
-    </svg>
-    </div>
-    <figcaption><b>FIG 2</b> - City-twin capability maturity as of August 2026. Solid borders: maturing. Dashed: part-way. <b>The pink cell - municipal money on a map - is the missing capability</b> - in Queensland too.</figcaption>
-  </figure>
-
-  <p>The fiscal mechanism is simple. A council's rates revenue is close to a sum over parcels: rating category × <span class="t" data-k="statval">statutory land valuation</span> × a <span class="t" data-k="ratedollar">rate in the dollar</span>. In Queensland, every input has a public counterpart. The <span class="t" data-k="cadastre">cadastre</span> is open. Valuations are open at trend level. The Brisbane City Council revenue statement is public, though as a PDF. A scoped twin can be built in this space. It uses the rates ledger, released every year. It focuses on comparing simulated outcomes of policy choices - this rating policy against that one.</p>
-  <p>The local timing is unusual. Queensland is the only eastern state without a shipped spatial twin. The 2032 Games give it a decade-defining reason to want one, and a public capital pipeline to model against. Industry sees the same opening. Consultants have <a class="t" data-src="Call to mandate digital twins for Games infrastructure - Newsreel, June 2025" href="https://newsreel.com.au/article/business/call-to-mandate-digital-twins-for-games-infrastructure/">called for digital twins to be mandated</a> across Games infrastructure. Vendors <a class="t" data-src="'Digital Twin Mandates Are Clear - But Brisbane Is Falling Behind' - S. Whitehouse, LinkedIn" href="https://www.linkedin.com/pulse/digital-twin-mandates-clear-brisbane-falling-behind-whitehouse-xlpyc/">argue Brisbane is falling behind</a> on exactly this. The gap is open, the data is open, and the deadline is real.</p>
-
-</section>
-
-<div class="sources">
-  <h2>Sources &amp; anchors</h2>
-  <ol>
-    <li>Virtual Singapore (NRF · SLA · GovTech, 2014, S$73M) - <a href="https://en.wikipedia.org/wiki/Virtual_Singapore">en.wikipedia.org</a> · OECD OPSI case study - <a href="https://oecd-opsi.org/innovations/virtual-twin-singapore/">oecd-opsi.org</a></li>
-    <li>National Digital Twin programme, 2018–2022 (CDBB legacy site) - <a href="https://www.cdbb.cam.ac.uk/what-we-did/national-digital-twin-programme">cdbb.cam.ac.uk</a> · the reborn NDTP under DBT - <a href="https://ndtp.co.uk/">ndtp.co.uk</a> · programme transfer to Connected Places Catapult - <a href="https://cp.catapult.org.uk/news/new-home-for-the-digital-twin-hub-a-collaboration-with-the-national-digital-twin-programme/">cp.catapult.org.uk</a></li>
-    <li>CReDo, the climate resilience demonstrator (flooding × energy, water, telecoms) - <a href="https://cp.catapult.org.uk/news/water-energy-telecoms-connected-digital-twin-lighthouse-demonstrator/">cp.catapult.org.uk</a></li>
-    <li>Queensland's SEQ digital twin prototype (Data61, TerriaJS, 2021) - <a href="https://www.itnews.com.au/news/qld-gov-explores-digital-twin-for-brisbane-gold-coast-575759">itnews.com.au</a> · the department's program listing today - <a href="https://www.statedevelopment.qld.gov.au/infrastructure/projects-and-programs">statedevelopment.qld.gov.au</a></li>
-    <li>"Insurmountable limitations of city-scale digital twins?", <em>Computational Urban Science</em> (2025) - <a href="https://link.springer.com/article/10.1007/s43762-025-00174-0">doi.org/10.1007/s43762-025-00174-0</a> · Caldarelli et al., "The role of complexity for digital twins of cities", <em>Nature Computational Science</em> (2023)</li>
-    <li>OnePlan / VenueTwin at Paris 2024 - <a href="https://www.oneplan.io/case-studies/paris-2024-olympics-digital-twins/">oneplan.io</a> · Milano Cortina 2026 - <a href="https://www.oneplan.io/milano-cortina-virtual-venues/">oneplan.io</a></li>
-    <li>Simile: mission and Series B - <a href="https://www.simile.com/blog/series-b">simile.com</a> · the 1,052-agent study lineage - <a href="https://github.com/joonspk-research/genagents">github.com/joonspk-research</a> · Gallup's independent validation note - <a href="https://news.gallup.com/opinion/methodology/709373/gallup-begins-research-synthetic-responses.aspx">news.gallup.com</a> · TechCrunch on the round - <a href="https://techcrunch.com/2026/07/30/synthetic-user-startup-simile-raises-200m-at-2b-valuation-5-months-after-100m-series-a/">techcrunch.com</a></li>
-    <li>Queensland public inputs to a fiscal twin: cadastre via QSpatial - <a href="https://qldspatial.information.qld.gov.au/catalogue/">qldspatial.information.qld.gov.au</a> · land valuation trends - <a href="https://www.data.qld.gov.au/dataset/historical-trends-in-land-valuations">data.qld.gov.au</a> · Brisbane City Council budget - <a href="https://www.brisbane.qld.gov.au/about-council/governance-and-strategy/annual-plan-and-budget/2025-26-brisbane-budget">brisbane.qld.gov.au</a></li>
-    <li>Scoped twins in Australia: NSW Spatial Digital Twin portal - <a href="https://portal.spatial.nsw.gov.au/explorer/index.html">portal.spatial.nsw.gov.au</a> · Digital Twin Victoria - <a href="https://www.land.vic.gov.au/maps-and-spatial/digital-twin-victoria">land.vic.gov.au</a> · the UQ St Lucia campus twin - <a href="https://adp.uq.edu.au/article/2025/04/uq-leading-way-digital-twin-applications">adp.uq.edu.au</a></li>
-    <li>Industry push for 2032 twins: the mandate call - <a href="https://newsreel.com.au/article/business/call-to-mandate-digital-twins-for-games-infrastructure/">newsreel.com.au</a> · S. Whitehouse on Brisbane falling behind - <a href="https://www.linkedin.com/pulse/digital-twin-mandates-clear-brisbane-falling-behind-whitehouse-xlpyc/">linkedin.com</a> · a vendor twin-platform submission to the state's 100-day Games review - <a href="https://qpc.qld.gov.au/docs/initial-stakeholder-submissions/S-010%20UrbanTech%20Plus.pdf">qpc.qld.gov.au</a></li>
-  </ol>
-</div>
-
-  </article>
-
-  <p class="colophon"><span><a class="t" data-ref="City digital twin &middot; 8 parts"
-    data-tip="The series so far: the mental model, the track record, the NSW twin, the SUMO experiment, the Newcastle twin and how it works, Mumbai, and the proposal."
-    href="/digital-twins/">City digital twin</a> &middot; Part 2 of the series &middot;</span>
-    <span>&larr; <a class="t" data-ref="Part 1 &middot; The model"
-    data-tip="A city is entities, flows and senses - a state-space model, as it turns out, and that skeleton survives. Six of the assumptions resting on it do not. The corrections, and the ideas from control engineering, econometrics and meteorology that forced them."
-    href="/digital-twins/part-1-my-mental-model-of-a-city.html">My mental model of a city</a></span>
-    <span><a class="t" data-ref="Part 3 &middot; The side quest"
-    data-tip="A census-night accident turned into a small experiment: layering 2021 census-night counts onto individual land parcels of the NSW Spatial Digital Twin. The census stops at the SA1, so reaching the parcel meant borrowing detail from the cadastre itself, in two browser consoles and no desktop tooling."
-    href="/digital-twins/part-3-nsw-digital-twin-census-layer.html">Exploring the official NSW Digital Twin portal</a> &rarr;</span></p>
-
+<!-- shell:bars -->
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="g" id="home" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.4 12 3.9l9 7.5M5.8 9.4V20h12.4V9.4"/></svg></a><nav><button type="button" class="g" id="mode" aria-label="Dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="g" href="/about/">About</a></nav></header>
+<!-- /shell:bars -->
+<main id="main">
+<article>
+<h1>“Let’s simulate everything” experiments</h1>
+<!-- shell:when -->
+<p class="when"><time datetime="2026-08">August 2026</time>, part 2 of <a href="/digital-twins/">Building a city digital twin</a></p>
+<!-- /shell:when -->
+<figure class="wide" data-zoom><picture class="lt"><source media="(max-width: 734px)" type="image/avif" srcset="/media/city/day/campus-phone.800.avif 800w, /media/city/day/campus-phone.1170.avif 1170w" sizes="100vw" width="1170" height="1170"><source media="(max-width: 734px)" srcset="/media/city/day/campus-phone.1170.webp" width="1170" height="1170"><source type="image/avif" srcset="/media/city/day/campus-wide.1200.avif 1200w, /media/city/day/campus-wide.1840.avif 1840w, /media/city/day/campus-wide.2400.avif 2400w" sizes="920px"><img loading="lazy" src="/media/city/day/campus-wide.1200.webp" width="2400" height="1378" alt="Aerial photograph of Brisbane, darkened everywhere except the University of Queensland campus at St Lucia, inside a bend of the river." fetchpriority="high" decoding="async"></picture><picture class="dk"><source media="(max-width: 734px)" type="image/avif" srcset="/media/city/campus-phone.800.avif 800w, /media/city/campus-phone.1170.avif 1170w" sizes="100vw" width="1170" height="1170"><source media="(max-width: 734px)" srcset="/media/city/campus-phone.1170.webp" width="1170" height="1170"><source type="image/avif" srcset="/media/city/campus-wide.1200.avif 1200w, /media/city/campus-wide.1840.avif 1840w, /media/city/campus-wide.2400.avif 2400w" sizes="920px"><img loading="lazy" src="/media/city/campus-wide.1200.webp" width="2400" height="1378" alt="Aerial photograph of Brisbane, darkened everywhere except the University of Queensland campus at St Lucia, inside a bend of the river." fetchpriority="high" decoding="async"></picture><figcaption>One campus, the whole scope of the University of Queensland’s twin. Photograph © State of Queensland, CC BY-NC 4.0. Boundary © OpenStreetMap contributors.</figcaption></figure>
+<p>For more than ten years, governments have paid for digital twins of whole cities and even countries. I went through the public record to see what is left of them, and in each case it is a small part with a clear job.</p>
+<p>By a whole-city twin I mean one system for the geometry, movement, economy and environment of a city. A focused twin answers one question about one part of it, at one pace. In <a href="/digital-twins/part-1-my-mental-model-of-a-city.html">Part 1</a> I argued for the second kind from first principles, and here I check that argument against what was actually built.</p>
+<h2>Three whole-city twins</h2>
+<p>Singapore launched <a href="https://en.wikipedia.org/wiki/Virtual_Singapore">Virtual Singapore</a> in December 2014 with S$73 million. It was the first digital twin of an entire country. Eleven years on, what lasts is a detailed and very good 3D model of the island, which agencies use for visualisation, coverage studies and tests such as evacuating a crowd from the sports hub. It has not become a living simulation of people, money and behaviour.</p>
+<p>In the United Kingdom, HM Treasury launched a <a href="https://www.cdbb.cam.ac.uk/what-we-did/national-digital-twin-programme">National Digital Twin programme</a> in 2018 and put the prize at up to £7 billion a year. The delivery centre closed in September 2022, and no national twin exists. It left framework documents (the Gemini papers), a community of practitioners (the DT Hub) and <a href="https://cp.catapult.org.uk/news/water-energy-telecoms-connected-digital-twin-lighthouse-demonstrator/">CReDo</a>, which connects three utility networks in one region to study flooding. CReDo is the narrowest thing the programme made, and the part still running. The programme has restarted under the Department for Business and Trade. Eight years after the first launch, it is appointing suppliers for a shared data vocabulary and building prototypes.</p>
+<p>Queensland is my local case. The state prototyped a map twin of central Brisbane with CSIRO’s Data61, on the open-source TerriaJS map platform. <a href="https://web.archive.org/web/20230609182215/https://qld.digitaltwin.terria.io/">Anyone could open it</a> from early 2021 until at least June 2023. By May 2024 it <a href="https://web.archive.org/web/20240000000000*/https://qld.digitaltwin.terria.io/">asked for a password</a>, and its address no longer exists. KPMG began a business case for all of South East Queensland in December 2021. The program page, since taken down, said the department had moved to a <q>statewide infrastructure insights capability</q>. Two uses survive, both in coordinating projects. Six years out from the 2032 Games, the public has no state twin to open.</p>
+<p>There was no dramatic failure in any of the three. Each became smaller over time, until what remained was something one team could keep current and validated. In Queensland even the public web page has gone.</p>
+<p>Researchers have argued the same. A <a href="https://link.springer.com/article/10.1007/s43762-025-00174-0">2025 critique</a> says twins work well for simple and complicated systems, but cities are complex, and there the limits are structural and not a matter of budget. A <a href="https://www.nature.com/articles/s43588-023-00431-4">2023 paper</a> by Caldarelli, Batty, Helbing and colleagues makes a matching argument from complexity science.</p>
+<h2>The ones that lasted</h2>
+<p>The twins that shipped and stayed were narrow from the start. OnePlan’s <a href="https://www.oneplan.io/case-studies/paris-2024-olympics-digital-twins/">VenueTwin</a>, the official supplier for Paris 2024, modelled 49 venues with their temporary structures and operations. It claimed large savings in planning time and was kept on for Milano Cortina 2026. <a href="https://www.aimsun.com/aimsun-live/">Aimsun Live</a> and PTV run live traffic models inside road operations centres.</p>
+<p><a href="https://portal.spatial.nsw.gov.au/explorer/index.html">New South Wales</a> and <a href="https://www.land.vic.gov.au/maps-and-spatial/digital-twin-victoria">Victoria</a> both shipped map twins on TerriaJS. They display data and do not claim to simulate. <a href="https://adp.uq.edu.au/article/2025/04/uq-leading-way-digital-twin-applications">My own university’s twin</a> covers floods, movement, occupancy and energy on one campus. It has flagged buildings that sit near-empty with the air conditioning still running.</p>
+<p>Models of how land use changes are only part of the way there. The open libraries of UrbanSim, one such model, are dormant, and its commercial cloud models cover only North America.</p>
+<h2>Simulating people</h2>
+<p>You could object that these were government mapping programs with old platforms, slow procurement and no machine learning. The strongest counterexample is <a href="https://www.simile.com/blog/series-b">Simile</a>, the best-credentialed attempt so far to simulate human behaviour. Its founders include the inventor of generative agents, which are simulated people driven by a language model, and the scientist who coined the term foundation model. Its mission is to <q>simulate all eight billion people on earth, accurately and honestly.</q> It launched in February 2026 and was valued at US$2 billion by July.</p>
+<p>Part of it is validated. In the founders’ study, 1,052 agents built from interviews reproduced their subjects’ survey answers at 85% of the consistency the subjects showed when they took the same survey twice. CVS, Gallup and others pay for the product.</p>
+<p><a href="https://news.gallup.com/opinion/methodology/709373/gallup-begins-research-synthetic-responses.aspx">Gallup</a> is also testing the method independently and has published its limits. The agents do best on topics close to their interviews. Accuracy falls with distance from those topics and with time. Gallup will not use simulated answers for published population estimates.</p>
+<p>Simile’s chief scientist says it can answer <q>if we do X, what happens?</q> I think that will be hard to show, because the agents learned from people who live under today’s rules, and people change what they do when the rules change. This is the <a href="https://en.wikipedia.org/wiki/Lucas_critique">Lucas critique</a> from Part 1. I am not predicting that Simile will fail, but so far the customers and the evidence support the narrow part, and the rest is a mission statement. The field is new, contested and heavily funded, with Aaru and others in it too.</p>
+<h2>What is missing</h2>
+<figure class="wide" data-zoom><picture class="lt"><source media="(max-width: 734px)" type="image/avif" srcset="/media/city/day/parcels-phone.800.avif 800w, /media/city/day/parcels-phone.1170.avif 1170w" sizes="100vw" width="1170" height="1170"><source media="(max-width: 734px)" srcset="/media/city/day/parcels-phone.1170.webp" width="1170" height="1170"><source type="image/avif" srcset="/media/city/day/parcels-wide.1200.avif 1200w, /media/city/day/parcels-wide.1840.avif 1840w, /media/city/day/parcels-wide.2400.avif 2400w" sizes="920px"><img src="/media/city/day/parcels-wide.1200.webp" width="2400" height="1244" alt="Aerial photograph of houses in inner Brisbane with the boundary of every land parcel drawn in yellow." loading="lazy" decoding="async"></picture><picture class="dk"><source media="(max-width: 734px)" type="image/avif" srcset="/media/city/parcels-phone.800.avif 800w, /media/city/parcels-phone.1170.avif 1170w" sizes="100vw" width="1170" height="1170"><source media="(max-width: 734px)" srcset="/media/city/parcels-phone.1170.webp" width="1170" height="1170"><source type="image/avif" srcset="/media/city/parcels-wide.1200.avif 1200w, /media/city/parcels-wide.1840.avif 1840w, /media/city/parcels-wide.2400.avif 2400w" sizes="920px"><img src="/media/city/parcels-wide.1200.webp" width="2400" height="1244" alt="Aerial photograph of houses in inner Brisbane with the boundary of every land parcel drawn in yellow." loading="lazy" decoding="async"></picture><figcaption>Land parcels in inner Brisbane. Photograph and boundaries © State of Queensland, CC BY-NC 4.0.</figcaption></figure>
+<p>In Part 1 I described public money as the main lever government has. Yet as of August 2026, I know of nobody who credibly connects a map twin to a council’s revenue and spending.</p>
+<p>It looks possible. A council’s rates revenue is close to a sum over its land parcels: the official land value, times a rate in the dollar, which depends on the parcel’s rating category. In Queensland the parcel map is open, land values are open as trends, and Brisbane City Council publishes its revenue statement as a PDF. With the rates ledger, released every year, a small twin could compare one rating policy with another.</p>
+<p>New South Wales and Victoria have map twins that anyone can open, while Queensland closed its own. The 2032 Games give Queensland a reason to want one again, and a public list of projects to model. Consultants have <a href="https://newsreel.com.au/article/business/call-to-mandate-digital-twins-for-games-infrastructure/">called for twins to be mandatory</a> across Games infrastructure, and vendors <a href="https://www.linkedin.com/pulse/digital-twin-mandates-clear-brisbane-falling-behind-whitehouse-xlpyc/">argue that Brisbane is falling behind</a>. Next I try the New South Wales twin for myself.</p>
+<details><summary>Sources</summary><ul class="src">
+<li>Virtual Singapore (NRF, SLA and GovTech, 2014, S$73 million): <a href="https://en.wikipedia.org/wiki/Virtual_Singapore">Wikipedia</a>, <a href="https://oecd-opsi.org/innovations/virtual-twin-singapore/">OECD case study</a></li>
+<li>National Digital Twin programme, 2018 to 2022: <a href="https://www.cdbb.cam.ac.uk/what-we-did/national-digital-twin-programme">archived site</a>, <a href="https://ndtp.co.uk/">restarted programme</a>, <a href="https://cp.catapult.org.uk/news/new-home-for-the-digital-twin-hub-a-collaboration-with-the-national-digital-twin-programme/">move to Connected Places Catapult</a></li>
+<li>CReDo, flooding across energy, water and telecoms: <a href="https://cp.catapult.org.uk/news/water-energy-telecoms-connected-digital-twin-lighthouse-demonstrator/">Connected Places Catapult</a></li>
+<li>Queensland prototype and the KPMG business case: <a href="https://www.itnews.com.au/news/qld-gov-explores-digital-twin-for-brisbane-gold-coast-575759">iTnews</a>. Archived copies of the viewer, <a href="https://web.archive.org/web/20230609182215/https://qld.digitaltwin.terria.io/">open in June 2023</a> and <a href="https://web.archive.org/web/20240000000000*/https://qld.digitaltwin.terria.io/">locked in May 2024</a>. The department’s <a href="https://www.statedevelopment.qld.gov.au/infrastructure/projects-and-programs">program list</a>, which no longer has it</li>
+<li><a href="https://link.springer.com/article/10.1007/s43762-025-00174-0">“Insurmountable limitations of city-scale digital twins?”</a>, <cite>Computational Urban Science</cite>, 2025, doi.org/10.1007/s43762-025-00174-0</li>
+<li>Caldarelli and others, <a href="https://www.nature.com/articles/s43588-023-00431-4">“The role of complexity for digital twins of cities”</a>, <cite>Nature Computational Science</cite>, 2023</li>
+<li>OnePlan VenueTwin: <a href="https://www.oneplan.io/case-studies/paris-2024-olympics-digital-twins/">Paris 2024</a>, <a href="https://www.oneplan.io/milano-cortina-virtual-venues/">Milano Cortina 2026</a></li>
+<li>Aimsun: <a href="https://www.aimsun.com/aimsun-live/">Aimsun Live</a></li>
+<li>Simile: <a href="https://www.simile.com/blog/series-b">mission and Series B</a>, <a href="https://github.com/joonspk-research/genagents">research behind the 1,052 agents</a>, <a href="https://news.gallup.com/opinion/methodology/709373/gallup-begins-research-synthetic-responses.aspx">Gallup’s note</a>, <a href="https://techcrunch.com/2026/07/30/synthetic-user-startup-simile-raises-200m-at-2b-valuation-5-months-after-100m-series-a/">TechCrunch on the round</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Lucas_critique">Lucas critique</a> (1976), Wikipedia</li>
+<li>Council revenue: <a href="https://qldspatial.information.qld.gov.au/catalogue/">parcel map in QSpatial</a>, <a href="https://www.data.qld.gov.au/dataset/historical-trends-in-land-valuations">land valuation trends</a>, <a href="https://www.brisbane.qld.gov.au/about-council/governance-and-strategy/annual-plan-and-budget/2025-26-brisbane-budget">Brisbane City Council budget</a></li>
+<li>Focused twins in Australia: <a href="https://portal.spatial.nsw.gov.au/explorer/index.html">New South Wales</a>, <a href="https://www.land.vic.gov.au/maps-and-spatial/digital-twin-victoria">Victoria</a>, <a href="https://adp.uq.edu.au/article/2025/04/uq-leading-way-digital-twin-applications">University of Queensland</a></li>
+<li>Twins for the 2032 Games: <a href="https://newsreel.com.au/article/business/call-to-mandate-digital-twins-for-games-infrastructure/">Newsreel, June 2025</a>, <a href="https://www.linkedin.com/pulse/digital-twin-mandates-clear-brisbane-falling-behind-whitehouse-xlpyc/">S. Whitehouse</a>, and a <a href="https://web.archive.org/web/20251112135120/https://qpc.qld.gov.au/docs/initial-stakeholder-submissions/S-010%20UrbanTech%20Plus.pdf">vendor’s submission</a> to the state’s 100-day Games review</li>
+</ul></details>
+<!-- shell:next -->
+<a class="next pic" href="/digital-twins/part-3-nsw-digital-twin-census-layer.html"><picture class="lt"><source media="(max-width: 734px)" type="image/avif" srcset="/media/home/day/portal.960.avif"><source type="image/avif" srcset="/media/city/day/count-wide.1200.avif 1200w, /media/city/day/count-wide.1840.avif 1840w, /media/city/day/count-wide.2400.avif 2400w" sizes="920px"><img src="/media/city/day/count-wide.1200.webp" width="1200" height="450" alt="" loading="lazy" decoding="async"></picture><picture class="dk"><source media="(max-width: 734px)" type="image/avif" srcset="/media/home/portal.960.avif"><source type="image/avif" srcset="/media/city/count-wide.1200.avif 1200w, /media/city/count-wide.1840.avif 1840w, /media/city/count-wide.2400.avif 2400w" sizes="920px"><img src="/media/city/count-wide.1200.webp" width="1200" height="450" alt="" loading="lazy" decoding="async"></picture><span>Next: Exploring the official NSW Digital Twin portal</span></a>
+<!-- /shell:next -->
+</article>
 </main>
-
-<footer class="site-footer wrap">
-  <span>Praneet Dhoolia</span>
-  <span><a href="https://github.com/praneetdhoolia">GitHub</a> &middot;
-        <a href="https://www.linkedin.com/in/praneet-dhoolia">LinkedIn</a></span>
-</footer>
-
-<div id="tip" role="tooltip"></div>
-
-<script>
-window.GLOSS = {
-  ontology:{t:"Ontology",d:"A shared, formal vocabulary for data - agreed names and relationships so that different organisations' datasets can be joined. Foundational work, but not a twin."},
-  terria:{t:"TerriaJS",d:"An open-source map-based platform from CSIRO's Data61. It powers the NSW Spatial Digital Twin and Digital Twin Victoria, and Queensland's 2021 prototype."},
-  genagents:{t:"Generative agents",d:"Simulated people driven by a language model, with memory and daily routines. Introduced by Joon Sung Park's 2023 'Smallville' paper, which showed believable emergent behaviour."},
-  foundation:{t:"Foundation model",d:"A large model trained on broad data and adapted to many tasks. The term was coined at Stanford by a group led by Percy Liang - now Simile's chief scientist."},
-  retest:{t:"Test-retest consistency",d:"How closely a person's own answers agree when they take the same survey twice. It is the ceiling for any model of that person - you cannot out-predict someone's self-agreement."},
-  lucas:{t:"Lucas critique",d:"Robert Lucas's 1976 argument: patterns learned from behaviour under old rules break when the rules change, because people adjust. Click to read more."},
-  aimsunlive:{t:"Aimsun Live",d:"A commercial real-time traffic digital twin. It reads live road-sensor data, forecasts conditions up to an hour ahead, and tests response plans. It runs in operations centres from Florida to Tees Valley. Click to visit."},
-  statval:{t:"Statutory land valuation",d:"The land value assessed by the Queensland Valuer-General for rating and land-tax purposes. Issued annually for most local government areas."},
-  ratedollar:{t:"Rate in the dollar",d:"The multiplier a council sets per dollar of land valuation to compute a property's rates bill. Different rating categories get different multipliers."},
-  cadastre:{t:"Cadastre",d:"The official map of land parcels and their boundaries. Queensland's digital cadastre (DCDB) is openly available."}
-};
-</script>
-<script src="/assets/tip.js" defer></script>
 </body>
 </html>

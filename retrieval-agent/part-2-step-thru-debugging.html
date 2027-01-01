@@ -1,74 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- shell:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Step-thru Debugging your LangGraphs - Praneet Dhoolia</title>
-<meta name="description" content="Running the LangGraph API server in debug mode and attaching a VS Code debugger to breakpoint inside graph nodes.">
+<title>Step-through debugging for LangGraph - Praneet Dhoolia</title>
+<meta name="description" content="Attaching a debugger to a running graph and stopping at any node.">
 <link rel="canonical" href="https://praneetdhoolia.github.io/retrieval-agent/part-2-step-thru-debugging.html">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script>(function(n){var t;try{t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(matchMedia('(prefers-reduced-transparency:reduce)').matches||n.deviceMemory<=4||n.hardwareConcurrency<=4||!CSS.supports('(backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))'))document.documentElement.classList.add('plain');if(!/Mac|iP/.test(n.platform)){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='/assets/fonts/inter.woff2';document.head.appendChild(l)}})(navigator)</script>
+<script src="/assets/page.js" defer></script>
+<!-- /shell:head -->
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="home" href="/">Praneet Dhoolia</a>
-    <nav>
-      <a href="/">Writing</a>
-      <a href="/about/">About</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-
-  <div class="post-header">
-    <p class="eyebrow ruled"><span><a href="/retrieval-agent/">Retrieval agent</a> &middot; Part 2 &middot; Debugging</span></p>
-    <h1>Step-thru <em>Debugging</em> your LangGraphs</h1>
-    <p class="standfirst">Run the API server with <b>--debug-port</b>, attach debugpy from VS Code, and
-      put a breakpoint on any graph node to step through execution instead of inferring it from
-      the outside.</p>
-    <p class="date"><time datetime="2025-01-01">January 1, 2025</time> &middot; ~2 min read &middot; Part 2 of 5</p>
-  </div>
-
-  <article class="post-body">
-
-<section>
-  <h2>What the tutorial already covers</h2>
-  <p>Most of the details required are already covered in langgraph tutorial here: <a href="https://langchain-ai.github.io/langgraph/tutorials/langgraph-platform/local-server/">https://langchain-ai.github.io/langgraph/tutorials/langgraph-platform/local-server/</a></p>
-  <p><em>Key points covered there are:</em></p>
-  <ol>
-  <li>Install LangGraph CLI<pre><code class="language-bash">pip install --upgrade &quot;langgraph-cli[inmem]&quot;
-</code></pre>
-  </li>
-  <li>Install the dependencies<pre><code class="language-bash">pip install -e .
-</code></pre>
-  </li>
-  <li>Use the CLI to run langGraph server<pre><code class="language-bash">langgraph dev
-</code></pre>
-  </li>
-  <li>You may now use <span class="t" data-k="studio">LangGraph Studio</span> Web UI at: <a href="https://smith.langchain.com/studio/?baseUrl=http://localhost:2024">https://smith.langchain.com/studio/?baseUrl=http://localhost:2024</a></li>
-  </ol>
-</section>
-
-<section>
-  <h2>The additions for step-thru debugging</h2>
-  <p><em>Here are the additions to enable step-thru-debugging:</em></p>
-  <ol>
-  <li>
-  <p>Install <span class="t" data-k="debugpy">debugpy</span> in your virtual environment for the langgraph project</p>
-  <pre><code class="language-bash">pip install debugpy
-</code></pre>
-  </li>
-  <li>
-  <p>Start langgraph API server in debug mode. In the following we are telling langgraph-cli to allow clients to listen on Port 2025 for debugger events</p>
-  <pre><code class="language-bash">langgraph dev --debug-port 2025
-</code></pre>
-  </li>
-  <li>
-  <p>Attach to debugger from your IDE. E.g., in here's my VS Code <span class="t" data-k="attach">launch config</span>:</p>
-  <pre><code class="language-json">{
+<!-- shell:bars -->
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="g" id="home" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.4 12 3.9l9 7.5M5.8 9.4V20h12.4V9.4"/></svg></a><nav><button type="button" class="g" id="mode" aria-label="Dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="g" href="/about/">About</a></nav></header>
+<!-- /shell:bars -->
+<main id="main">
+<article>
+<h1>Step-through debugging for LangGraph</h1>
+<!-- shell:when -->
+<p class="when"><time datetime="2025-01-01">1 January 2025</time>, part 2 of <a href="/retrieval-agent/">Building a retrieval agent with LangGraph</a></p>
+<!-- /shell:when -->
+<p>Attach VS Code to the LangGraph server and you can stop at any node and step through it, while the graph runs.</p>
+<h2>Run the server</h2>
+<p>LangGraph’s <a href="https://langchain-ai.github.io/langgraph/tutorials/langgraph-platform/local-server/">local server tutorial</a> covers most of this. Install LangGraph’s command line tool.</p>
+<div class="code"><pre><code>pip install --upgrade &quot;langgraph-cli[inmem]&quot;
+</code></pre></div>
+<p>Install your project’s dependencies.</p>
+<div class="code"><pre><code>pip install -e .
+</code></pre></div>
+<p>Start the server.</p>
+<div class="code"><pre><code>langgraph dev
+</code></pre></div>
+<p>The graph is now in <a href="https://smith.langchain.com/studio/?baseUrl=http://localhost:2024">LangGraph Studio</a>, which reads it from port 2024. There you can send it inputs and see the state at each node.</p>
+<h2>Attach the debugger</h2>
+<p>Install debugpy, Microsoft’s Python debugger, in the project’s virtual environment.</p>
+<div class="code"><pre><code>pip install debugpy
+</code></pre></div>
+<p>Start the server again, this time with a port for the debugger, here 2025.</p>
+<div class="code"><pre><code>langgraph dev --debug-port 2025
+</code></pre></div>
+<p>Attach your editor to that port. This is my VS Code launch configuration.</p>
+<div class="code"><pre><code>{
     &quot;version&quot;: &quot;0.2.0&quot;,
     &quot;configurations&quot;: [
         {
@@ -89,51 +65,16 @@
         }
     ]
 }
-</code></pre>
-  </li>
-  <li>
-  <p>I can now put a breakpoint on any of my langgraph code files and step-thru the execution!</p>
-  </li>
-  </ol>
-</section>
-
-<div class="sources">
-  <h2>Code &amp; references</h2>
-  <ol>
-    <li>LangGraph tutorial, running a local server - <a href="https://langchain-ai.github.io/langgraph/tutorials/langgraph-platform/local-server/">langchain-ai.github.io</a></li>
-    <li>LangGraph Studio against a local server - <a href="https://smith.langchain.com/studio/?baseUrl=http://localhost:2024">smith.langchain.com/studio</a></li>
-  </ol>
-</div>
-
-  </article>
-
-  <p class="colophon"><span><a class="t" data-ref="Retrieval agent &middot; 5 parts"
-    data-tip="The whole series in one page: template, debugging, deployment, chat client and improvements."
-    href="/retrieval-agent/">Retrieval agent</a> &middot; Part 2 of the series &middot;</span>
-    <span>&larr; <a class="t" data-ref="Part 1 &middot; The template"
-    data-tip="Start from LangGraph&#x27;s RAG template and extend it: crawl from a list of starter_urls within a given number of hops to build the vector index, and swap in the open-source Milvus as the retriever."
-    href="/retrieval-agent/part-1-expanding-the-template.html">Expanding the LangGraph Retrieval Agent</a></span>
-    <span><a class="t" data-ref="Part 3 &middot; Deployment"
-    data-tip="Import the repo straight from GitHub, add the environment configuration, submit - then wait out the 15-minute deploy, which you pay again in full for every environment-variable change."
-    href="/retrieval-agent/part-3-deploying-to-langgraph-cloud.html">Deploying to LangGraph Cloud</a> &rarr;</span></p>
-
+</code></pre></div>
+<p>I can now put a breakpoint in any of my LangGraph code files and step through the execution.</p>
+<details><summary>Sources</summary><ul class="src">
+<li><a href="https://langchain-ai.github.io/langgraph/tutorials/langgraph-platform/local-server/">LangGraph local server tutorial</a></li>
+<li><a href="https://smith.langchain.com/studio/?baseUrl=http://localhost:2024">LangGraph Studio for a local server</a></li>
+</ul></details>
+<!-- shell:next -->
+<a class="next" href="/retrieval-agent/part-3-deploying-to-langgraph-cloud.html"><span>Next: Deploying to LangGraph Cloud</span></a>
+<!-- /shell:next -->
+</article>
 </main>
-
-<footer class="site-footer wrap">
-  <span>Praneet Dhoolia</span>
-  <span><a href="https://github.com/praneetdhoolia">GitHub</a> &middot;
-        <a href="https://www.linkedin.com/in/praneet-dhoolia">LinkedIn</a></span>
-</footer>
-
-<div id="tip" role="tooltip"></div>
-
-<script>
-window.GLOSS = {
-  studio:{t:"LangGraph Studio",d:"LangChain's visual interface for a LangGraph application: it draws the graph, lets you send inputs, and shows each node's state as the run moves through it."},
-  debugpy:{t:"debugpy",d:"Microsoft's debugger for Python. It opens a port that an editor such as VS Code attaches to, so breakpoints work in a process the editor did not start."},
-  attach:{t:"Remote attach",d:"A VS Code launch configuration that connects the debugger to a Python process already running and listening on a port, instead of starting the program itself."}
-};
-</script>
-<script src="/assets/tip.js" defer></script>
 </body>
 </html>

@@ -1,121 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- shell:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Building a Software Engineering Agent with LangGraph - Praneet Dhoolia</title>
-<meta name="description" content="An agent that onboards a repository the way a new engineer does, then uses that hierarchy to localise and resolve issues.">
+<title>Building a software engineering agent with LangGraph - Praneet Dhoolia</title>
+<meta name="description" content="An agent that summarises a repository file by file, then uses those summaries to find and fix an issue.">
 <link rel="canonical" href="https://praneetdhoolia.github.io/software-engineering-agent-langgraph.html">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script>(function(n){var t;try{t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(matchMedia('(prefers-reduced-transparency:reduce)').matches||n.deviceMemory<=4||n.hardwareConcurrency<=4||!CSS.supports('(backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))'))document.documentElement.classList.add('plain');if(!/Mac|iP/.test(n.platform)){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='/assets/fonts/inter.woff2';document.head.appendChild(l)}})(navigator)</script>
+<script src="/assets/page.js" defer></script>
+<!-- /shell:head -->
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="home" href="/">Praneet Dhoolia</a>
-    <nav>
-      <a href="/">Writing</a>
-      <a href="/about/">About</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-
-  <div class="post-header">
-    <p class="eyebrow ruled"><span>Agent design</span></p>
-    <h1>Building a <em>Software Engineering Agent</em> with LangGraph</h1>
-    <p class="standfirst">Sending a whole codebase with every request does not scale. This agent
-      onboards a repository the way a new engineer would - summarising every file in parallel,
-      then every package - and then uses that hierarchy like a table of contents: consult the
-      outline, open only the chapters that matter, resolve the issue there.</p>
-    <p class="date"><time datetime="2025-02-08">February 8, 2025</time> &middot; ~3 min read</p>
-  </div>
-
-  <article class="post-body">
-
-<section>
-  <h2>Roles and responsibilities</h2>
-  <p>First step towards creating a software engineering agent is to understand its role and responsibilities. Here's a rough sketch:</p>
-  <figure>
-    <img src="/media/role-responsilities.excalidraw.png" alt="Roles and responsibilities" width="982" height="662">
-    <figcaption><b>FIG 1</b> - The roles and responsibilities of a software engineer, and the digital fabric they draw on.</figcaption>
-  </figure>
-  <p>Broadly, we expect a software engineer to develop new features, fix bugs, and deploy. For those tasks the engineer is expected to receive inputs from enterprise internal or external resources. Let's term these: the <em>digital fabric</em>.</p>
-  <p>In this work we implement an agent that may perform these tasks using Large Language Models (<span class="t" data-k="llm">LLMs</span>). Emulating the behavior of a human agent, we implement onboarding workflows to let our agent gain fine grain understanding at the level of code files, and a higher-order understanding at the level of packages. We also implement runtime workflows where the agent uses this hierarchical understanding to resolve user issues regarding bugs, enhancements, etc.</p>
-</section>
-
-<section>
-  <h2>How to use this repository</h2>
-  <h3>Clone, install, and run</h3>
-  <ol>
-  <li>
-  <p>Create and activate a virtual environment</p>
-  <pre><code class="language-bash">git clone https://github.com/praneetdhoolia/langgraph-se-agent.git
-cd langgraph-se-agent
-python3 -m venv .venv
-source .venv/bin/activate
-</code></pre>
-  </li>
-  <li>
-  <p>Install Langgraph CLI</p>
-  <pre><code class="language-bash">pip install -U &quot;langgraph-cli[inmem]&quot;
-</code></pre>
-  <p>Note: &quot;inmem&quot; extra(s) are needed to run LangGraph API server in development mode (without requiring Docker installation)</p>
-  </li>
-  <li>
-  <p>Install the dependencies</p>
-  <pre><code class="language-bash">pip install -e .
-</code></pre>
-  </li>
-  <li>
-  <p>Configure environment variables</p>
-  <pre><code class="language-bash">cp example.env .env
-</code></pre>
-  <p>and edit <code>.env</code></p>
-  </li>
-  <li>
-  <p>Run</p>
-  <pre><code class="language-bash">langgraph dev
-</code></pre>
-  </li>
-  </ol>
-  <h3>Onboard the Agent on GitHub Repository</h3>
-  <ol>
-  <li>Specify the following configurations:</li>
-  </ol>
-  <ul>
-  <li><em>Repository URL</em>: E.g., <code>https://github.com/&lt;owner&gt;/&lt;repo&gt;</code></li>
-  <li><em>Source Path</em>: E.g., <code>src/java/main/com/module</code></li>
-  <li><em>GitHub Access Token</em>: Should have at least <em>read</em> access to the repository.</li>
-  <li><em>Prompts and Models</em>: Defaults provided. May be overriden.</li>
-  </ul>
-  <ol start="2">
-  <li>Run the Onboard-Graph.</li>
-  </ol>
-  <h3>Use the Agent</h3>
-  <ol>
-  <li>
-  <p>Use the onboarding configurations.</p>
-  </li>
-  <li>
-  <p>Chat with the agent!</p>
-  </li>
-  </ol>
-</section>
-
-<section>
-  <h2>Implementation</h2>
-  <p>Let's now understand the agent workflows!</p>
-  <h3>Onboarding Workflow</h3>
-  <figure>
-    <img src="/media/onboard-graph.excalidraw.png" alt="Figure - Onboarding Graph" width="823" height="879">
-    <figcaption><b>FIG 2</b> - The onboarding graph: file summaries in parallel, then package summaries.</figcaption>
-  </figure>
-  <p>See <a href="https://github.com/praneetdhoolia/langgraph-se-agent/blob/main/src/se_agent/onboard_graph.py"><code>src/se_agent/onboard_graph.py</code></a> for implementation details.</p>
-  <p>One aspect of the implementation worth highlighting is that we generate semantic undertanding for code files in <strong>parallel</strong>. E.g., if a repository has 1000 files. We make 1000 parallel LLM calls for semantic summary generation, effectively completing it in a single call's time. This saves a significant amount of time.</p>
-  <pre><code class="language-python">from langgraph.types import Send
+<!-- shell:bars -->
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="g" id="home" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.4 12 3.9l9 7.5M5.8 9.4V20h12.4V9.4"/></svg></a><nav><button type="button" class="g" id="mode" aria-label="Dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="g" href="/about/">About</a></nav></header>
+<!-- /shell:bars -->
+<main id="main">
+<article>
+<h1>Building a software engineering agent with LangGraph</h1>
+<!-- shell:when -->
+<p class="when"><time datetime="2025-02-08">8 February 2025</time></p>
+<!-- /shell:when -->
+<figure class="wide sketch" data-zoom><picture><source type="image/avif" srcset="/media/lg-role.avif"><img src="/media/lg-role.webp" width="1964" height="1324" alt="A hand-drawn sketch titled Software Engineering Agent. Develop product features: product specification and technical documentation in; source code, APIs and technical documentation out. Maintenance and quality: user reports, issues and automated testing results in; bug fix PRs, improvement PRs and release notes out. Infrastructure and deployment: codebase, system architecture and CI/CD pipelines in; deployed product or service and infrastructure monitoring out. Below them, the digital fabric: code repository APIs such as GitHub and the development environment, CI/CD tools such as Jenkins and CircleCI, and cloud platforms such as AWS, Azure, Google Cloud and IBM Cloud." fetchpriority="high"></picture><figcaption>What a software engineer does, and the services they draw on.</figcaption></figure>
+<p>A software engineer builds features, fixes bugs and deploys. The inputs come from services inside and outside the company, which I call the digital fabric. This is an agent for that work, built on large language models (LLMs).</p>
+<p>It learns a repository as a new engineer would: every file first, then every package. When a user raises a bug or an enhancement, it uses those summaries to find the files that matter, and resolves the issue from them.</p>
+<h2>Onboarding</h2>
+<p>For a repository of 1,000 files, the agent makes 1,000 LLM calls in parallel, so the summaries take about as long as one call. Package summaries run the same way.</p>
+<figure data-zoom><picture><source type="image/avif" media="(prefers-color-scheme: dark)" srcset="/media/lg-onboard-graph-dark.avif"><source media="(prefers-color-scheme: dark)" srcset="/media/lg-onboard-graph-dark.webp"><source type="image/avif" srcset="/media/lg-onboard-graph.avif"><img src="/media/lg-onboard-graph.webp" width="1646" height="1758" alt="The onboarding graph. From the start: get_filepaths gets the code file paths using the GitHub API or an MCP server; generate_file_summary uses an LLM to write semantic summaries of all files in parallel; save_file_summaries stores them for later use during assistance; generate_package_summary uses an LLM to write higher order summaries of packages in parallel; save_package_summaries stores them for use during assistance." loading="lazy" decoding="async"></picture><figcaption>The onboarding graph. A fork marks where the work splits, and where it joins again.</figcaption></figure>
+<p>LangGraph splits the work with <code>Send</code>, one for each file. The rest is in <a href="https://github.com/praneetdhoolia/langgraph-se-agent/blob/main/src/se_agent/onboard_graph.py">onboard_graph.py</a>.</p>
+<div class="code"><pre><code>from langgraph.types import Send
 
 # ...
 
@@ -134,62 +50,46 @@ def continue_to_save_file_summaries(state: OnboardState, *, config: RunnableConf
 builder.add_conditional_edges(&quot;get_filepaths&quot;, continue_to_save_file_summaries, [&quot;generate_file_summary&quot;])
 
 # ...
-</code></pre>
-  <p>Similarly we generate semantic understanding for higher order packages also in parallel.</p>
-  <h3>Assist Workflow</h3>
-  <figure>
-    <img src="/media/assist-graph.excalidraw.png" alt="Figure - Assist Graph" width="887" height="778">
-    <figcaption><b>FIG 3</b> - The assist graph: localise the issue through the package and file summaries, then resolve it.</figcaption>
-  </figure>
-  <p>See <a href="https://github.com/praneetdhoolia/langgraph-se-agent/blob/main/src/se_agent/assist_graph.py"><code>src/se_agent/assist_graph.py</code></a> for implementation details.</p>
-  <p>We follow a hierarchical approach to <span class="t" data-k="localise">localize</span> the issue being discussed in the user conversation to the most relevant files, and then generate a resolution using those files.</p>
-  <p><strong>Why do we use Hierarchical approach?</strong></p>
-  <ol>
-  <li>
-  <p>Sending the whole code base with every request is not feasible:</p>
-  <ul>
-  <li>may far exceed the permitted token limit</li>
-  <li>generates huge network traffic</li>
-  <li>leads to huge LLM costs</li>
-  <li>results in less accurate responses</li>
-  </ul>
-  </li>
-  <li>
-  <p>It is intuitive! Say the code repository was available as a book. The high-order understanding represented by package-level summaries is like a <strong>table of contents</strong> or <em>outline</em>. Resolving an issue is like answering a question using this book. We'd first consult the table of contents to assess which chapters are relevant. We'd then go to those chapters and assess which sections are relevant, and then answer the question based on those parts. This keeps the context strictly relevant to the query, allowing a faster and more accurate response, all within token limits!</p>
-  </li>
-  </ol>
-</section>
-
-<div class="sources">
-  <h2>Code &amp; references</h2>
-  <ol>
-    <li>The agent's repository - <a href="https://github.com/praneetdhoolia/langgraph-se-agent">github.com/praneetdhoolia/langgraph-se-agent</a> (<a href="https://github.com/praneetdhoolia/langgraph-se-agent/blob/main/src/se_agent/onboard_graph.py">onboard_graph.py</a> &middot; <a href="https://github.com/praneetdhoolia/langgraph-se-agent/blob/main/src/se_agent/assist_graph.py">assist_graph.py</a>)</li>
-  </ol>
-</div>
-
-  </article>
-
-  <p class="colophon"><span>Agent design &middot; A standalone post &middot;</span>
-    <span>Also on LangGraph: <a class="t" data-ref="MCP &middot; Universal assistant"
-    data-tip="One router, one MCP-agent node and one tool-invocation node: an assistant that reaches any capability speaking Model Context Protocol."
-    href="/universal-assistant-langgraph-mcp.html">a universal assistant with MCP</a></span></p>
-
+</code></pre></div>
+<h2>Resolving an issue</h2>
+<p>The agent finds the packages the conversation is about, then the files within them, and works out a resolution from those files. The code is in <a href="https://github.com/praneetdhoolia/langgraph-se-agent/blob/main/src/se_agent/assist_graph.py">assist_graph.py</a>.</p>
+<figure data-zoom><picture><source type="image/avif" media="(prefers-color-scheme: dark)" srcset="/media/lg-assist-graph-dark.avif"><source media="(prefers-color-scheme: dark)" srcset="/media/lg-assist-graph-dark.webp"><source type="image/avif" srcset="/media/lg-assist-graph.avif"><img src="/media/lg-assist-graph.webp" width="1774" height="1556" alt="The assist graph. From the start: localize_packages finds the code packages most relevant to user queries; localize_files finds the code files most relevant to user queries from the selected packages; fetch_file_content gets the contents of the selected files from the repository, in parallel; suggest_solution uses those contents to generate solutions for the user query." loading="lazy" decoding="async"></picture><figcaption>The assist graph.</figcaption></figure>
+<p>Sending the whole codebase with every request is not feasible. It may go far past the token limit, the network traffic and the LLM costs are huge, and the answers are less accurate.</p>
+<p>Think of the repository as a book, with the package summaries as its table of contents. To answer a question, you check the contents, go to the relevant chapters, find the relevant sections and answer from those. Only relevant text reaches the model, so the answer is faster, more accurate and within the token limit.</p>
+<h2>Run it</h2>
+<p>Clone the repository and activate a virtual environment.</p>
+<div class="code"><pre><code>git clone https://github.com/praneetdhoolia/langgraph-se-agent.git
+cd langgraph-se-agent
+python3 -m venv .venv
+source .venv/bin/activate
+</code></pre></div>
+<p>Install the LangGraph command line tool. The <code>inmem</code> extra runs the API server in development mode without Docker.</p>
+<div class="code"><pre><code>pip install -U &quot;langgraph-cli[inmem]&quot;
+</code></pre></div>
+<p>Install the dependencies.</p>
+<div class="code"><pre><code>pip install -e .
+</code></pre></div>
+<p>Copy the example settings, then edit <code>.env</code>.</p>
+<div class="code"><pre><code>cp example.env .env
+</code></pre></div>
+<p>Start the server.</p>
+<div class="code"><pre><code>langgraph dev
+</code></pre></div>
+<p>Give it these settings and run the onboarding graph:</p>
+<ul>
+<li>Repository URL, such as <code>https://github.com/&lt;owner&gt;/&lt;repo&gt;</code></li>
+<li>Source path, such as <code>src/java/main/com/module</code></li>
+<li>GitHub access token, with at least read access to the repository</li>
+<li>Prompts and models, if you want to change the defaults</li>
+</ul>
+<p>Then chat with the agent, using the same settings.</p>
+<details><summary>Sources</summary><ul class="src">
+<li><a href="https://github.com/praneetdhoolia/langgraph-se-agent">The agent’s repository</a></li>
+</ul></details>
+<!-- shell:next -->
+<a class="next" href="/universal-assistant-langgraph-mcp.html"><span>Next: Building a universal assistant with LangGraph and MCP</span></a>
+<!-- /shell:next -->
+</article>
 </main>
-
-<footer class="site-footer wrap">
-  <span>Praneet Dhoolia</span>
-  <span><a href="https://github.com/praneetdhoolia">GitHub</a> &middot;
-        <a href="https://www.linkedin.com/in/praneet-dhoolia">LinkedIn</a></span>
-</footer>
-
-<div id="tip" role="tooltip"></div>
-
-<script>
-window.GLOSS = {
-  llm:{t:"LLM",d:"Large language model: a neural network trained on large amounts of text that generates text from a prompt. Here it writes the file and package summaries and the fixes."},
-  localise:{t:"Issue localisation",d:"Narrowing a bug report or feature request down to the handful of files that must change, before any code is written."}
-};
-</script>
-<script src="/assets/tip.js" defer></script>
 </body>
 </html>

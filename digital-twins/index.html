@@ -1,168 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- shell:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Building a City Digital Twin - Praneet Dhoolia</title>
-<meta name="description" content="A series on what it takes to model a city honestly: the mental model I started with, the corrections the literature forced on it, why every correction points at a smaller, scoped twin, what happened when I built one by hand, then a whole city and a second one, built with AI agents, and the proposal they led to.">
+<title>Building a city digital twin - Praneet Dhoolia</title>
+<meta name="description" content="I set out to model a whole city. These seven parts record what the research, the public data and my own experiments changed about that plan, and the two working simulations that came from it.">
 <link rel="canonical" href="https://praneetdhoolia.github.io/digital-twins/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script>(function(n){var t;try{t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(matchMedia('(prefers-reduced-transparency:reduce)').matches||n.deviceMemory<=4||n.hardwareConcurrency<=4||!CSS.supports('(backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))'))document.documentElement.classList.add('plain');if(!/Mac|iP/.test(n.platform)){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='/assets/fonts/inter.woff2';document.head.appendChild(l)}})(navigator)</script>
+<script src="/assets/page.js" defer></script>
+<!-- /shell:head -->
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="home" href="/">Praneet Dhoolia</a>
-    <nav>
-      <a href="/">Writing</a>
-      <a href="/about/">About</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-
-  <header class="masthead">
-    <p class="kicker">Series &middot; 8 parts &middot; August &ndash; October 2026</p>
-    <h1>Building a City Digital Twin</h1>
-    <p class="standfirst">I set out to model a city, and started where most people start -
-      with the whole thing. This series is what the literature, the real data, and my own
-      experiments did to that ambition, and what is left standing that is actually worth
-      building.</p>
-  </header>
-
-  <div class="arc">
-    <p class="tag">The arc, in one breath</p>
-    <p><strong>Part 1</strong> writes down the mental model I began with - a city as
-      entities on geography, flows between them, and senses that watch both - then records
-      the six corrections the literature and the data forced on it: senses that report at speeds
-      seven orders of magnitude apart, sensors that are a shadow of the state rather than a mirror
-      of it, people who re-optimise rather than drift like particles, single runs that hide their
-      own uncertainty, governance that is the controller of the loop rather than another entity
-      inside it, and an output that should compare futures instead of forecasting one. Every
-      correction pushes the same direction - toward a smaller, scoped twin.
-      <strong>Part 2</strong> puts that argument on trial against the record: a decade of
-      government everything-twins that each converged to a scoped survivable core - a
-      geometry platform, a flood demonstrator, a framework document - the scoped products
-      that shipped and stayed shipped, and a US$2 billion foundation-model company running the
-      same experiment today, whose independent validators have already drawn the envelope around
-      its scoped part. It closes on the capability nobody has built: a spatial twin coupled to a
-      council&rsquo;s money. <strong>Part 3</strong> stops arguing and goes to stand inside one of the
-      twins the record vindicated: the NSW Spatial Digital Twin. On census night it takes the
-      portal up on its &ldquo;add your own data&rdquo; button and pushes a census-night headcount
-      down onto individual land parcels, a grain the Bureau of Statistics never publishes at,
-      which turns out to be a lesson in what a scoped twin will and will not tell you.
-      <strong>Part 4</strong> stops reading and starts building: a scoped twin made by hand,
-      with OpenStreetMap roads cropped by osmium and run through SUMO, put to one concrete
-      question - how long the Victoria Park precinct takes to clear when 63,000 people leave
-      the Brisbane 2032 stadium at once, and where it chokes. Thirteen real runs are baked
-      into an interactive map, with the assumptions and the sanity checks set out beside
-      them. <strong>Part 5</strong> shows the much bigger twin built
-      alongside it: Greater Newcastle, where six hundred thousand synthetic residents generated
-      from the census travel by twelve modes on the real roads and timetables, drawn in maps
-      and in the twin's own 3D viewer, and checked honestly against how the real city
-      travels. <strong>Part 6</strong> opens it up stage by stage: the network and footpaths,
-      the mapped timetables, adaptive signals and level crossings, the synthetic population and
-      their days, the simulation that lets them choose, how each run is checked, and what it
-      takes to run one. <strong>Part 7</strong> adds a second city on the same framework - Mumbai,
-      27 million synthetic residents, its trains read from the printed timetables - and the
-      way both were built, with AI coding agents that kept the whole project in the
-      repository. <strong>Part 8</strong> is what Mumbai led to: the proposal I prepared
-      for a state government in India, published in full with its slides playing, and an
-      honest map of which parts run today, which are real ground under illustrative layers,
-      and which are a direction of travel.</p>
-  </div>
-
-  <div class="part-cards">
-
-    <a class="part" href="/digital-twins/part-1-my-mental-model-of-a-city.html">
-      <p class="part-kicker">Part 1 &middot; The Model &middot; August 2026</p>
-      <h2>My mental model of a city: what held up, what didn't</h2>
-      <p class="sum">A city is entities, flows and senses - a state-space model, as it turns
-        out, and that skeleton survives. Six of the assumptions resting on it do not. The
-        corrections, and the ideas from control engineering, econometrics and meteorology that
-        forced them.</p>
-      <span class="read">Read Part 1 &rarr;</span>
-    </a>
-
-    <a class="part" href="/digital-twins/part-2-lets-simulate-everything.html">
-      <p class="part-kicker">Part 2 &middot; The Track Record &middot; August 2026</p>
-      <h2>&ldquo;Let's simulate everything&rdquo; experiments: what worked &amp; what didn't</h2>
-      <p class="sum">The everything-twins governments funded over the last decade, the scoped
-        twins that outlived them, and a US$2 billion foundation-model company re-running the same
-        experiment. What survives is scoped - and one scoped capability is still missing.</p>
-      <span class="read">Read Part 2 &rarr;</span>
-    </a>
-
-    <a class="part" href="/digital-twins/part-3-nsw-digital-twin-census-layer.html">
-      <p class="part-kicker">Part 3 &middot; The Side Quest &middot; August 2026</p>
-      <h2>Exploring the official NSW Digital Twin portal</h2>
-      <p class="sum">A census-night accident turned into a small experiment: layering 2021
-        census-night counts onto individual land parcels of the NSW Spatial Digital Twin. The
-        census stops at the SA1, so reaching the parcel meant borrowing detail from the cadastre
-        itself, in two browser consoles and no desktop tooling.</p>
-      <span class="read">Read Part 3 &rarr;</span>
-    </a>
-
-    <a class="part" href="/digital-twins/part-4-brisbane-2032-egress-with-sumo.html">
-      <p class="part-kicker">Part 4 &middot; Hands On With SUMO &middot; August 2026</p>
-      <h2>Brisbane 2032 egress from Victoria Park: hands on experiments with SUMO</h2>
-      <p class="sum">A scoped twin built by hand: OpenStreetMap roads cropped with osmium
-        and run through SUMO, asking how long the Victoria Park precinct takes to clear
-        after 63,000 people leave at once. Thirteen real runs baked into an interactive
-        map, with the assumptions and the sanity checks laid out beside it.</p>
-      <span class="read">Read Part 4 &rarr;</span>
-    </a>
-
-    <a class="part" href="/digital-twins/part-5-a-synthetic-city-held-to-reality.html">
-      <p class="part-kicker">Part 5 &middot; The Synthetic City &middot; October 2026</p>
-      <h2>A synthetic Newcastle: a city that moves, checked against the real one</h2>
-      <p class="sum">A working twin of Greater Newcastle: six hundred thousand synthetic residents with
-        homes and jobs, twelve ways to travel on the region's real roads and timetables, a
-        3D viewer that shows a whole simulated day, and an honest scoreboard against the
-        real city.</p>
-      <span class="read">Read Part 5 &rarr;</span>
-    </a>
-
-    <a class="part" href="/digital-twins/part-6-inside-the-newcastle-twin.html">
-      <p class="part-kicker">Part 6 &middot; How It Works &middot; October 2026</p>
-      <h2>Inside the Newcastle twin: how a synthetic city is built, run and checked</h2>
-      <p class="sum">Every stage from open data to a scored run: the study area, the network and
-        its footpaths, the mapped timetables, adaptive signals and level crossings, the synthetic
-        population and their days, the simulation, the checks, and what a run costs.</p>
-      <span class="read">Read Part 6 &rarr;</span>
-    </a>
-
-    <a class="part" href="/digital-twins/part-7-two-cities-one-framework.html">
-      <p class="part-kicker">Part 7 &middot; Two Cities &middot; October 2026</p>
-      <h2>Two cities, one framework: Mumbai, and the agents that built it</h2>
-      <p class="sum">Mumbai on the same framework in days: 27 million synthetic residents, its
-        suburban trains from the printed timetables, its metro, buses and ferries - and the
-        AI coding agents, and the repository they read like a table of contents, that built
-        both cities.</p>
-      <span class="read">Read Part 7 &rarr;</span>
-    </a>
-
-    <a class="part" href="/digital-twins/part-8-the-city-twice.html">
-      <p class="part-kicker">Part 8 &middot; The Proposal &middot; October 2026</p>
-      <h2>The City, Twice: a proposal, and how it was made</h2>
-      <p class="sum">The proposal prepared for a state government in India, published in
-        full with its slides playing: two drafts, two briefs, and which parts are the running
-        twin, which are real ground under illustrative layers, and which are a direction of
-        travel.</p>
-      <span class="read">Read Part 8 &rarr;</span>
-    </a>
-
-  </div>
-
+<!-- shell:bars -->
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="g" id="home" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.4 12 3.9l9 7.5M5.8 9.4V20h12.4V9.4"/></svg></a><nav><button type="button" class="g" id="mode" aria-label="Dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="g" href="/about/">About</a></nav></header>
+<!-- /shell:bars -->
+<main id="main">
+<article>
+<h1>Building a city digital twin</h1>
+<p>I set out to model a whole city. The research and my own experiments talked me into smaller questions first. These seven parts end with a working model of Newcastle and the same code running Mumbai.</p>
+<!-- shell:list -->
+<ul class="series pics">
+<li><a href="/digital-twins/part-1-my-mental-model-of-a-city.html"><picture class="lt"><source type="image/avif" srcset="/media/home/day/model.560.avif 560w, /media/home/day/model.760.avif 760w, /media/home/day/model.960.avif 960w" sizes="(max-width: 734px) 100vw, 448px"><img loading="lazy" src="/media/home/day/model.560.webp" width="560" height="560" alt="" fetchpriority="high" decoding="async"></picture><picture class="dk"><source type="image/avif" srcset="/media/home/model.560.avif 560w, /media/home/model.760.avif 760w, /media/home/model.960.avif 960w" sizes="(max-width: 734px) 100vw, 448px"><img loading="lazy" src="/media/home/model.560.webp" width="560" height="560" alt="" fetchpriority="high" decoding="async"></picture>My mental model of a city<small>A city can be described as things, flows and sensors, but six assumptions I had made about modelling one that way did not hold up.</small></a></li>
+<li><a href="/digital-twins/part-2-lets-simulate-everything.html"><picture class="lt"><source type="image/avif" srcset="/media/home/day/everything.560.avif 560w, /media/home/day/everything.760.avif 760w, /media/home/day/everything.960.avif 960w" sizes="(max-width: 734px) 100vw, 448px"><img src="/media/home/day/everything.560.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></picture><picture class="dk"><source type="image/avif" srcset="/media/home/everything.560.avif 560w, /media/home/everything.760.avif 760w, /media/home/everything.960.avif 960w" sizes="(max-width: 734px) 100vw, 448px"><img src="/media/home/everything.560.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></picture>“Let’s simulate everything” experiments<small>Governments have funded twins of entire cities for ten years, and what survives in each case is a small part with a clear purpose.</small></a></li>
+<li><a href="/digital-twins/part-3-nsw-digital-twin-census-layer.html"><picture class="lt"><source type="image/avif" srcset="/media/home/day/portal.560.avif 560w, /media/home/day/portal.760.avif 760w, /media/home/day/portal.960.avif 960w" sizes="(max-width: 734px) 100vw, 448px"><img src="/media/home/day/portal.560.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></picture><picture class="dk"><source type="image/avif" srcset="/media/home/portal.560.avif 560w, /media/home/portal.760.avif 760w, /media/home/portal.960.avif 960w" sizes="(max-width: 734px) 100vw, 448px"><img src="/media/home/portal.560.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></picture>Exploring the official NSW Digital Twin portal<small>Placing 2021 census night counts on individual land parcels, using two browser consoles and no mapping software.</small></a></li>
+<li><a href="/digital-twins/part-4-brisbane-2032-egress-with-sumo.html"><picture class="lt"><source type="image/avif" srcset="/media/home/day/stadium.560.avif 560w, /media/home/day/stadium.760.avif 760w, /media/home/day/stadium.960.avif 960w" sizes="(max-width: 734px) 100vw, 448px"><img src="/media/home/day/stadium.560.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></picture><picture class="dk"><source type="image/avif" srcset="/media/home/stadium.560.avif 560w, /media/home/stadium.760.avif 760w, /media/home/stadium.960.avif 960w" sizes="(max-width: 734px) 100vw, 448px"><img src="/media/home/stadium.560.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></picture>Brisbane 2032 egress from Victoria Park<small>How long the streets take to clear when 63,000 people leave a stadium, from thirteen traffic simulations, with an interactive map.</small></a></li>
+<li><a href="/digital-twins/part-5-a-synthetic-city-held-to-reality.html"><picture class="lt"><source type="image/avif" srcset="/media/home/day/synthetic.560.avif 560w, /media/home/day/synthetic.760.avif 760w, /media/home/day/synthetic.960.avif 960w" sizes="(max-width: 734px) 100vw, 448px"><img src="/media/home/day/synthetic.560.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></picture><picture class="dk"><source type="image/avif" srcset="/media/home/synthetic.560.avif 560w, /media/home/synthetic.760.avif 760w, /media/home/synthetic.960.avif 960w" sizes="(max-width: 734px) 100vw, 448px"><img src="/media/home/synthetic.560.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></picture>A synthetic Newcastle<small>A digital twin of Greater Newcastle with 612,667 synthetic residents, checked against how the real city travels.</small></a></li>
+<li><a href="/digital-twins/part-6-inside-the-newcastle-twin.html"><picture class="lt"><source type="image/avif" srcset="/media/home/day/inside.560.avif 560w, /media/home/day/inside.760.avif 760w, /media/home/day/inside.960.avif 960w" sizes="(max-width: 734px) 100vw, 448px"><img src="/media/home/day/inside.560.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></picture><picture class="dk"><source type="image/avif" srcset="/media/home/inside.560.avif 560w, /media/home/inside.760.avif 760w, /media/home/inside.960.avif 960w" sizes="(max-width: 734px) 100vw, 448px"><img src="/media/home/inside.560.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></picture>Inside the Newcastle twin<small>Each stage of the twin, from public data to a checked result: network, timetables, signals, population, simulation and cost.</small></a></li>
+<li><a href="/digital-twins/part-7-two-cities-one-framework.html"><picture class="lt"><source type="image/avif" srcset="/media/home/day/mumbai.560.avif 560w, /media/home/day/mumbai.760.avif 760w, /media/home/day/mumbai.960.avif 960w" sizes="(max-width: 734px) 100vw, 448px"><img src="/media/home/day/mumbai.560.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></picture><picture class="dk"><source type="image/avif" srcset="/media/home/mumbai.560.avif 560w, /media/home/mumbai.760.avif 760w, /media/home/mumbai.960.avif 960w" sizes="(max-width: 734px) 100vw, 448px"><img src="/media/home/mumbai.560.webp" width="560" height="560" alt="" loading="lazy" decoding="async"></picture>Two cities, one framework<small>Mumbai, with 27 million synthetic residents, on the same code as Newcastle, and how both twins develop from here.</small></a></li>
+</ul>
+<!-- /shell:list -->
+</article>
 </main>
-
-<footer class="site-footer wrap">
-  <span>Praneet Dhoolia</span>
-  <span><a href="https://github.com/praneetdhoolia">GitHub</a> &middot;
-        <a href="https://www.linkedin.com/in/praneet-dhoolia">LinkedIn</a></span>
-</footer>
-
 </body>
 </html>

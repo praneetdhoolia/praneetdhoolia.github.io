@@ -1,199 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- shell:head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Building a Universal Assistant with LangGraph and MCP - Praneet Dhoolia</title>
-<meta name="description" content="A router, an MCP-agent node and a tool-invocation node - one assistant that reaches any capability that speaks Model Context Protocol.">
+<title>Building a universal assistant with LangGraph and MCP - Praneet Dhoolia</title>
+<meta name="description" content="One router, one agent node and one tool node are enough when every tool uses the Model Context Protocol.">
 <link rel="canonical" href="https://praneetdhoolia.github.io/universal-assistant-langgraph-mcp.html">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/style.css">
+<script>(function(n){var t;try{t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(matchMedia('(prefers-reduced-transparency:reduce)').matches||n.deviceMemory<=4||n.hardwareConcurrency<=4||!CSS.supports('(backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))'))document.documentElement.classList.add('plain');if(!/Mac|iP/.test(n.platform)){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='/assets/fonts/inter.woff2';document.head.appendChild(l)}})(navigator)</script>
+<script src="/assets/page.js" defer></script>
+<!-- /shell:head -->
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="home" href="/">Praneet Dhoolia</a>
-    <nav>
-      <a href="/">Writing</a>
-      <a href="/about/">About</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-
-  <div class="post-header">
-    <p class="eyebrow ruled"><span>MCP</span></p>
-    <h1>Building a <em>Universal Assistant</em> with LangGraph and MCP</h1>
-    <p class="standfirst">Once every capability speaks Model Context Protocol, you stop writing a
-      bespoke graph node per integration - one router, one MCP-agent node and one
-      tool-invocation node are enough. A summary of the langgraph-mcp project.</p>
-    <p class="date"><time datetime="2025-01-20">January 20, 2025</time> &middot; ~4 min read</p>
-  </div>
-
-  <article class="post-body">
-
-<section>
-  <h2>LangGraph meets MCP</h2>
-  <p>My brother (a UQ alumni) started this project on combining LangGraph with Anthropic's standardization effort: Model Context Protocol (MCP), to build a <em>universal assistant</em>. It was fun to contribute to it! This blog is a summary of <a href="https://github.com/esxr/langgraph-mcp">that project</a>.</p>
-  <p><a class="t" data-k="mcp" href="https://modelcontextprotocol.io/introduction">MCP</a> is an open protocol that enables seamless integration between LLM applications and external data sources and tools. Whether you're building an AI-powered IDE, enhancing a chat interface, or creating custom AI workflows, MCP provides a standardized way to connect LLMs with the context they need. Think of MCP like a USB-C port for AI applications. Just as USB-C provides a standardized way to connect your devices to various peripherals and accessories, MCP provides a standardized way to connect AI models to different data sources and tools.</p>
-  <p><a href="https://langchain-ai.github.io/langgraph/">LangGraph</a> is a framework designed to enable seamless integration of language models into complex workflows and applications. It emphasizes modularity and flexibility. Workflows are represented as graphs. Nodes correspond to actions, tools, or model queries. Edges define the flow of information between them. LangGraph provides a structured yet dynamic way to execute tasks, making it ideal for writing AI applications involving natural language understanding, automation, and decision-making.</p>
-  <p>In <a class="t" data-ref="Retrieval agent &middot; Part 1 &middot; The template"
-    data-tip="Expanding LangGraph&rsquo;s retrieval agent template into a configurable, deployable AI solution - the starting point for this post."
-    href="/retrieval-agent/part-1-expanding-the-template.html">this previous BLOG</a> I enhanced LangGraph's retrieval agent template to develop and deploy an AI solution. We start with that enhanced template and build a universal assistant combining it with MCP. We follow a multi-agent flow.</p>
-  <figure>
-    <img src="/media/assistant-flow.excalidraw.png" alt="Basic assistant flow" width="500" height="563">
-    <figcaption><b>FIG 1</b> - The basic assistant flow: the assistant picks an agent, the agent picks a tool, the tool runs on an MCP server.</figcaption>
-  </figure>
-  <p>Assistant receives the user message and decides the agent to use. The agent node decides the right tool to use, and calls the tool on the MCP server. Since all our agents are based on MCP, a single MCP-Agent node is sufficient for LLM based orchestraion, and another single node is sufficient to work with MCP servers to invoke their tools.</p>
-</section>
-
-<section>
-  <h2>Implementation</h2>
-  <p>There are 3 main parts to our implementation:</p>
-  <ol>
-  <li>Building the Router</li>
-  <li>The Assistant</li>
-  <li>A generic MCP wrapper</li>
-  </ol>
-  <h3>Building the Router</h3>
-  <p>Our graph to build the <span class="t" data-k="router">router</span> is implemented in <a href="https://github.com/esxr/langgraph-mcp/blob/main/src/langgraph_mcp/build_router_graph.py"><code>build_router_graph.py</code></a>. It collects routing information based on tools, prompts, and resources offered by each MCP server using our <a href="https://github.com/esxr/langgraph-mcp/blob/main/src/langgraph_mcp/mcp_wrapper.py"><code>mcp_wrapper.py</code></a>. It indexes this routing information for each server in a vector database.</p>
-  <!--
-  ```mermaid
-  sequenceDiagram
-    participant G as Build-Router<br/>Graph
-    participant MW as MCP Wrapper
-    participant MS as MCP Servers
-    participant V as Vector Index
-
-    loop for all mcp-servers in config
-    G ->> MW: Get Routing Information (server-config)
-    MW ->> MS: list_tools
-    MS --) MW: tools
-    MW ->> MS: list_resources
-    MS --) MW: resources
-    MW ->> MS: list_prompts
-    MS --) MW: prompts
-    MW --) G: routing_information 𝒇(tools, resources, prompts)
-    end
-    G ->> V: Build Vector Index (list(Document(page_content=routing_information, metadata{id: mcp_server_name})))
-  ```
-  -->
-  <figure>
-    <img src="/media/build-router-sequence.excalidraw.png" alt="Build Router Sequence Diagram" width="983" height="574">
-    <figcaption><b>FIG 2</b> - Building the router: each MCP server's tools, resources and prompts are collected and indexed as routing information.</figcaption>
-  </figure>
-  <h3>The Assistant</h3>
-  <p>The assistant graph is implemented in <a href="https://github.com/esxr/langgraph-mcp/blob/main/src/langgraph_mcp/assistant_graph.py"><code>assistant_graph.py</code></a>. The following animation describes the role of various nodes and the flow of control thru it, with the help of an example</p>
-  <figure>
-    <img src="/media/langgraph-assistant-mcp.gif" alt="Assistant workflow explained with example" width="1800" height="1352">
-    <figcaption><b>FIG 3</b> - The assistant workflow, explained with an example.</figcaption>
-  </figure>
-  <h3>A Generic MCP Wrapper</h3>
-  <p><a href="https://github.com/esxr/langgraph-mcp/blob/main/src/langgraph_mcp/mcp_wrapper.py"><code>mcp_wrapper.py</code></a> employs a <span class="t" data-k="strategy">Strategy Pattern</span> using an abstract base class (<code>MCPSessionFunction</code>) to define a common interface for executing various operations on MCP servers. The pattern includes:</p>
-  <ol>
-  <li>Abstract Interface:
-  <ul>
-  <li><code>MCPSessionFunction</code> defines an async <code>__call__</code> method as a contract for all session functions.</li>
-  </ul>
-  </li>
-  <li>Concrete Implementations:
-  <ul>
-  <li><code>RoutingDescription</code> class implements fetching routing information based on tools, prompts, and resources.</li>
-  <li><code>GetTools</code> class implements fetching tools for the MCP server and transforming them to the format consumable by LangGraph.</li>
-  <li><code>RunTool</code> class implements invoking a tool on MCP server and returning its output.</li>
-  </ul>
-  </li>
-  <li>Processor Function:
-  <ul>
-  <li><code>apply</code> serves as a unified executor. It:</li>
-  <li>Initializes a session using <code>stdio_client</code> from <code>mcp</code> library.</li>
-  <li>Delegates the actual operation to the provided <code>MCPSessionFunction</code> instance via <code>await fn(server_name, session)</code>.</li>
-  </ul>
-  </li>
-  <li>Extensibility:
-  <ul>
-  <li>New operations can be added by subclassing <code>MCPSessionFunction</code> without modifying the core processor logic. for e.g. we should be able to add support for getting tools and executing tools using this pattern.</li>
-  </ul>
-  </li>
-  </ol>
-</section>
-
-<section>
-  <h2>Setting it up</h2>
-  <ol>
-  <li>
-  <p>Create and activate a virtual environment</p>
-  <pre><code class="language-bash">git clone https://github.com/esxr/langgraph-mcp.git
+<!-- shell:bars -->
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="g" id="home" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.4 12 3.9l9 7.5M5.8 9.4V20h12.4V9.4"/></svg></a><nav><button type="button" class="g" id="mode" aria-label="Dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.5 8.5 0 0 1 9.4 4a8.5 8.5 0 1 0 10.6 10.6z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="g" href="/about/">About</a></nav></header>
+<!-- /shell:bars -->
+<main id="main">
+<article>
+<h1>Building a universal assistant with LangGraph and MCP</h1>
+<!-- shell:when -->
+<p class="when"><time datetime="2025-01-20">20 January 2025</time></p>
+<!-- /shell:when -->
+<p>Once every tool speaks the Model Context Protocol (MCP), you stop writing a graph node for each integration. One router, one agent node and one tool node are enough.</p>
+<p>My brother, a University of Queensland alumnus, started <a href="https://github.com/esxr/langgraph-mcp">this project</a>, and it was fun to contribute to it.</p>
+<figure class="sketch" data-zoom><picture><source type="image/avif" srcset="/media/lg-assistant-flow.avif"><img src="/media/lg-assistant-flow.webp" width="1000" height="1126" alt="A hand-drawn flow. A new message goes from the user to route. Route passes it to the MCP-Agent if there is a current agent, or to select-agent. Select-agent sets the current agent, or returns to the user if the message is irrelevant. The MCP-Agent calls a tool on the MCP server and gets the tool response, interacts with the user, or goes back to route on a digression." fetchpriority="high"></picture><figcaption>The basic flow.</figcaption></figure>
+<p>The assistant picks an agent for the message. The agent picks a tool and calls it on an MCP server. Every agent is based on MCP, so one node runs the large language model (LLM) for all of them, and one more runs their tools.</p>
+<p><a href="https://modelcontextprotocol.io/introduction">MCP</a> is an open protocol from Anthropic, introduced in November 2024, for connecting LLM applications to data and tools. Think of it as a USB-C port for AI: one connector for a code editor, a chat interface or a custom workflow. <a href="https://langchain-ai.github.io/langgraph/">LangGraph</a> runs an application as a graph. Nodes are actions, tools or model queries, and edges carry information between them. It is modular and flexible, which suits language understanding, automation and decision-making.</p>
+<p>We started from the retrieval template I had <a href="/retrieval-agent/part-1-expanding-the-template.html">extended</a> and deployed in <a href="/retrieval-agent/">an earlier series</a>, and gave it a multi-agent flow.</p>
+<h2>The router</h2>
+<p>The router has to know what each server offers. <a href="https://github.com/esxr/langgraph-mcp/blob/main/src/langgraph_mcp/build_router_graph.py">build_router_graph.py</a> asks every server for its tools, resources and prompts, and indexes the answers in a vector database, which finds text by meaning.</p>
+<figure class="wide sketch" data-zoom><picture><source type="image/avif" srcset="/media/lg-build-router.avif"><img src="/media/lg-build-router.webp" width="1966" height="1148" alt="A hand-drawn sequence diagram. For every MCP server in the configuration, the build-router graph asks the MCP wrapper for routing information, passing the server-config. The wrapper calls list_tools, list_resources and list_prompts on the server, which returns tools, resources and prompts. The wrapper returns routing_information, a function of the three. The graph then builds the vector index from a list of documents, each with routing_information as its page_content and mcp_server_name as the id in its metadata." loading="lazy" decoding="async"></picture><figcaption>How the routing index is built.</figcaption></figure>
+<h2>The assistant</h2>
+<p>Here is <a href="https://github.com/esxr/langgraph-mcp/blob/main/src/langgraph_mcp/assistant_graph.py">assistant_graph.py</a> answering one question.</p>
+<figure class="wide"><div class="clip"><video poster="/media/lg-assistant-steps.avif" data-dark-poster="/media/lg-assistant-steps-dark.avif" width="1576" height="1324" preload="none" playsinline muted controls aria-label="Animated drawing of the assistant graph answering: what is the weather like in New York? The steps are written out at the end of the page."><source src="/media/lg-assistant-steps-dark.mp4" type="video/mp4" media="(prefers-color-scheme: dark)"><source src="/media/lg-assistant-steps.mp4" type="video/mp4"></video></div><figcaption>The green dot is the current position. Each step lasts three seconds.</figcaption></figure>
+<h2>The MCP wrapper</h2>
+<p><a href="https://github.com/esxr/langgraph-mcp/blob/main/src/langgraph_mcp/mcp_wrapper.py">mcp_wrapper.py</a> uses the strategy pattern: every operation shares one interface, so the code that runs them does not change. The interface is an abstract class, <code>MCPSessionFunction</code>, with an async <code>__call__</code> method. Three classes implement it:</p>
+<ul>
+<li><code>RoutingDescription</code> fetches routing information from a server’s tools, prompts and resources.</li>
+<li><code>GetTools</code> fetches the tools and converts them to the format LangGraph uses.</li>
+<li><code>RunTool</code> runs a tool on the server and returns its output.</li>
+</ul>
+<p>One function, <code>apply</code>, runs them all. It opens a session with <code>stdio_client</code> from the <code>mcp</code> library, then calls <code>await fn(server_name, session)</code>. To add an operation, add a subclass.</p>
+<h2>Set it up</h2>
+<p>Clone the repository and activate a virtual environment.</p>
+<div class="code"><pre><code>git clone https://github.com/esxr/langgraph-mcp.git
 cd langgraph-mcp
 python3 -m venv .venv
 source .venv/bin/activate
-</code></pre>
-  </li>
-  <li>
-  <p>Install Langgraph CLI</p>
-  <pre><code class="language-bash">pip install -U &quot;langgraph-cli[inmem]&quot;
-</code></pre>
-  <p>Note: &quot;inmem&quot; extra(s) are needed to run LangGraph API server in development mode (without requiring Docker installation)</p>
-  </li>
-  <li>
-  <p>Install the dependencies</p>
-  <pre><code class="language-bash">pip install -e .
-</code></pre>
-  </li>
-  <li>
-  <p>Configure environment variables</p>
-  <pre><code class="language-bash">cp env.example .env
-</code></pre>
-  <p>Add your <code>OPENAI_API_KEY</code>, <code>GITHUB_PERSONAL_ACCESS_TOKEN</code> etc. to the <code>.env</code></p>
-  <p><strong>Note</strong>: We have added support for <em>Milvus Lite Retriever</em> (support file based URI). Milvus Lite won't work on Windows. For Windows you may need to use Milvus Server (Easy to start using Docker), and change the <code>MILVUS_DB</code> config to the server based URI. You may also enhance the <a href="https://github.com/esxr/langgraph-mcp/blob/main/src/langgraph_mcp/retriever.py">retriever.py</a> to add retrievers for your choice of vector databases!</p>
-  </li>
-  </ol>
-</section>
-
-<section>
-  <h2>A Demonstration!</h2>
-  <p>Here's an end to end video!</p>
-  <iframe src="https://www.youtube.com/embed/y6MG-aZqmFw" frameborder="0" allow="autoplay; encrypted-media" style="width: 100%; aspect-ratio: 16 / 9;" allowfullscreen></iframe>
-</section>
-
-<div class="sources">
-  <h2>Code &amp; references</h2>
-  <ol>
-    <li>The langgraph-mcp project - <a href="https://github.com/esxr/langgraph-mcp">github.com/esxr/langgraph-mcp</a> (<a href="https://github.com/esxr/langgraph-mcp/blob/main/src/langgraph_mcp/build_router_graph.py">build_router_graph.py</a> &middot; <a href="https://github.com/esxr/langgraph-mcp/blob/main/src/langgraph_mcp/assistant_graph.py">assistant_graph.py</a> &middot; <a href="https://github.com/esxr/langgraph-mcp/blob/main/src/langgraph_mcp/mcp_wrapper.py">mcp_wrapper.py</a> &middot; <a href="https://github.com/esxr/langgraph-mcp/blob/main/src/langgraph_mcp/retriever.py">retriever.py</a>)</li>
-    <li>Model Context Protocol, introduction - <a href="https://modelcontextprotocol.io/introduction">modelcontextprotocol.io</a> &middot; LangGraph - <a href="https://langchain-ai.github.io/langgraph/">langchain-ai.github.io/langgraph</a></li>
-    <li>The end-to-end demonstration - <a href="https://www.youtube.com/watch?v=y6MG-aZqmFw">youtube.com</a></li>
-  </ol>
-</div>
-
-  </article>
-
-  <p class="colophon"><span>MCP &middot; A standalone post &middot;</span>
-    <span>Builds on: <a class="t" data-ref="Retrieval agent &middot; 5 parts"
-    data-tip="The retrieval agent series: LangGraph's RAG template taken to a deployed, chat-facing assistant - the template this post starts from."
-    href="/retrieval-agent/">the retrieval agent series</a></span>
-    <span>Also on LangGraph: <a class="t" data-ref="Agent design &middot; Software engineering agent"
-    data-tip="An agent that onboards a repository the way a new engineer does, then uses that hierarchy to localise and resolve issues."
-    href="/software-engineering-agent-langgraph.html">a software engineering agent</a></span></p>
-
+</code></pre></div>
+<p>Install the LangGraph command line tool. The <code>inmem</code> extra runs the API server in development mode without Docker.</p>
+<div class="code"><pre><code>pip install -U &quot;langgraph-cli[inmem]&quot;
+</code></pre></div>
+<p>Install the dependencies.</p>
+<div class="code"><pre><code>pip install -e .
+</code></pre></div>
+<p>Copy the example settings, then add your <code>OPENAI_API_KEY</code>, <code>GITHUB_PERSONAL_ACCESS_TOKEN</code> and any others to <code>.env</code>.</p>
+<div class="code"><pre><code>cp env.example .env
+</code></pre></div>
+<p>The index can live in Milvus Lite, a vector database kept in one file. It does not work on Windows. There, you may need Milvus Server, which is easy to start with Docker, and <code>MILVUS_DB</code> set to its address. For any other vector database, add a retriever to <a href="https://github.com/esxr/langgraph-mcp/blob/main/src/langgraph_mcp/retriever.py">retriever.py</a>.</p>
+<h2>Watch it work</h2>
+<figure class="wide"><div class="clip" id="demo"><a href="https://www.youtube.com/watch?v=y6MG-aZqmFw" aria-label="Play the demonstration from YouTube"><img src="/media/lg-demo-poster.webp" width="1280" height="720" alt="The assistant graph, from the demonstration video." loading="lazy" decoding="async"><span class="play g clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.8v18.4a1 1 0 0 0 1.5.9l15-9.2a1 1 0 0 0 0-1.8l-15-9.2a1 1 0 0 0-1.5.9z"/></svg></span></a></div><figcaption>The assistant from end to end. Pressing play loads the video from YouTube.</figcaption></figure>
+<details class="more"><summary>The assistant’s steps in words</summary>
+<ol>
+<li>The user asks: what is the weather like in New York?</li>
+<li>Are we in the middle of processing with an MCP server? No, so the message goes to the routing sub-graph.</li>
+<li><code>generate_routing_query</code>: this is the only message so far, so it joins the queries.</li>
+<li><code>retrieve</code>: the last query is run against the routing index.</li>
+<li><code>route</code>: with the documents found, the LLM picks an MCP server, or says that nothing is relevant or the message is ambiguous. It picks weather, which becomes the active server.</li>
+<li><code>mcp_orchestrator</code>: the wrapper gets that server’s tools and binds them to the LLM, which can call a tool, interact with the user, or say it does not know. It calls <code>get_forecast</code>.</li>
+<li><code>mcp_tool_call</code>: the wrapper runs <code>get_forecast</code> with the parameters the LLM suggested, and New York’s forecast comes back.</li>
+<li><code>mcp_orchestrator</code>: the LLM has the same three choices, and writes a message with the forecast. That is neither a tool call nor “I don’t know”, so it goes to the user.</li>
+<li>The answer: -1.31°C with overcast clouds on 11 January 2025, 0.75°C with a clear sky on the 12th, and 1.28°C with scattered clouds on the 13th.</li>
+</ol></details>
+<details><summary>Sources</summary><ul class="src">
+<li><a href="https://github.com/esxr/langgraph-mcp">The langgraph-mcp project</a></li>
+<li><a href="https://modelcontextprotocol.io/introduction">Introduction to the Model Context Protocol</a></li>
+<li><a href="https://langchain-ai.github.io/langgraph/">LangGraph documentation</a></li>
+<li><a href="https://www.youtube.com/watch?v=y6MG-aZqmFw">The demonstration on YouTube</a></li>
+</ul></details>
+<!-- shell:next -->
+<a class="next" href="/">All writing</a>
+<!-- /shell:next -->
+</article>
 </main>
-
-<footer class="site-footer wrap">
-  <span>Praneet Dhoolia</span>
-  <span><a href="https://github.com/praneetdhoolia">GitHub</a> &middot;
-        <a href="https://www.linkedin.com/in/praneet-dhoolia">LinkedIn</a></span>
-</footer>
-
-<div id="tip" role="tooltip"></div>
-
 <script>
-window.GLOSS = {
-  mcp:{t:"Model Context Protocol",d:"An open protocol, introduced by Anthropic in November 2024, through which an AI application discovers and calls the tools, resources and prompts that a server exposes. Click for the introduction."},
-  router:{t:"Router",d:"The step that decides which specialised agent, here which MCP server, should handle a message, by matching it against each server's indexed description."},
-  strategy:{t:"Strategy pattern",d:"A design pattern in which interchangeable operations share one interface, so the code that runs them never changes when a new operation is added."}
+document.querySelector('#demo a').onclick = function (e) {
+  e.preventDefault();
+  var f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/y6MG-aZqmFw?autoplay=1'; f.title = 'Demonstration on YouTube'; f.allow = 'autoplay; encrypted-media; fullscreen';
+  f.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;border:0';
+  this.replaceWith(f); f.focus();
 };
 </script>
-<script src="/assets/tip.js" defer></script>
 </body>
 </html>
