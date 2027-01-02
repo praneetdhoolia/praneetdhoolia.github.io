@@ -6,12 +6,40 @@
 
   /* light or dark: the reader's choice is kept; choosing what the device already uses goes back to following it */
   var dark = matchMedia('(prefers-color-scheme: dark)'), mode = D.getElementById('mode');
+  /* a recording that has started goes on in the other mode: the other file loads on top, catches up, then fades in */
+  function swap(v, t) {
+    if (v.next) { v.next.remove(); v.next = null; }
+    if (v.dataset.shown === t || D.fullscreenElement === v || D.pictureInPictureElement === v) return;
+    var n = v.cloneNode(true), tries = 0; v.next = n;
+    n.preload = 'auto'; n.controls = false; n.muted = v.muted; n.volume = v.volume; n.style.cssText = 'position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .25s';
+    function drop() { if (v.next === n) { n.remove(); v.next = null; } }
+    function seek() { n.currentTime = Math.min(v.currentTime + (v.paused ? 0 : .15), n.duration); }
+    n.onloadedmetadata = function () { n.playbackRate = v.playbackRate; seek(); };
+    n.onseeked = function () {
+      if (v.next !== n) return;
+      if (Math.abs(n.currentTime - v.currentTime) > .4 && tries++ < 4) return seek();
+      if (v.paused) return show();
+      n.play().then(show, drop);
+    };
+    n.onerror = drop; n.lastElementChild.onerror = drop;
+    function show() {
+      if (v.next !== n) return;
+      n.onseeked = null; n.dataset.shown = t; n.style.opacity = 1;
+      setTimeout(function () {
+        if (v.next !== n) return;
+        if (v.paused) n.pause();
+        var f = D.activeElement === v; n.controls = v.controls; n.style.cssText = ''; n.preload = 'none'; v.next = null; v.pause(); v.replaceWith(n); if (f) n.focus();
+        v.textContent = ''; v.load(); /* frees the old file */
+      }, 280);
+    }
+    v.after(n);
+  }
   function theme() {
     var t; try { t = localStorage.theme; } catch (e) {}
     t = t || (dark.matches ? 'dark' : 'light'); H.dataset.theme = t;
     if (mode) mode.setAttribute('aria-pressed', String(t === 'dark'));
     all('source[media*="prefers-color-scheme"], source[data-dark]').forEach(function (s) { s.dataset.dark = 1; var m = t === 'dark' ? 'all' : 'not all'; if (s.media !== m) s.media = m; });
-    all('video[data-dark-poster]').forEach(function (v) { if (!v.dataset.light) v.dataset.light = v.getAttribute('poster'); v.poster = t === 'dark' ? v.dataset.darkPoster : v.dataset.light; if (v.paused && !v.currentTime) v.load(); });
+    all('video[data-dark-poster]').forEach(function (v) { if (!v.dataset.light) v.dataset.light = v.getAttribute('poster'); v.poster = t === 'dark' ? v.dataset.darkPoster : v.dataset.light; if (v.paused && !v.currentTime) { v.load(); v.dataset.shown = t; } else swap(v, t); });
   }
   theme(); dark.addEventListener('change', theme); addEventListener('storage', theme); addEventListener('pageshow', function (e) { if (e.persisted) theme(); });
   if (mode) mode.onclick = function () {
