@@ -30,11 +30,18 @@ def text(s):
     return E(s.replace("'", "’"), quote=False)
 
 
-def head(title, summary, path):
+def share(title, summary, path, pic):
+    """What a message or a post on a network shows when somebody shares the page."""
+    return [f'<meta property="og:{k}" content="{E(v)}">' for k, v in (
+        ("type", "website" if path.endswith("/") else "article"), ("site_name", "Praneet Dhoolia"), ("title", title.replace("'", "’")), ("description", summary),
+        ("url", SITE + path), ("image", f"{SITE}/media/share/{pic}.jpg"), ("image:width", "1200"), ("image:height", "630"))] + ['<meta name="twitter:card" content="summary_large_image">']
+
+
+def head(title, summary, path, pic=None):
     return "\n".join([
         '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{text(title)}</title>", f'<meta name="description" content="{E(summary)}">',
-        f'<link rel="canonical" href="{SITE}{path}">', '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">',
+        *([f'<link rel="canonical" href="{SITE}{path}">', *share(title.removesuffix(" - Praneet Dhoolia"), summary, path, pic)] if pic else ['<meta name="robots" content="noindex">']), '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">',
         '<link rel="stylesheet" href="/assets/style.css">',
         "<script>(function(n){var t;try{t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(matchMedia('(prefers-reduced-transparency:reduce)').matches||n.deviceMemory<=4||n.hardwareConcurrency<=4||!CSS.supports('(backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))'))document.documentElement.classList.add('plain');if(!/Mac|iP/.test(n.platform)){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='/assets/fonts/inter.woff2';document.head.appendChild(l)}})(navigator)</script>",
         '<script src="/assets/page.js" defer></script>'])
@@ -97,29 +104,37 @@ def lists():
 def regions(path):
     """What each marked region of the page at `path` should hold."""
     if path == "/":
-        return {"head": head("Praneet Dhoolia", "Praneet Dhoolia, AI engineer in Brisbane: work, and writing on city digital twins and AI agents.", "/"), "bars": bars("/"), "list": lists()}
+        return {"head": head("Praneet Dhoolia", "Praneet Dhoolia, AI engineer in Brisbane: work, and writing on city digital twins and AI agents.", "/", "home"), "bars": bars("/"), "list": lists()}
     if path == "/about/":
-        return {"head": head("About - Praneet Dhoolia", "Praneet Dhoolia, AI engineer in Brisbane: work, education and projects.", path), "bars": bars(path)}
+        return {"head": head("About - Praneet Dhoolia", "Praneet Dhoolia, AI engineer in Brisbane: work, education and projects.", path, "home"), "bars": bars(path)}
+    if path == "/404.html":
+        return {"head": head("Page not found - Praneet Dhoolia", "This page does not exist.", path), "bars": bars(path)}
     for g in NAV:
         if g.get("url") == path:
-            return {"head": head(g["name"] + " - Praneet Dhoolia", g["summary"], path), "bars": bars(path),
+            return {"head": head(g["name"] + " - Praneet Dhoolia", g["summary"], path, g["home"]), "bars": bars(path),
                     "list": series(g)}
         for i, p in enumerate(g["posts"]):
             if "/" + p["file"] == path:
                 nxt = g["posts"][i + 1] if i + 1 < len(g["posts"]) else None
                 part = f', part {i + 1} of <a href="{g["url"]}">{text(g["name"])}</a>' if g.get("url") else ""
-                return {"head": head(p["title"] + " - Praneet Dhoolia", p["summary"], path), "bars": bars(path),
+                return {"head": head(p["title"] + " - Praneet Dhoolia", p["summary"], path, p.get("img") or p.get("home") or g["home"]), "bars": bars(path),
                         "when": f'<p class="when"><time datetime="{p["date"]}">{p["when"]}</time>{part}</p>', "next": onward(nxt)}
     return None
 
 
 def pages():
-    out = [("/", ROOT / "index.html"), ("/about/", ROOT / "about/index.html")]
+    out = [("/", ROOT / "index.html"), ("/about/", ROOT / "about/index.html"), ("/404.html", ROOT / "404.html")]
     for g in NAV:
         if g.get("url"):
             out.append((g["url"], ROOT / g["url"].strip("/") / "index.html"))
         out += [("/" + p["file"], ROOT / p["file"]) for p in g["posts"]]
     return out
+
+
+def sitemap():
+    """Every page, for search engines. robots.txt points to it."""
+    urls = [u for u, _ in pages() if u != "/404.html"] + ["/docs/cv.html"]
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n"
 
 
 def wrap(name, body):
@@ -175,6 +190,13 @@ def main():
                 bad += 1
             else:
                 f.write_text(s, encoding="utf-8", newline="\n")
+    f = ROOT / "sitemap.xml"
+    if not only and (not f.exists() or f.read_text(encoding="utf-8") != sitemap()):
+        if "--check" in sys.argv:
+            print("sitemap.xml: out of date, run python .github/scripts/shell.py")
+            bad += 1
+        else:
+            f.write_text(sitemap(), encoding="utf-8", newline="\n")
     return 1 if bad else 0
 
 

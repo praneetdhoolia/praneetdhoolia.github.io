@@ -7,6 +7,15 @@
 <title>Brisbane 2032 egress from Victoria Park - Praneet Dhoolia</title>
 <meta name="description" content="How long the streets take to clear when 63,000 people leave a stadium, from thirteen traffic simulations, with an interactive map.">
 <link rel="canonical" href="https://praneetdhoolia.github.io/digital-twins/part-4-brisbane-2032-egress-with-sumo.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Praneet Dhoolia">
+<meta property="og:title" content="Brisbane 2032 egress from Victoria Park">
+<meta property="og:description" content="How long the streets take to clear when 63,000 people leave a stadium, from thirteen traffic simulations, with an interactive map.">
+<meta property="og:url" content="https://praneetdhoolia.github.io/digital-twins/part-4-brisbane-2032-egress-with-sumo.html">
+<meta property="og:image" content="https://praneetdhoolia.github.io/media/share/stadium.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 <script>(function(n){var t;try{t=localStorage.theme}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(matchMedia('(prefers-reduced-transparency:reduce)').matches||n.deviceMemory<=4||n.hardwareConcurrency<=4||!CSS.supports('(backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))'))document.documentElement.classList.add('plain');if(!/Mac|iP/.test(n.platform)){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='/assets/fonts/inter.woff2';document.head.appendChild(l)}})(navigator)</script>
@@ -84,19 +93,19 @@
 <p>I had also hoped to find an idea for a startup here. I came to think that the value is in the runs, with assumptions and checks a planner can question, while the map only shows them. A product would need calibration data from the agencies it hopes to sell to, and I have not solved that.</p>
 <details class="more"><summary>All the figures</summary>
 <p>Times are in minutes, for 95% of cars on the street and at their corridor, the main road out. The average, the p90 and the median are for the trip from car park to corridor, and the p90 is the time within which 90% of cars make it. The last figures are travel time on the streets around the stadium, 30, 60 and 90 minutes after the gates open at 21:30, as a multiple of the time when they are empty.</p>
-<div class="scroll"><table><thead><tr><th>Run</th><th class="n">Cars</th><th class="n">On street</th><th class="n">At corridor</th><th class="n">Average</th><th class="n">p90</th><th class="n">Median</th><th class="n">30, 60, 90 min</th><th>Worst road</th></tr></thead><tbody>
-<tr><td>40k, 45%, at once</td><td class="n">7,200</td><td class="n">67</td><td class="n">76</td><td class="n">18</td><td class="n">53</td><td class="n">12</td><td class="n">3.6 / 1.1 / 1.0</td><td>Butterfield Street</td></tr>
-<tr><td>40k, 45%, staggered</td><td class="n">7,200</td><td class="n">85</td><td class="n">94</td><td class="n">9</td><td class="n">13</td><td class="n">9</td><td class="n">1.3 / 1.3 / 1.1</td><td>Airport Link</td></tr>
-<tr><td>40k, 25%, at once</td><td class="n">4,000</td><td class="n">29</td><td class="n">40</td><td class="n">10</td><td class="n">15</td><td class="n">9</td><td class="n">3.1 / 1.1 / 1.0</td><td>Airport Link</td></tr>
-<tr><td>40k, 25%, staggered</td><td class="n">4,000</td><td class="n">85</td><td class="n">94</td><td class="n">9</td><td class="n">13</td><td class="n">8</td><td class="n">1.1 / 1.1 / 1.0</td><td>Airport Link</td></tr>
-<tr><td>63k, 45%, at once</td><td class="n">11,340</td><td class="n">110</td><td class="n">120</td><td class="n">32</td><td class="n">90</td><td class="n">18</td><td class="n">8.2 / 1.7 / 1.1</td><td>Countess Street</td></tr>
-<tr><td>63k, 45%, staggered</td><td class="n">11,340</td><td class="n">86</td><td class="n">96</td><td class="n">9</td><td class="n">14</td><td class="n">9</td><td class="n">1.5 / 3.5 / 3.7</td><td>Airport Link</td></tr>
-<tr><td>63k, 25%, at once</td><td class="n">6,300</td><td class="n">55</td><td class="n">64</td><td class="n">15</td><td class="n">41</td><td class="n">11</td><td class="n">6.1 / 1.0 / 1.0</td><td>Scott Street</td></tr>
-<tr><td>63k, 25%, staggered</td><td class="n">6,300</td><td class="n">86</td><td class="n">94</td><td class="n">9</td><td class="n">13</td><td class="n">8</td><td class="n">1.2 / 1.1 / 1.1</td><td>Airport Link</td></tr>
-<tr><td>80k, 45%, at once</td><td class="n">14,400</td><td class="n">148</td><td class="n">158</td><td class="n">44</td><td class="n">122</td><td class="n">26</td><td class="n">8.5 / 5.3 / 1.3</td><td>Kelvin Grove Road</td></tr>
-<tr><td>80k, 45%, staggered</td><td class="n">14,400</td><td class="n">108</td><td class="n">118</td><td class="n">15</td><td class="n">44</td><td class="n">10</td><td class="n">3.7 / 3.4 / 3.4</td><td>Airport Link</td></tr>
-<tr><td>80k, 25%, at once</td><td class="n">8,000</td><td class="n">75</td><td class="n">84</td><td class="n">20</td><td class="n">60</td><td class="n">12</td><td class="n">5.1 / 1.0 / 1.0</td><td>Butterfield Street</td></tr>
-<tr><td>80k, 25%, staggered</td><td class="n">8,000</td><td class="n">85</td><td class="n">94</td><td class="n">9</td><td class="n">13</td><td class="n">9</td><td class="n">1.2 / 1.2 / 1.1</td><td>Airport Link</td></tr>
+<div class="scroll"><table><thead><tr><th>Run</th><th class="n">Average</th><th class="n">p90</th><th class="n">Median</th><th class="n">Cars</th><th class="n">On street</th><th class="n">At corridor</th><th class="n">30, 60, 90 min</th><th>Worst road</th></tr></thead><tbody>
+<tr><td>40k, 45%, at once</td><td class="n">18</td><td class="n">53</td><td class="n">12</td><td class="n">7,200</td><td class="n">67</td><td class="n">76</td><td class="n">3.6 / 1.1 / 1.0</td><td>Butterfield Street</td></tr>
+<tr><td>40k, 45%, staggered</td><td class="n">9</td><td class="n">13</td><td class="n">9</td><td class="n">7,200</td><td class="n">85</td><td class="n">94</td><td class="n">1.3 / 1.3 / 1.1</td><td>Airport Link</td></tr>
+<tr><td>40k, 25%, at once</td><td class="n">10</td><td class="n">15</td><td class="n">9</td><td class="n">4,000</td><td class="n">29</td><td class="n">40</td><td class="n">3.1 / 1.1 / 1.0</td><td>Airport Link</td></tr>
+<tr><td>40k, 25%, staggered</td><td class="n">9</td><td class="n">13</td><td class="n">8</td><td class="n">4,000</td><td class="n">85</td><td class="n">94</td><td class="n">1.1 / 1.1 / 1.0</td><td>Airport Link</td></tr>
+<tr><td>63k, 45%, at once</td><td class="n">32</td><td class="n">90</td><td class="n">18</td><td class="n">11,340</td><td class="n">110</td><td class="n">120</td><td class="n">8.2 / 1.7 / 1.1</td><td>Countess Street</td></tr>
+<tr><td>63k, 45%, staggered</td><td class="n">9</td><td class="n">14</td><td class="n">9</td><td class="n">11,340</td><td class="n">86</td><td class="n">96</td><td class="n">1.5 / 3.5 / 3.7</td><td>Airport Link</td></tr>
+<tr><td>63k, 25%, at once</td><td class="n">15</td><td class="n">41</td><td class="n">11</td><td class="n">6,300</td><td class="n">55</td><td class="n">64</td><td class="n">6.1 / 1.0 / 1.0</td><td>Scott Street</td></tr>
+<tr><td>63k, 25%, staggered</td><td class="n">9</td><td class="n">13</td><td class="n">8</td><td class="n">6,300</td><td class="n">86</td><td class="n">94</td><td class="n">1.2 / 1.1 / 1.1</td><td>Airport Link</td></tr>
+<tr><td>80k, 45%, at once</td><td class="n">44</td><td class="n">122</td><td class="n">26</td><td class="n">14,400</td><td class="n">148</td><td class="n">158</td><td class="n">8.5 / 5.3 / 1.3</td><td>Kelvin Grove Road</td></tr>
+<tr><td>80k, 45%, staggered</td><td class="n">15</td><td class="n">44</td><td class="n">10</td><td class="n">14,400</td><td class="n">108</td><td class="n">118</td><td class="n">3.7 / 3.4 / 3.4</td><td>Airport Link</td></tr>
+<tr><td>80k, 25%, at once</td><td class="n">20</td><td class="n">60</td><td class="n">12</td><td class="n">8,000</td><td class="n">75</td><td class="n">84</td><td class="n">5.1 / 1.0 / 1.0</td><td>Butterfield Street</td></tr>
+<tr><td>80k, 25%, staggered</td><td class="n">9</td><td class="n">13</td><td class="n">9</td><td class="n">8,000</td><td class="n">85</td><td class="n">94</td><td class="n">1.2 / 1.2 / 1.1</td><td>Airport Link</td></tr>
 </tbody></table></div>
 <p>In the main scenario the unrounded average is 31.7 minutes, the p90 89.5 and the median 17.5. Staggered, the average is 9.4 and the p90 13.9. The worst delays are on Countess Street and North Quay towards the city, Saul Street, and the exits at Butterfield Street, Scott Street and Fleming Road. When staggered they move to Airport Link, Bramston Terrace and the Pacific Motorway. In the largest scenario, Kelvin Grove Road alone carries 41 vehicle-hours of delay. The median can fall as conditions get worse, because it mostly reflects the cars that left early.</p>
 <table><thead><tr><th>My assumption</th><th>Value</th></tr></thead><tbody>

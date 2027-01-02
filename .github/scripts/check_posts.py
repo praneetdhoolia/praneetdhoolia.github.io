@@ -111,6 +111,7 @@ def main():
             print(f"{rel}: still in the previous design")
             continue
         found = common(rel, s) + (post(entries[rel], s) if rel in entries else [])
+        found += [f"the picture for shared links is missing: {m}" for m in re.findall(r'og:image" content="https?://[^/]+/([^"]+)"', s) if not (ROOT / m).exists()]
         problems += [f"{rel}: {why}" for why in found]
     if not only:
         for f in sorted(ROOT.rglob("*.html")):

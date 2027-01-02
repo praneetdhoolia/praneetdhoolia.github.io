@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://praneetdhoolia.github.io/sitemap.xml

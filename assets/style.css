@@ -229,6 +229,9 @@ article > .series { list-style: none; margin-top: 44px; margin-bottom: 120px; }
 .none { display: grid; place-items: center; background: none; box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; font-size: 17px; color: var(--mut); }
 
 @media (max-width: 734px) {
+  /* a wide table scrolls sideways under its first column, so that every number keeps its name */
+  .scroll table:has(th:nth-child(6)) { border-collapse: separate; border-spacing: 0; }
+  .scroll table:has(th:nth-child(6)) :is(td, th):first-child { position: sticky; left: 0; background: var(--bg); }
   pre { font-size: 15px; padding: 14px 16px; }
   article > .code { max-width: calc(100% - 36px); padding-inline: 0; }
   .wide .clip { border-radius: 0; }
