@@ -125,7 +125,7 @@ thead th, tbody th { color: var(--mut); border-top: 0; }
 
 /* a pressed picture grows into the page it opens (browsers without this just open the page) */
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
-article > figure:first-of-type picture:not(.top) { view-transition-name: open; }
+article > figure:first-of-type picture:not(.top) { display: block; view-transition-name: open; } /* block: Firefox counts an inline one as several and drops the fade */
 ::view-transition-group(open) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, .9, .3, 1); border-radius: 20px; overflow: clip; }
 ::view-transition-old(open), ::view-transition-new(open) { height: 100%; object-fit: cover; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
